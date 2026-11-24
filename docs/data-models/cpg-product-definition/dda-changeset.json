@@ -122,7 +122,7 @@
       "fields": {
         "lookup_type_code": "ProductFoodBevAllergens",
         "lookup_type_name": "ProductFoodBevAllergens",
-        "lookup_type_description": "The food allergens a product must declare, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for Great Britain, so the same food appears once for each market. Each value is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The United States list has nine allergens, the European Union list fourteen and the Great Britain list fourteen.",
+        "lookup_type_description": "The food allergens a product must declare, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for the United Kingdom, Northern Ireland included, which is the country code of the United Kingdom, so the same food appears once for each market. Each value is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The United States list has nine allergens, the European Union list fourteen and the United Kingdom list fourteen.",
         "lookups": [
           {
             "lookup_code": "US-MILK",
@@ -334,7 +334,7 @@
           {
             "lookup_code": "GB-CELERY",
             "lookup_name": "Celery (GB)",
-            "lookup_description": "Great Britain. Declared as celery.",
+            "lookup_description": "United Kingdom. Declared as celery.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "CELERY"
@@ -343,7 +343,7 @@
           {
             "lookup_code": "GB-GLUTEN",
             "lookup_name": "Cereals containing gluten (GB)",
-            "lookup_description": "Great Britain. Declared by the cereal: wheat, including spelt and Khorasan, rye, barley and oats.",
+            "lookup_description": "United Kingdom. Declared by the cereal: wheat, including spelt and Khorasan, rye, barley and oats.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "GLUTENCEREALS"
@@ -352,7 +352,7 @@
           {
             "lookup_code": "GB-CRUSTACEAN",
             "lookup_name": "Crustaceans (GB)",
-            "lookup_description": "Great Britain. Declared as crustaceans.",
+            "lookup_description": "United Kingdom. Declared as crustaceans.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "CRUSTACEAN"
@@ -361,7 +361,7 @@
           {
             "lookup_code": "GB-EGG",
             "lookup_name": "Eggs (GB)",
-            "lookup_description": "Great Britain. Declared as egg.",
+            "lookup_description": "United Kingdom. Declared as egg.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "EGG"
@@ -370,7 +370,7 @@
           {
             "lookup_code": "GB-FISH",
             "lookup_name": "Fish (GB)",
-            "lookup_description": "Great Britain. Declared as fish.",
+            "lookup_description": "United Kingdom. Declared as fish.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "FISH"
@@ -379,7 +379,7 @@
           {
             "lookup_code": "GB-LUPIN",
             "lookup_name": "Lupin (GB)",
-            "lookup_description": "Great Britain. Declared as lupin.",
+            "lookup_description": "United Kingdom. Declared as lupin.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "LUPIN"
@@ -388,7 +388,7 @@
           {
             "lookup_code": "GB-MILK",
             "lookup_name": "Milk (GB)",
-            "lookup_description": "Great Britain. Declared as milk.",
+            "lookup_description": "United Kingdom. Declared as milk.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "MILK"
@@ -397,7 +397,7 @@
           {
             "lookup_code": "GB-MOLLUSC",
             "lookup_name": "Molluscs (GB)",
-            "lookup_description": "Great Britain. Declared as molluscs.",
+            "lookup_description": "United Kingdom. Declared as molluscs.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "MOLLUSC"
@@ -406,7 +406,7 @@
           {
             "lookup_code": "GB-MUSTARD",
             "lookup_name": "Mustard (GB)",
-            "lookup_description": "Great Britain. Declared as mustard.",
+            "lookup_description": "United Kingdom. Declared as mustard.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "MUSTARD"
@@ -415,7 +415,7 @@
           {
             "lookup_code": "GB-TREENUT",
             "lookup_name": "Tree nuts (GB)",
-            "lookup_description": "Great Britain. Declared by the nut: almonds, hazelnuts, walnuts, Brazil nuts, cashews, pecans, pistachios and macadamia nuts.",
+            "lookup_description": "United Kingdom. Declared by the nut: almonds, hazelnuts, walnuts, Brazil nuts, cashews, pecans, pistachios and macadamia nuts.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "TREENUTS"
@@ -424,7 +424,7 @@
           {
             "lookup_code": "GB-PEANUT",
             "lookup_name": "Peanuts (GB)",
-            "lookup_description": "Great Britain. Declared as peanuts.",
+            "lookup_description": "United Kingdom. Declared as peanuts.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "PEANUT"
@@ -433,7 +433,7 @@
           {
             "lookup_code": "GB-SESAME",
             "lookup_name": "Sesame seeds (GB)",
-            "lookup_description": "Great Britain. Declared as sesame.",
+            "lookup_description": "United Kingdom. Declared as sesame.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "SESAME"
@@ -442,7 +442,7 @@
           {
             "lookup_code": "GB-SOY",
             "lookup_name": "Soybeans (GB)",
-            "lookup_description": "Great Britain. Declared as soybeans.",
+            "lookup_description": "United Kingdom. Declared as soybeans.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "SOY"
@@ -451,7 +451,7 @@
           {
             "lookup_code": "GB-SULPHITES",
             "lookup_name": "Sulphur dioxide and sulphites (GB)",
-            "lookup_description": "Great Britain. Declared where above ten parts per million.",
+            "lookup_description": "United Kingdom. Declared where above ten parts per million.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "SULPHITES"
@@ -1836,6 +1836,7 @@
       "local_id": "DMM000000005",
       "dda_id": "DMM000000005",
       "fields": {
+        "model_name": "CPG - Product Definition",
         "model_description": "The CPG - Product Definition model holds what a food and beverage manufacturer needs to define a product, what goes into it, who may supply it and who stands behind it. A Made Product is made from Ingredients, and each Ingredient is itself a product. Product is used across industries, so what only a consumer goods product has, including whether it is a Logical or a Local product, is held in its consumer goods definition. A Logical Product groups the Variants that are its sizes and packs, and is never made, bought or sold itself. A Replaceable Ingredient may be replaced by a Permitted Alternative, and a Claiming Product is compared with a Comparator when its pack makes a claim against another product. A Bought Material may be sourced from an Authorised Supplier, which is held only as a company. A Certification Holder holds its certification from a Certifying Body. A Labelled Product names a Responsible Business on its pack. A Declaring Document states properties of a Declared Product, and an Issuing Organisation issues the Issued Document. Which labels and claims a change to a recipe reaches and which suppliers may supply an ingredient on a given date are worked out from these arrangements and not kept as facts of their own. The allergens a product declares are kept for each market, and the ingredient that brings each one is worked out from the formulation. Factories and the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong to a separate, proposed CPG Manufacturing and Supply Chain model.",
         "model_relationships": [
           "REL001",
@@ -3469,7 +3470,7 @@
         "attribute_code": "ProductCPGDefinitionCPGProductType",
         "attribute_name": "ProductCPGDefinitionCPGProductType",
         "attribute_fqn_name": "ProductCPGDefinitionCPGProductType",
-        "attribute_description": "Whether the product is a Logical product, a grouping of related sizes and packs that is never sold, or a Local product, a version of a logical product that can be sold, chosen from a list. A product that only goes into other products has neither, because that it is an ingredient is found from the formulations it appears in. This fact is kept in this one place for a product.",
+        "attribute_description": "Whether the product is a Logical product, a grouping of related sizes and packs that is never sold, or a Local product, a version of a logical product that can be sold, chosen from a list. A product with no variants is simply a product and has neither, and that a product is an ingredient is found from the formulations it appears in. This fact is kept in this one place for a product.",
         "attribute_type": "LOOKUP",
         "attribute_lookup_type": "LKP019",
         "attribute_class": "PUBLIC",

@@ -468,7 +468,7 @@
     },
     {
       "id": "SCN031",
-      "question": "Which allergens must this pack declare in Great Britain?",
+      "question": "Which allergens must this pack declare in the United Kingdom?",
       "data_requirement_ids": [
         "DRQ024"
       ],
@@ -1741,10 +1741,10 @@
         "Leave the action to supplier management"
       ],
       "raised_at_pass": 1,
-      "status": "open",
-      "decision": "",
-      "by": "",
-      "date": ""
+      "status": "decided",
+      "decision": "Acting on a supplier's notice is left to supplier management. The design keeps the notice and what it says as a fixed record, and the model holds only what is correct.",
+      "by": "Andrew Bush",
+      "date": "2026-11-24"
     },
     {
       "id": "DEC003",
@@ -1780,10 +1780,10 @@
         "A sold product may stand alone, and is then Local without a logical product"
       ],
       "raised_at_pass": 55,
-      "status": "open",
-      "decision": "",
-      "by": "",
-      "date": ""
+      "status": "decided",
+      "decision": "A logical product exists only where a product has variants. A product with no variants is simply a product, with no kind recorded.",
+      "by": "Andrew Bush",
+      "date": "2026-11-24"
     }
   ],
   "converged": false,

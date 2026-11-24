@@ -544,14 +544,15 @@
   {
     "id": "REQ040",
     "category": "Declaration",
-    "statement": "In Great Britain pre-packed food must declare the same fourteen allergens as the European Union, under rules of its own. A product sold in several markets declares the allergens of each.",
+    "statement": "In the United Kingdom pre-packed food must declare the same fourteen allergens as the European Union. Great Britain applies rules of its own and Northern Ireland applies the European Union regulation. A product sold in several markets declares the allergens of each.",
     "owner": "Regulatory lead",
     "subgroup_id": null,
     "satisfied_by": "model",
     "source_ids": [
       "SRC039",
       "SRC027",
-      "SRC028"
+      "SRC028",
+      "SRC049"
     ],
     "status": "active",
     "withdrawn_reason": null

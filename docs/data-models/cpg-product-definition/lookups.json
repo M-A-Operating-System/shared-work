@@ -132,7 +132,7 @@
   {
     "id": "LKP001",
     "code": "ProductFoodBevAllergens",
-    "definition": "The food allergens a product must declare, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for Great Britain, so the same food appears once for each market. Each value is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The United States list has nine allergens, the European Union list fourteen and the Great Britain list fourteen.",
+    "definition": "The food allergens a product must declare, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for the United Kingdom, Northern Ireland included, which is the country code of the United Kingdom, so the same food appears once for each market. Each value is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The United States list has nine allergens, the European Union list fourteen and the United Kingdom list fourteen.",
     "scope": "concept",
     "values": [
       {
@@ -299,98 +299,98 @@
       {
         "code": "GB-CELERY",
         "name": "Celery (GB)",
-        "definition": "Great Britain. Declared as celery.",
+        "definition": "United Kingdom. Declared as celery.",
         "parent_lookup": "LKP017",
         "parent_code": "CELERY"
       },
       {
         "code": "GB-GLUTEN",
         "name": "Cereals containing gluten (GB)",
-        "definition": "Great Britain. Declared by the cereal: wheat, including spelt and Khorasan, rye, barley and oats.",
+        "definition": "United Kingdom. Declared by the cereal: wheat, including spelt and Khorasan, rye, barley and oats.",
         "parent_lookup": "LKP017",
         "parent_code": "GLUTENCEREALS"
       },
       {
         "code": "GB-CRUSTACEAN",
         "name": "Crustaceans (GB)",
-        "definition": "Great Britain. Declared as crustaceans.",
+        "definition": "United Kingdom. Declared as crustaceans.",
         "parent_lookup": "LKP017",
         "parent_code": "CRUSTACEAN"
       },
       {
         "code": "GB-EGG",
         "name": "Eggs (GB)",
-        "definition": "Great Britain. Declared as egg.",
+        "definition": "United Kingdom. Declared as egg.",
         "parent_lookup": "LKP017",
         "parent_code": "EGG"
       },
       {
         "code": "GB-FISH",
         "name": "Fish (GB)",
-        "definition": "Great Britain. Declared as fish.",
+        "definition": "United Kingdom. Declared as fish.",
         "parent_lookup": "LKP017",
         "parent_code": "FISH"
       },
       {
         "code": "GB-LUPIN",
         "name": "Lupin (GB)",
-        "definition": "Great Britain. Declared as lupin.",
+        "definition": "United Kingdom. Declared as lupin.",
         "parent_lookup": "LKP017",
         "parent_code": "LUPIN"
       },
       {
         "code": "GB-MILK",
         "name": "Milk (GB)",
-        "definition": "Great Britain. Declared as milk.",
+        "definition": "United Kingdom. Declared as milk.",
         "parent_lookup": "LKP017",
         "parent_code": "MILK"
       },
       {
         "code": "GB-MOLLUSC",
         "name": "Molluscs (GB)",
-        "definition": "Great Britain. Declared as molluscs.",
+        "definition": "United Kingdom. Declared as molluscs.",
         "parent_lookup": "LKP017",
         "parent_code": "MOLLUSC"
       },
       {
         "code": "GB-MUSTARD",
         "name": "Mustard (GB)",
-        "definition": "Great Britain. Declared as mustard.",
+        "definition": "United Kingdom. Declared as mustard.",
         "parent_lookup": "LKP017",
         "parent_code": "MUSTARD"
       },
       {
         "code": "GB-TREENUT",
         "name": "Tree nuts (GB)",
-        "definition": "Great Britain. Declared by the nut: almonds, hazelnuts, walnuts, Brazil nuts, cashews, pecans, pistachios and macadamia nuts.",
+        "definition": "United Kingdom. Declared by the nut: almonds, hazelnuts, walnuts, Brazil nuts, cashews, pecans, pistachios and macadamia nuts.",
         "parent_lookup": "LKP017",
         "parent_code": "TREENUTS"
       },
       {
         "code": "GB-PEANUT",
         "name": "Peanuts (GB)",
-        "definition": "Great Britain. Declared as peanuts.",
+        "definition": "United Kingdom. Declared as peanuts.",
         "parent_lookup": "LKP017",
         "parent_code": "PEANUT"
       },
       {
         "code": "GB-SESAME",
         "name": "Sesame seeds (GB)",
-        "definition": "Great Britain. Declared as sesame.",
+        "definition": "United Kingdom. Declared as sesame.",
         "parent_lookup": "LKP017",
         "parent_code": "SESAME"
       },
       {
         "code": "GB-SOY",
         "name": "Soybeans (GB)",
-        "definition": "Great Britain. Declared as soybeans.",
+        "definition": "United Kingdom. Declared as soybeans.",
         "parent_lookup": "LKP017",
         "parent_code": "SOY"
       },
       {
         "code": "GB-SULPHITES",
         "name": "Sulphur dioxide and sulphites (GB)",
-        "definition": "Great Britain. Declared where above ten parts per million.",
+        "definition": "United Kingdom. Declared where above ten parts per million.",
         "parent_lookup": "LKP017",
         "parent_code": "SULPHITES"
       }

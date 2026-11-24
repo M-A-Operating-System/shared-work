@@ -164,7 +164,7 @@
     },
     {
       "id": "SCA008",
-      "statement": "The markets covered are the United States, the European Union and the United Kingdom, and no others. A market is a country, or a wider region of the world, in which a product is intended to be sold. Requirements, allergen lists and label rules are provided for these three markets only. The design holds a market as a value in its lists, so it extends to any other country or wider region without a change of structure. No other market is included here by choice."
+      "statement": "The markets covered are the United States, the European Union and the United Kingdom, which includes Northern Ireland, and no others. A market is a country, or a wider region of the world, in which a product is intended to be sold. Requirements, allergen lists and label rules are provided for these three markets only. The design holds a market as a value in its lists, so it extends to any other country or wider region without a change of structure. No other market is included here by choice."
     },
     {
       "id": "SCA009",
@@ -184,7 +184,7 @@
     },
     {
       "id": "SCA014",
-      "statement": "The United Kingdom keeps one allergen list, the list for Great Britain. Northern Ireland has no list of its own."
+      "statement": "The United Kingdom is one market and includes Northern Ireland. It keeps one allergen list of fourteen foods, under the country code GB, which applies in Northern Ireland as in Great Britain. The law differs: Northern Ireland applies Regulation (EU) No 1169/2011 and Great Britain its own rules. The design holds no separate entry for Northern Ireland, so a pack rule that differs for Northern Ireland alone is not held."
     },
     {
       "id": "SCA015",
@@ -200,7 +200,7 @@
     },
     {
       "id": "SCA018",
-      "statement": "Product is used by every industry, so the facts only a consumer goods product has are held in its consumer goods definition. The kind recorded there, Logical or Local, says what the product is in the business. The roles Logical Product and Variant come from how products are arranged with one another, and the two are expected to agree; the design does not enforce it. That a product is an Ingredient is a role found from the formulations it appears in, and is not recorded as a kind."
+      "statement": "Product is used by every industry, so the facts only a consumer goods product has are held in its consumer goods definition. The kind recorded there, Logical or Local, says what the product is in the business. The roles Logical Product and Variant come from how products are arranged with one another, and the two are expected to agree; the design does not enforce it. A logical product exists only where a product has variants, and a product with no variants is simply a product with no kind recorded. That a product is an Ingredient is a role found from the formulations it appears in, and is not recorded as a kind."
     }
   ],
   "questions_unanswered": [
@@ -281,7 +281,7 @@
       "question_no": 11,
       "note": "The allergen rules read for the United Kingdom market are written for Great Britain, and the design holds that list as the United Kingdom's. No source read says whether Northern Ireland needs a list of its own.",
       "scope_list": "questions_unanswered",
-      "withdrawn_reason": "Settled: the United Kingdom keeps one allergen list, and Northern Ireland needs none of its own."
+      "withdrawn_reason": "Settled: the United Kingdom is one market that includes Northern Ireland, and keeps one allergen list."
     }
   ]
 }

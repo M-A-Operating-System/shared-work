@@ -760,5 +760,22 @@
     "why_included": "The US rule that a food needing refrigeration says so on its pack.",
     "status": "active",
     "withdrawn_reason": null
+  },
+  {
+    "id": "SRC049",
+    "title": "Food allergen labelling and information requirements technical guidance",
+    "organisation": "Food Standards Agency",
+    "url": "https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance",
+    "retrieved": "2026-11-24",
+    "scope_ids": [
+      "SCI004",
+      "SCI011"
+    ],
+    "type": "regulatory",
+    "establishes": "In Northern Ireland the rules for food information are Regulation (EU) No 1169/2011 and the Food Information Regulations (Northern Ireland) 2014. The guidance lists the same fourteen allergens for England, Wales and Northern Ireland and describes no variation for Northern Ireland.",
+    "why_included": "The regulator's statement of which law applies in Northern Ireland, and that the same fourteen allergens are listed there.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "United Kingdom, including Northern Ireland"
   }
 ]

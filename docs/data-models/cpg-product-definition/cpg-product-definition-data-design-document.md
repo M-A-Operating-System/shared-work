@@ -7,7 +7,7 @@ This **Data Model Design Document** by **M&A Operating System** provides a singl
 |  |  |
 |---|---|
 | Domain | CPG - Product Definition |
-| Document date | 19 November 2026 |
+| Document date | 24 November 2026 |
 | Method version | 31.5 |
 
 **In brief.** This design covers what a food or beverage product is, what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The full summary, the questions it answers and the counts are in section 1.3. In this document, DDA means the Data Design Authority, the central register where the company's data model is kept.
@@ -39,7 +39,6 @@ This **Data Model Design Document** by **M&A Operating System** provides a singl
   - [5.6 Lookups and Values](#56-lookups-and-values)
 - [6 Outstanding Decisions](#6-outstanding-decisions)
 - [Appendix A — Sources](#appendix-a--sources)
-- [Appendix B — Data Modelling Principles](#appendix-b--data-modelling-principles)
   - [Where the principles and the requirements could not be reconciled](#where-the-principles-and-the-requirements-could-not-be-reconciled)
 
 ## 1 Introduction
@@ -144,7 +143,7 @@ This design creates seventeen concepts, eighteen roles, nine relationships and f
 | Relationships between roles | 9 |
 | Concepts, meaning groups of related facts | 21 |
 | Lists of allowed values | 19 |
-| Sources | 43 |
+| Sources | 44 |
 
 ## 2 Scope
 
@@ -208,16 +207,16 @@ These are used as DDA already holds them.
 | SCA005 | What changes over time is kept with dates: formulations, specifications, supplier authorisations, certifications and shelf lives. The design does not follow a product from launch to discontinuation as a single lifecycle. |
 | SCA006 | The CPG Manufacturing and Supply Chain, commercial and digital marketing models named in section 2.3 are the intended owners of what this design leaves out. The first is proposed and is not yet in DDA. Whether the others exist is not known. |
 | SCA007 | A manufacturing bill of materials is read as the formulation held here: what goes into a product, including packaging, and how much. How, where and in what order the product is made is not held. |
-| SCA008 | The markets covered are the United States, the European Union and the United Kingdom, and no others. A market is a country, or a wider region of the world, in which a product is intended to be sold. Requirements, allergen lists and label rules are provided for these three markets only. The design holds a market as a value in its lists, so it extends to any other country or wider region without a change of structure. No other market is included here by choice. |
+| SCA008 | The markets covered are the United States, the European Union and the United Kingdom, which includes Northern Ireland, and no others. A market is a country, or a wider region of the world, in which a product is intended to be sold. Requirements, allergen lists and label rules are provided for these three markets only. The design holds a market as a value in its lists, so it extends to any other country or wider region without a change of structure. No other market is included here by choice. |
 | SCA009 | A sales channel is the kind of trade a product is sold through in a market, such as grocery, food service or online. It is not a named customer. |
 | SCA010 | Each version of a product is a product in its own right. The product definition above them only groups them and is never made, bought or sold. |
 | SCA012 | The European Union is treated as one market. A product sold in the Union is listed once for the Union and not once for each member country, and the member countries are not mapped to it. |
 | SCA013 | A supplier is held as a company, a Legal Entity playing a role. The places a supplier works from, the places inside a factory down to the shop floor and batches are held in the CPG Manufacturing and Supply Chain model. |
-| SCA014 | The United Kingdom keeps one allergen list, the list for Great Britain. Northern Ireland has no list of its own. |
+| SCA014 | The United Kingdom is one market and includes Northern Ireland. It keeps one allergen list of fourteen foods, under the country code GB, which applies in Northern Ireland as in Great Britain. The law differs: Northern Ireland applies Regulation (EU) No 1169/2011 and Great Britain its own rules. The design holds no separate entry for Northern Ireland, so a pack rule that differs for Northern Ireland alone is not held. |
 | SCA015 | Nutrition values belong to the product itself, whether it is playing the part of an ingredient, a variant or a finished product. Each value names how it was arrived at from a governed list, so any number of ways can be supported by adding values to the list. |
 | SCA016 | All allergen information about a product is held in one concept. A universal list holds each food once, and each market's list names the food each of its allergens is. A market allergen has one food, or one group of foods, above it. How an allergen came to be associated with a product is held as plain text. |
 | SCA017 | Whether a claim still meets its condition is judged by the person responsible for the claim, from the nutrition values the claim names. The condition is held as wording, and the design does not evaluate it. |
-| SCA018 | Product is used by every industry, so the facts only a consumer goods product has are held in its consumer goods definition. The kind recorded there, Logical or Local, says what the product is in the business. The roles Logical Product and Variant come from how products are arranged with one another, and the two are expected to agree; the design does not enforce it. That a product is an Ingredient is a role found from the formulations it appears in, and is not recorded as a kind. |
+| SCA018 | Product is used by every industry, so the facts only a consumer goods product has are held in its consumer goods definition. The kind recorded there, Logical or Local, says what the product is in the business. The roles Logical Product and Variant come from how products are arranged with one another, and the two are expected to agree; the design does not enforce it. A logical product exists only where a product has variants, and a product with no variants is simply a product with no kind recorded. That a product is an Ingredient is a role found from the formulations it appears in, and is not recorded as a kind. |
 
 ### 2.6 Open questions
 
@@ -257,7 +256,7 @@ Each requirement can be checked against the source beside it. Which rules apply 
 | <a id="req019"></a>REQ019 | Declaration | A product must not carry information that misleads the buyer or suggests it has medicinal properties. | Regulatory lead | [SRC007](https://gimb.public.lu/en/gesond-iessen/bien-manger/etiquettage-nutritionnel.html) |
 | <a id="req020"></a>REQ020 | Declaration | Which rules a product must follow depends on the market it is sold in. | Regulatory lead | [SRC007](https://gimb.public.lu/en/gesond-iessen/bien-manger/etiquettage-nutritionnel.html), [SRC010](https://foodlabelmaker.com/gb/regulatory-hub/fda/food-labeling-packaging/), [SRC027](https://www.legislation.gov.uk/eur/2011/1169/annex/II), [SRC028](https://www.fda.gov/food/food-allergensgluten-free-guidance-documents-regulatory-information/frequently-asked-questions-food-allergen-labeling-guidance-industry), [SRC039](https://www.gov.uk/government/publications/allergen-labelling-for-food-manufacturers/allergen-labelling-for-food-manufacturers) |
 | <a id="req021"></a>REQ021 | Declaration | Where a country of origin is declared on pack, the organisation must be able to show where the ingredient or product comes from. | Regulatory lead | [SRC006](https://teagasc.ie/wp-content/uploads/media/website/rural-economy/rural-development/diversification/5-Pre-Packaged-Food-Labels.pdf) |
-| <a id="req040"></a>REQ040 | Declaration | In Great Britain pre-packed food must declare the same fourteen allergens as the European Union, under rules of its own. A product sold in several markets declares the allergens of each. | Regulatory lead | [SRC039](https://www.gov.uk/government/publications/allergen-labelling-for-food-manufacturers/allergen-labelling-for-food-manufacturers), [SRC027](https://www.legislation.gov.uk/eur/2011/1169/annex/II), [SRC028](https://www.fda.gov/food/food-allergensgluten-free-guidance-documents-regulatory-information/frequently-asked-questions-food-allergen-labeling-guidance-industry) |
+| <a id="req040"></a>REQ040 | Declaration | In the United Kingdom pre-packed food must declare the same fourteen allergens as the European Union. Great Britain applies rules of its own and Northern Ireland applies the European Union regulation. A product sold in several markets declares the allergens of each. | Regulatory lead | [SRC039](https://www.gov.uk/government/publications/allergen-labelling-for-food-manufacturers/allergen-labelling-for-food-manufacturers), [SRC027](https://www.legislation.gov.uk/eur/2011/1169/annex/II), [SRC028](https://www.fda.gov/food/food-allergensgluten-free-guidance-documents-regulatory-information/frequently-asked-questions-food-allergen-labeling-guidance-industry), [SRC049](https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance) |
 | <a id="req041"></a>REQ041 | Declaration | The language of the mandatory label information is decided by the country in which the food is sold. | Regulatory lead | [SRC041](https://food.ec.europa.eu/food-safety/labelling-and-nutrition/food-information-consumers-legislation/language-and-presentation-food-information_en) |
 | <a id="req042"></a>REQ042 | Declaration | The business named on a pack as responsible is the one the food is marketed under or, where that business is not established in the market, the importer, so it can differ from one market to another. | Regulatory lead | [SRC042](https://www.legislation.gov.uk/eur/2011/1169/article/8/data.htm) |
 | <a id="req045"></a>REQ045 | Declaration | An allergen may be declared in two ways: as an allergen the food contains, or as an allergen that may be present through cross-contact that cannot be avoided. A statement that an allergen may be present is voluntary, is used only where the risk cannot be controlled, and is not used for an allergen that is also declared as contained or claimed as absent. | Regulatory lead | [SRC028](https://www.fda.gov/food/food-allergensgluten-free-guidance-documents-regulatory-information/frequently-asked-questions-food-allergen-labeling-guidance-industry), [SRC043](https://www.fda.gov/food/food-labeling-nutrition/food-allergies), [SRC044](https://www.gov.uk/government/publications/precautionary-allergen-labelling/precautionary-allergen-labelling), [SRC045](https://www.fao.org/newsroom/story/no-more-going-nuts-on-food-allergen-labelling/en) |
@@ -300,7 +299,7 @@ What the business must keep, the questions it must be able to answer, and the mi
 | <a id="drq018"></a>DRQ018 | Where a country of origin is declared, which country and what it rests on | Where does this ingredient or product come from, as declared? | On any past date | — | — | [REQ021](#req021) |
 | <a id="drq019"></a>DRQ019 | Which products are the sizes, formats and pack counts of one product definition<br>Which products are only groupings, never made, bought or sold | Which products are sold as versions of this product definition, and how does each differ? | Today | A product that belongs to two product definitions | A product belongs to at most one product definition. | [REQ035](#req035) · [REQ008](#req008) |
 | <a id="drq023"></a>DRQ023 | Each market a product is intended for, named by country or by a wider region, and the dates it is sold there<br>The sales channels a product is sold through in each market, and the dates | Where, and through which channels, is this product sold today? | On any past date | A market named by neither a country nor a region, or by both<br>The same product listed twice in the same market for overlapping dates | Every market names a country or a region, and not both.<br>A product has one listing for each market and period. | [REQ039](#req039) |
-| <a id="drq024"></a>DRQ024 | Which of the fourteen allergens listed for Great Britain a product declares | Which allergens must this pack declare in Great Britain? | Today | — | — | [REQ040](#req040) |
+| <a id="drq024"></a>DRQ024 | Which of the fourteen allergens listed for the United Kingdom a product declares | Which allergens must this pack declare in the United Kingdom? | Today | — | — | [REQ040](#req040) |
 | <a id="drq025"></a>DRQ025 | The language each label item is printed in | In which language is each mandatory item printed for each market? | On any past date | A label item with no language stated | Every label item states its language. | [REQ041](#req041) |
 | <a id="drq026"></a>DRQ026 | Which business a pack names as responsible in each market, and from when | Which business does this pack name as responsible in this market? | On any past date | Two businesses named as responsible for the same product in the same market at the same time | A product names one responsible business for each market and period. | [REQ042](#req042) |
 | <a id="drq027"></a>DRQ027 | Each picture of a product: which side it shows, where the file is held, its file type and the date from which it is current | Which pictures show this product, and which is the current front view? | On any past date | Two current pictures of the same side of one product | A product has one picture of each side for each period. | [REQ043](#req043) |
@@ -586,7 +585,7 @@ The foods that cause allergies, held once for all markets, with a group above th
 
 #### Allergens by market
 
-The food allergens a product must declare, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for Great Britain, so the same food appears once for each market. Each value is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The United States list has nine allergens, the European Union list fourteen and the Great Britain list fourteen.
+The food allergens a product must declare, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for the United Kingdom, Northern Ireland included, which is the country code of the United Kingdom, so the same food appears once for each market. Each value is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The United States list has nine allergens, the European Union list fourteen and the United Kingdom list fourteen.
 
 | List | In DDA | Used for |
 |---|---|---|
@@ -617,20 +616,20 @@ The food allergens a product must declare, listed for each market that requires 
 | **Sulphur dioxide and sulphites (EU)**<br>EU-SULPHITES | European Union. Declared when present at more than 10 mg/kg or 10 mg/L.<br>*Universal allergen: Sulphur dioxide and sulphites* |
 | **Lupin (EU)**<br>EU-LUPIN | European Union. Declared as lupin.<br>*Universal allergen: Lupin* |
 | **Molluscs (EU)**<br>EU-MOLLUSC | European Union. Declared as molluscs.<br>*Universal allergen: Molluscs* |
-| **Celery (GB)**<br>GB-CELERY | Great Britain. Declared as celery.<br>*Universal allergen: Celery* |
-| **Cereals containing gluten (GB)**<br>GB-GLUTEN | Great Britain. Declared by the cereal: wheat, including spelt and Khorasan, rye, barley and oats.<br>*Universal allergen: Cereals containing gluten* |
-| **Crustaceans (GB)**<br>GB-CRUSTACEAN | Great Britain. Declared as crustaceans.<br>*Universal allergen: Crustaceans* |
-| **Eggs (GB)**<br>GB-EGG | Great Britain. Declared as egg.<br>*Universal allergen: Egg* |
-| **Fish (GB)**<br>GB-FISH | Great Britain. Declared as fish.<br>*Universal allergen: Fish* |
-| **Lupin (GB)**<br>GB-LUPIN | Great Britain. Declared as lupin.<br>*Universal allergen: Lupin* |
-| **Milk (GB)**<br>GB-MILK | Great Britain. Declared as milk.<br>*Universal allergen: Milk* |
-| **Molluscs (GB)**<br>GB-MOLLUSC | Great Britain. Declared as molluscs.<br>*Universal allergen: Molluscs* |
-| **Mustard (GB)**<br>GB-MUSTARD | Great Britain. Declared as mustard.<br>*Universal allergen: Mustard* |
-| **Tree nuts (GB)**<br>GB-TREENUT | Great Britain. Declared by the nut: almonds, hazelnuts, walnuts, Brazil nuts, cashews, pecans, pistachios and macadamia nuts.<br>*Universal allergen: Tree nuts* |
-| **Peanuts (GB)**<br>GB-PEANUT | Great Britain. Declared as peanuts.<br>*Universal allergen: Peanuts* |
-| **Sesame seeds (GB)**<br>GB-SESAME | Great Britain. Declared as sesame.<br>*Universal allergen: Sesame* |
-| **Soybeans (GB)**<br>GB-SOY | Great Britain. Declared as soybeans.<br>*Universal allergen: Soybeans* |
-| **Sulphur dioxide and sulphites (GB)**<br>GB-SULPHITES | Great Britain. Declared where above ten parts per million.<br>*Universal allergen: Sulphur dioxide and sulphites* |
+| **Celery (GB)**<br>GB-CELERY | United Kingdom. Declared as celery.<br>*Universal allergen: Celery* |
+| **Cereals containing gluten (GB)**<br>GB-GLUTEN | United Kingdom. Declared by the cereal: wheat, including spelt and Khorasan, rye, barley and oats.<br>*Universal allergen: Cereals containing gluten* |
+| **Crustaceans (GB)**<br>GB-CRUSTACEAN | United Kingdom. Declared as crustaceans.<br>*Universal allergen: Crustaceans* |
+| **Eggs (GB)**<br>GB-EGG | United Kingdom. Declared as egg.<br>*Universal allergen: Egg* |
+| **Fish (GB)**<br>GB-FISH | United Kingdom. Declared as fish.<br>*Universal allergen: Fish* |
+| **Lupin (GB)**<br>GB-LUPIN | United Kingdom. Declared as lupin.<br>*Universal allergen: Lupin* |
+| **Milk (GB)**<br>GB-MILK | United Kingdom. Declared as milk.<br>*Universal allergen: Milk* |
+| **Molluscs (GB)**<br>GB-MOLLUSC | United Kingdom. Declared as molluscs.<br>*Universal allergen: Molluscs* |
+| **Mustard (GB)**<br>GB-MUSTARD | United Kingdom. Declared as mustard.<br>*Universal allergen: Mustard* |
+| **Tree nuts (GB)**<br>GB-TREENUT | United Kingdom. Declared by the nut: almonds, hazelnuts, walnuts, Brazil nuts, cashews, pecans, pistachios and macadamia nuts.<br>*Universal allergen: Tree nuts* |
+| **Peanuts (GB)**<br>GB-PEANUT | United Kingdom. Declared as peanuts.<br>*Universal allergen: Peanuts* |
+| **Sesame seeds (GB)**<br>GB-SESAME | United Kingdom. Declared as sesame.<br>*Universal allergen: Sesame* |
+| **Soybeans (GB)**<br>GB-SOY | United Kingdom. Declared as soybeans.<br>*Universal allergen: Soybeans* |
+| **Sulphur dioxide and sulphites (GB)**<br>GB-SULPHITES | United Kingdom. Declared where above ten parts per million.<br>*Universal allergen: Sulphur dioxide and sulphites* |
 
 #### Whether an allergen is contained or may be present
 
@@ -848,12 +847,7 @@ Values this design contributes to the existing list:
 
 ## 6 Outstanding Decisions
 
-Design choices that remain open.
-
-| ID | Decision | Options |
-|---|---|---|
-| DEC002 | When a supplier tells the organisation that what is inside its ingredient now differs from what was specified, should acting on that notice be part of this design? The design keeps the notice and what it says, and does not keep the action taken. | Keep the action in this design · Leave the action to supplier management |
-| DEC006 | A Local product is a version of a logical product that can be sold. A product that is sold in a single size and format has no logical product above it. Should every sold product have a logical product above it, even where there is only one version, or may a sold product stand alone? | Every sold product has a logical product above it · A sold product may stand alone, and is then Local without a logical product |
+No design choice remains open.
 
 ## Appendix A — Sources
 
@@ -904,36 +898,5 @@ Every statement in this design rests on at least one of these. Each title links 
 | SRC046 | [Regulation (EU) No 1169/2011, Article 9: list of mandatory particulars](https://www.legislation.gov.uk/eur/2011/1169/chapter/IV/adopted) | legislation.gov.uk (UK-published text of the EU Regulation) | Regulator or law | The European rule that storage conditions are printed on the pack. | [REQ046](#req046) |
 | SRC047 | [Questions and answers on the application of Regulation (EU) No 1169/2011](https://www.fsai.ie/getmedia/21d61e0e-f402-4ce5-a683-0d42b8044529/Information-regulation-Commission-qanda.pdf) | European Commission, Health and Consumer Directorate-General | Regulator or law | How the European storage-condition rule applies to the pack. | [REQ046](#req046) |
 | SRC048 | [Guidance for industry: labeling of foods that need refrigeration by consumers](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/guidance-labeling-foods-need-refrigeration-consumers) | US Food and Drug Administration | Regulator or law | The US rule that a food needing refrigeration says so on its pack. | [REQ046](#req046) |
+| SRC049 | [Food allergen labelling and information requirements technical guidance](https://www.gov.uk/government/publications/food-allergen-labelling-and-information-requirements-technical-guidance/food-allergen-labelling-and-information-requirements-technical-guidance) | Food Standards Agency | Regulator or law | The regulator's statement of which law applies in Northern Ireland, and that the same fourteen allergens are listed there. | [REQ040](#req040) |
 
-## Appendix B — Data Modelling Principles
-
-These are the design principles set by DDA in its standard [DMS000000169](https://datadesign.maoperatingsystem.com/models/standards/DMS000000169), reproduced as DDA states them. The last column says how this design meets each one, or why it does not apply.
-
-| # | Principle | Outcome and impact | How this design meets it |
-|---|---|---|---|
-| 1 | Represent the enduring business subject once, and model the roles it performs separately. | Identity survives a change of role, system, or year, and a single view of a traveler stops being a reconciliation exercise. | A product is defined once, as the Product concept. What a product is to another party, such as an ingredient, a variant or a bought-in material, is a role that comes from a relationship, not a field on the product. Suppliers, certifying bodies and the business named on a pack are Legal Entities playing roles in the same way, and a factory or a supplier's site is a Location run by a Legal Entity. One exception applies: some changes make a different product under an external identity rule (see below). |
-| 2 | Understand and approve business meaning before selecting physical structures, tools, or pipelines. | Fewer clarification and rework cycles, and definitions that outlive the platform they were first built on. | The requirements in section 3 and the data requirements in section 4 set out the business meaning first, in business words, each with a source. The requirements draw on published sources alone (assumption SCA004). No tool, pipeline or physical structure is chosen. |
-| 3 | Understand what source data represents before integrating or distributing it. | Reconciliation is done once rather than by every consumer, and the line from source to business meaning stays visible. | The design starts from 43 published sources, listed in Appendix A with the reason each is included. It brings in no source data. A supplier's statements are kept with who made them and whether the organisation checked them. |
-| 4 | Establish enterprise identity for the principal business subjects independently of any analytical product. | Identity survives source replacement, and analytics, operations, and AI all draw on the same answer. | A product is identified by the identifiers it carries, such as a trade item number, an internal material number or a supplier's part number, each with its issuer and dates. Suppliers and documents use the identity DDA already has. Nothing depends on a report or a data product. |
-| 5 | Reports should consume governed business information, not become the place where enterprise information is defined. | Dashboards agree with one another, and the same definitions serve APIs, operations, and AI. | Does not apply. This design defines no reports. |
-| 6 | Author reusable business information once, and publish it through several purpose-built products. | New products are quicker to build because the core design work has already been completed and can be reused. | Applies in part. The product definition is written once so that other models can refer to it (section 5.2). No data product is designed here. |
-| 7 | Model, govern, and preserve relationships with the same care applied to the subjects they connect. | Cross-role questions, operational authorization, and AI context all become answerable rather than reconstructed. | There are nine relationships (section 5.4). Each has a verb that reads naturally in both directions, the role at each end, how many can link, and whether dates are kept. None is reduced to a field on either side. |
-| 8 | Approved business metadata should generate or validate the implementation and its documentation. | Less manual schema work, design and implementation that stay in step, and lineage that is produced rather than written. | The list of changes to make in DDA is generated from the model (147 steps in dependency order), and this document is produced from the same working files. One exception applies: DDA's Products definition disagrees with a requirement (see below). |
-| 9 | Use the language of the business consistently across definitions, governance, product contracts, and delivery. | Non-technical stakeholders can take part in design decisions, and ownership of a definition is unambiguous. | Definitions are written in the business's own words. Each concept shows a plain name beside its DDA name, and the requirements use the vocabulary of the field. |
-| 10 | Business information exists independently of the applications, projects, reports, and AI initiatives that use it. | Institutional knowledge outlives the systems and projects that produced it. | No concept, list of values or relationship refers to an application, a report or a project. |
-| 11 | Package governed information into products with defined consumers, ownership, quality, freshness, access, and lifecycle. | Consumers know what they are getting, and it can be changed without breaking them. | Does not apply. This design defines no data products. |
-| 12 | Publish trusted information at the frequency the business decision actually requires. | Decisions use information at the frequency required without imposing real-time processing where it is unnecessary. | Does not apply. This design defines no publication of information. |
-| 13 | Define privacy, security, quality, retention, provenance, and stewardship as part of information design. | Protection is consistent by construction, and correction, audit, and erasure are possible rather than aspirational. | Sensitivity is set on 52 of the facts the design keeps, where it applies, and 46 are marked critical because they support a legal or safety duty. Retention and provenance are looked after by the platform and are not modelled here. Stewardship and retention are not defined, which is an exception (see below). |
-| 14 | The information architecture should describe the same enduring subjects, capabilities, and relationships through which the business operates. | The business recognizes itself in the model, which is what makes ownership real rather than nominal. | The model uses the things the business itself talks about, products, ingredients, suppliers and certificates, and the arrangements between them, as the requirements describe them. |
-
-A proposed design should state how it satisfies each principle that applies to it. Where one is not satisfied, the exception should name the consequence, the owner, and the route back, rather than being left as a gap for someone to find later. Where a principle does not apply, the table says so. Where one is not fully met, the section below names the consequence, who would resolve it, and how.
-
-### Where the principles and the requirements could not be reconciled
-
-Two principles conflicted with a requirement and could not be reconciled; in each, the design follows the requirement. One more is not met. All other principles are met, or do not apply, as the table above says.
-
-| ID | Principle | What could not be reconciled | Consequence | Owner and what would resolve it |
-|---|---|---|---|---|
-| EXC001 | **1** — Represent the enduring business subject once, and model the roles it performs separately. | **Conflict with a requirement.** An external identity rule makes a change to the declared ingredients, the net quantity, a certification mark or the pack count a different product (requirement REQ009). Principle 1 asks that identity survive changes over time. For these changes it does not. In this conflict the design follows the requirement. ([REQ009](#req009)) | A question about one product over time has to follow a link from the old product to the new one, and cannot rely on a single identity. Anyone counting products before and after such a change will count two. | **Owner:** Regulatory lead<br>Restating REQ009 so that such a change is a new version keeps one identity. The identity-changes concept would then be replaced by formulation versions. |
-| EXC002 | **8** — Approved business metadata should generate or validate the implementation and its documentation. | **Conflict with a requirement.** DDA's Products definition says each product points up to one immediate parent product. Requirement REQ005 says the same ingredient goes into many products, so a product can have many parents and the composition relationship is many to many. In this conflict the design follows the requirement. ([REQ005](#req005)) | If the DDA definition is followed as written, an ingredient could be recorded under only one product. The DDA definition and this design disagree, and an implementation generated from the definition would not meet the requirement. | **Owner:** Data Design Authority owner<br>Rewording the Products definition in DDA so that a product may be used in more than one product removes the conflict. Keeping the wording means restating REQ005 and changing the composition relationship. |
-| EXC003 | **13** — Define privacy, security, quality, retention, provenance, and stewardship as part of information design. | **Not met.** Principle 13 asks for stewardship, retention and provenance to be defined as part of the design. This design names no steward for any concept, sets no retention period for the dated history it keeps, and leaves provenance to the platform. | Nobody is named as accountable for the definition of a concept, list of values or relationship, and nothing says how long formulation, specification or declaration history is kept. | **Owner:** Data Design Authority owner<br>Naming a steward for each domain and setting a retention period for the dated history resolves it. |

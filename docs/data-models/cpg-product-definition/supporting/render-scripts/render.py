@@ -160,7 +160,7 @@ def build_changeset(pkg: Path, countries: list[dict[str, Any]]) -> dict[str, Any
     model = load(pkg / "scope.json")["model"]
     model_text = model["description"]
     add("update", "models", model["dda_id"], model["dda_id"], {
-        "model_description": model_text, "model_relationships": [r["id"] for r in verbs]}, [seq_of[r["id"]] for r in verbs])
+        "model_name": model["name"], "model_description": model_text, "model_relationships": [r["id"] for r in verbs]}, [seq_of[r["id"]] for r in verbs])
 
     for a in attrs:
         f = {"attribute_code": a["code"], "attribute_name": a["code"], "attribute_fqn_name": a["code"],
@@ -234,6 +234,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     head = re.sub(r"\| Document date \| [^|]+ \|", f"| Document date | {today.day} {today.strftime('%B %Y')} |", head)
     head = head.replace("what goes into it, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The full",
                         "what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The full")
+    head = re.sub(r"- \[Appendix B[^\n]*\n", "", head)
     w(head.rstrip("\n"))
     w("")
 
@@ -581,13 +582,16 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # 6 decisions
     w("## 6 Outstanding Decisions")
     w("")
-    w("Design choices that remain open.")
-    w("")
-    w("| ID | Decision | Options |")
-    w("|---|---|---|")
-    for d in state["decisions"]:
-        if d["status"] == "open":
+    open_decisions = [d for d in state["decisions"] if d["status"] == "open"]
+    if open_decisions:
+        w("Design choices that remain open.")
+        w("")
+        w("| ID | Decision | Options |")
+        w("|---|---|---|")
+        for d in open_decisions:
             w(f"| {d['id']} | {d['question']} | {' · '.join(d['options'])} |")
+    else:
+        w("No design choice remains open.")
     w("")
 
     # Appendix A
@@ -602,19 +606,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
         w(f"| {s['id']} | [{s['title']}]({s['url']}) | {s['organisation']} | {SRC_TYPE[s['type']]} | {s['why_included']} | {req_links(sup)} |")
     w("")
 
-    # Appendix B (static, with the figures refreshed)
-    appb = "## Appendix B" + prev_text.split("## Appendix B", 1)[1]
-    act = attrs
-    n_class = sum(1 for a in act if a["classification"])
-    n_crit = sum(1 for a in act if a["critical"])
-    appb = re.sub(r"design starts from \d+ published sources", f"design starts from {len(sources)} published sources", appb)
-    appb = re.sub(r"There are \w+ relationships \(section 5\.4\)", f"There are {words(len(verbs))} relationships (section 5.4)", appb)
-    appb = re.sub(r"\(\d+ steps in dependency order\)", f"({len(changeset['operations'])} steps in dependency order)", appb)
-    appb = re.sub(r"Sensitivity is set on \d+ of the facts the design keeps, where it applies, and \d+ are marked critical",
-                  f"Sensitivity is set on {n_class} of the facts the design keeps, where it applies, and {n_crit} are marked critical", appb)
-    appb = appb.replace("Suppliers, certifying bodies and the business named on a pack are Legal Entities playing roles in the same way.",
-                        "Suppliers, certifying bodies and the business named on a pack are Legal Entities playing roles in the same way.")
-    w(appb.rstrip("\n"))
+
     w("")
     return "\n".join(out)
 

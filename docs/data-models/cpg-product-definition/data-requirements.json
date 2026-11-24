@@ -603,10 +603,10 @@
       "REQ040"
     ],
     "must_record": [
-      "Which of the fourteen allergens listed for Great Britain a product declares"
+      "Which of the fourteen allergens listed for the United Kingdom a product declares"
     ],
     "must_answer": [
-      "Which allergens must this pack declare in Great Britain?"
+      "Which allergens must this pack declare in the United Kingdom?"
     ],
     "temporality": "current",
     "must_prevent": [],
