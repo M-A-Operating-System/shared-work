@@ -362,8 +362,8 @@
       "mirror": "LegalEntityPortCos"
     },
     "REL004": {
-      "forward": "LegalEntityParallelVehicles",
-      "mirror": "LegalEntityParallelVehicles"
+      "forward": "LegalEntityFundSideVehicles",
+      "mirror": "LegalEntityFundMainFunds"
     },
     "REL005": {
       "forward": "LegalEntityTransactions",

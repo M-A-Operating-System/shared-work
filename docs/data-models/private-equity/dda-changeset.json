@@ -652,8 +652,8 @@
       "fields": {
         "relationship_code": "LegalEntityFundParallels",
         "relationship_description": "Two funds or vehicles invest side by side, for example a main fund and its parallel fund, an alternative investment vehicle or a co-investment vehicle, for as long as they do. The kind of vehicle belongs to the link. It is not an investor's commitment to a fund.",
-        "relationship_forward_verb": "Invests Alongside",
-        "relationship_inverse_verb": "Invests Alongside",
+        "relationship_forward_verb": "Has Side Vehicle",
+        "relationship_inverse_verb": "Is Side Vehicle Of",
         "relationship_source_role": "Parallel Vehicle",
         "relationship_target_role": "Parallel Vehicle",
         "relationship_source_role_plural": "Parallel Vehicles",
