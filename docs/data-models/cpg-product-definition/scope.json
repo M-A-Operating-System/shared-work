@@ -52,6 +52,10 @@
     {
       "id": "SCI012",
       "statement": "The core product, and the hierarchy of what goes into what: which products and ingredients make up each product, to any depth. This design holds both, and other models, including CPG Manufacturing and Supply Chain, refer to them and do not hold their own"
+    },
+    {
+      "id": "SCI013",
+      "statement": "The kinds of claim a pack can make, nutrition content, comparison, health and reduction of disease risk, and the authorisation a health claim relies on"
     }
   ],
   "out_of_scope": [
@@ -201,6 +205,14 @@
     {
       "id": "SCA018",
       "statement": "Product is used by every industry, so the facts only a consumer goods product has are held in its consumer goods definition. The kind recorded there, Logical or Local, says what the product is in the business. The roles Logical Product and Variant come from how products are arranged with one another, and the two are expected to agree; the design does not enforce it. A logical product exists only where a product has variants, and a product with no variants is simply a product with no kind recorded. That a product is an Ingredient is a role found from the formulations it appears in, and is not recorded as a kind."
+    },
+    {
+      "id": "SCA019",
+      "statement": "Whether a health claim has the authorisation it needs is judged by the person responsible for the claim. The design holds a reference to the authorisation and does not check it against a register. The register that authorises a claim in Northern Ireland has not been read, and the reference is held whichever register it is."
+    },
+    {
+      "id": "SCA020",
+      "statement": "The design treats the claim the United States calls a structure/function claim as a health claim, and the claim it calls a health claim as a reduction of disease risk claim, because each says what its counterpart in the European Union and the United Kingdom says."
     }
   ],
   "questions_unanswered": [

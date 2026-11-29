@@ -11,7 +11,9 @@ Package for the **CPG - Product Definition** data model (Food and Beverage; DDA 
 | `supporting/editorial-review.md` | The same-agent reading of the 10 November 2026 version. It applies to that version only |
 | `supporting/render-scripts/` | `render.py <package> <static-source.md> <out.md>` and the static source it copies the cover and sections 1.1 and 1.2 from |
 
-## Status (2026-11-24)
+## Status (2026-11-29)
+
+- **Health claims (29 November 2026):** health claims are in scope (review D-3). The claims concept (`ProductClaims`, SBJ008) holds four kinds in one list (LKP006): nutrition content, comparison, health, and reduction of disease risk. A claim also holds the authorisation it relies on where one is needed (ATR099). The United States structure/function claim is treated as a health claim and its health claim as a reduction of disease risk claim (SCA020). Six new sources (SRC050–SRC055) and four requirements (REQ048–REQ051). Applied by `supporting/render-scripts/apply_health_claims.py`.
 
 - **Decisions (24 November 2026):** the model is named "CPG - Product Definition" and the change package renames the DDA record; the United Kingdom market includes Northern Ireland (SCA014, new source SRC049, allergen list described as the United Kingdom's); Appendix B is dropped from the lite edition; DEC006 (a logical product exists only where there are variants) and DEC002 (acting on a supplier's notice is out of the design) are decided, so the document holds no open choice. Applied by `supporting/render-scripts/apply_decisions_1124.py` and `render.py`.
 
@@ -23,7 +25,7 @@ Package for the **CPG - Product Definition** data model (Food and Beverage; DDA 
 
 - Validator v31.5 (`validate.py <package>`): **0 blocking, 0 material, 2 advisory** (the word *entity* in one concept and one list definition, the field's own word).
 - Run with `--document`, the document reports four hits: three come from the supplied house text (the full-edition section names, "review" in the cover paragraph, "changed" in section 1.1) and ER02, because the recorded editorial review applies to an earlier version.
-- 42 requirements, 28 data requirements, 3 domains (all reused), 21 concepts (4 reused, 17 new), 18 roles, 9 relationships, 85 attributes, 19 lists of values (15 new, 2 extended, 2 reused), 44 sources, 39 test cases (36 pass, 3 accepted limits). The change package has 147 operations.
+- 46 requirements, 29 data requirements, 3 domains (all reused), 21 concepts (4 reused, 17 new), 18 roles, 9 relationships, 86 attributes, 19 lists of values (15 new, 2 extended, 2 reused), 50 sources, 40 test cases (37 pass, 3 accepted limits). The change package has 148 operations.
 - Reconciled with DDA on 2026-11-16: the baseline (13 domains, 86 lookup types, 28 standards) is refreshed. The unit-of-measure list is `UniversalUnitOfMeasureCodes` (DLT000000156), shared with Manufacturing.
 
 ## Decisions
@@ -36,6 +38,5 @@ Package for the **CPG - Product Definition** data model (Food and Beverage; DDA 
 ## Still open
 
 - An independent reading of the current document (ER02). The recorded editorial review applies to an earlier version.
-- Health claims, in or out of scope (review D-3).
 - Evidence items E01–E05 and the design findings M05–M09, X02 in the review.
 - The change package is unapplied, and the unit-of-measure list in DDA (DLT000000156) still has no values.

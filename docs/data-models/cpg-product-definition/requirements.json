@@ -656,5 +656,60 @@
     ],
     "status": "active",
     "withdrawn_reason": null
+  },
+  {
+    "id": "REQ048",
+    "category": "Declaration",
+    "statement": "A claim is of one of three kinds: about the nutrition of the food, about a relationship between the food and health, or about reducing the risk of a disease. The kind decides what the claim must meet.",
+    "owner": "Regulatory lead",
+    "subgroup_id": null,
+    "satisfied_by": "model",
+    "source_ids": [
+      "SRC050",
+      "SRC053"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "REQ049",
+    "category": "Declaration",
+    "statement": "In the European Union and the United Kingdom a health claim may only be made where it is authorised and on the register of authorised claims, and under the conditions of that authorisation.",
+    "owner": "Regulatory lead",
+    "subgroup_id": null,
+    "satisfied_by": "model",
+    "source_ids": [
+      "SRC051",
+      "SRC052"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "REQ050",
+    "category": "Declaration",
+    "statement": "In the United States a claim that a food may reduce the risk of a disease must be authorised by FDA. A claim about how a nutrient affects the structure or function of the body is not authorised in advance and cannot be a claim about a disease.",
+    "owner": "Regulatory lead",
+    "subgroup_id": null,
+    "satisfied_by": "model",
+    "source_ids": [
+      "SRC054",
+      "SRC055"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "REQ051",
+    "category": "Declaration",
+    "statement": "A health claim must be accompanied by statements: the value of a varied diet and healthy lifestyle, the amount and pattern of consumption needed, a note to those who should avoid the food, and a warning where excess could be a risk. A claim of reduced disease risk must also say that the disease has several risk factors.",
+    "owner": "Regulatory lead",
+    "subgroup_id": null,
+    "satisfied_by": "model",
+    "source_ids": [
+      "SRC051"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
   }
 ]

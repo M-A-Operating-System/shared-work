@@ -647,7 +647,7 @@
       "fields": {
         "lookup_type_code": "ProductClaimsTypes",
         "lookup_type_name": "ProductClaimsTypes",
-        "lookup_type_description": "The two kinds of claim a pack can make, which decide the conditions it must meet: a claim about what the food contains, and a claim that compares it with another product.",
+        "lookup_type_description": "The four kinds of claim a pack can make, which decide the conditions it must meet: a claim about what the food contains, a claim that compares it with another product, a claim of a relationship to health, and a claim of a lower risk of disease. You can rely on it to say which kind a claim is. It is not the nutrient a claim is about or the authorisation it relies on, which the claim holds separately.",
         "lookups": [
           {
             "lookup_code": "CONTENT",
@@ -658,6 +658,16 @@
             "lookup_code": "COMPARATIVE",
             "lookup_name": "Comparative claim",
             "lookup_description": "Rests on a stated difference against a named comparator."
+          },
+          {
+            "lookup_code": "HEALTH",
+            "lookup_name": "Health claim",
+            "lookup_description": "Says a food, or something in it, has a relationship to health, such as that calcium helps maintain normal bones. It rests on an authorisation and on conditions of use. The United States calls this a structure/function claim."
+          },
+          {
+            "lookup_code": "RISK_REDUCTION",
+            "lookup_name": "Reduction of disease risk claim",
+            "lookup_description": "Says a food, or something in it, reduces the risk of a disease. It rests on its own authorisation and must say that the disease has several risk factors. The United States calls this a health claim."
           }
         ]
       },
@@ -1290,7 +1300,7 @@
       "fields": {
         "concept_code": "ProductClaims",
         "concept_name": "ProductClaims",
-        "concept_description": "There is one of these for each claim a pack makes in a market. You can rely on it for the wording, the nutrient it is about where it is about one, and the condition it rests on. It is not the nutrition values a condition rests on, which are kept as nutrition values, and the product a claim compares with is named through the comparison relationship.",
+        "concept_description": "There is one of these for each claim a pack makes in a market. You can rely on it for the kind of claim, the wording, the nutrient it is about where it is about one, the condition it rests on, and the authorisation it relies on where one is needed. It is not the nutrition values a condition rests on, which are kept as nutrition values, and the product a claim compares with is named through the comparison relationship.",
         "concept_parent": "SBJ019",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -2721,7 +2731,7 @@
         "attribute_code": "ProductClaimsType",
         "attribute_name": "ProductClaimsType",
         "attribute_fqn_name": "ProductClaimsType",
-        "attribute_description": "What kind of claim this is: a content claim or a comparison. This fact is kept in this one place for a claim.",
+        "attribute_description": "What kind of claim this is: a content claim, a comparison, a health claim or a reduction of disease risk claim. This fact is kept in this one place for a claim.",
         "attribute_type": "LOOKUP",
         "attribute_lookup_type": "LKP006",
         "attribute_class": "PUBLIC",
@@ -2761,7 +2771,7 @@
         "attribute_code": "ProductClaimsCondition",
         "attribute_name": "ProductClaimsCondition",
         "attribute_fqn_name": "ProductClaimsCondition",
-        "attribute_description": "The condition the claim rests on and the figure it requires, such as at least a set share of the daily intake in a serving. This fact is kept in this one place for a claim.",
+        "attribute_description": "The condition the claim rests on and the figure it requires, such as at least a set share of the daily intake in a serving, or, for a health claim, its conditions of use and the statements that must accompany it. This fact is kept in this one place for a claim.",
         "attribute_type": "LONGTEXT",
         "attribute_class": "PUBLIC",
         "attribute_concept": "SBJ008"
@@ -3479,6 +3489,25 @@
       "depends_on": [
         32,
         17
+      ]
+    },
+    {
+      "seq": 148,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR099",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductClaimsAuthorisation",
+        "attribute_name": "ProductClaimsAuthorisation",
+        "attribute_fqn_name": "ProductClaimsAuthorisation",
+        "attribute_description": "The authorisation the claim relies on where one is needed: its entry on the register of authorised claims, the regulation under which FDA authorises it, or the notice given to FDA. This fact is kept in this one place for a claim.",
+        "attribute_type": "TEXT",
+        "attribute_class": "PUBLIC",
+        "attribute_concept": "SBJ008"
+      },
+      "depends_on": [
+        34
       ]
     }
   ]

@@ -777,5 +777,107 @@
     "status": "active",
     "withdrawn_reason": null,
     "applies": "United Kingdom, including Northern Ireland"
+  },
+  {
+    "id": "SRC050",
+    "title": "Regulation (EC) No 1924/2006, Article 2: definitions",
+    "organisation": "UK Government (legislation.gov.uk)",
+    "url": "https://legislation.gov.uk/eur/2006/1924/article/2/data.htm",
+    "retrieved": "2026-11-29",
+    "scope_ids": [
+      "SCI004",
+      "SCI013"
+    ],
+    "type": "regulatory",
+    "establishes": "A nutrition claim says a food has beneficial nutritional properties through its energy or its nutrients. A health claim says a relationship exists between a food, or one of its constituents, and health. A reduction of disease risk claim is a health claim that says the food significantly reduces a risk factor in the development of a human disease.",
+    "why_included": "What each of the three kinds of claim means.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "European Union and United Kingdom"
+  },
+  {
+    "id": "SRC051",
+    "title": "Regulation (EC) No 1924/2006, Chapter IV: health claims",
+    "organisation": "UK Government (legislation.gov.uk)",
+    "url": "https://www.legislation.gov.uk/eur/2006/1924/chapter/IV",
+    "retrieved": "2026-11-29",
+    "scope_ids": [
+      "SCI004",
+      "SCI013"
+    ],
+    "type": "regulatory",
+    "establishes": "Health claims are prohibited unless they are authorised and on the authorised list. A health claim must be accompanied by a statement on a varied, balanced diet and a healthy lifestyle, the amount and pattern of consumption needed, a note to those who should avoid the food where relevant, and a warning where excess could be a risk. A reduction of disease risk claim must also say that the disease has several risk factors.",
+    "why_included": "The authorisation a health claim needs, and what must accompany it.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "European Union and United Kingdom"
+  },
+  {
+    "id": "SRC052",
+    "title": "Nutrition and health claims from 1 January 2021",
+    "organisation": "Department of Health and Social Care",
+    "url": "https://www.gov.uk/government/publications/nutrition-and-health-claims-from-1-january-2021",
+    "retrieved": "2026-11-29",
+    "scope_ids": [
+      "SCI004",
+      "SCI013"
+    ],
+    "type": "regulatory",
+    "establishes": "In Great Britain only claims authorised on the Great Britain nutrition and health claims register may be used, and a separate annex lists health claims authorised on proprietary data.",
+    "why_included": "Where the authorisation for a claim in Great Britain is held.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "Great Britain"
+  },
+  {
+    "id": "SRC053",
+    "title": "Label Claims for Food & Dietary Supplements",
+    "organisation": "US Food and Drug Administration",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/label-claims-food-dietary-supplements",
+    "retrieved": "2026-11-29",
+    "scope_ids": [
+      "SCI004",
+      "SCI013"
+    ],
+    "type": "regulatory",
+    "establishes": "FDA describes three categories of claim defined by statute or regulation: health claims, nutrient content claims and structure/function claims.",
+    "why_included": "The kinds of claim a pack can make in the United States.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "United States"
+  },
+  {
+    "id": "SRC054",
+    "title": "Structure/Function Claims",
+    "organisation": "US Food and Drug Administration",
+    "url": "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/structurefunction-claims",
+    "retrieved": "2026-11-29",
+    "scope_ids": [
+      "SCI004",
+      "SCI013"
+    ],
+    "type": "regulatory",
+    "establishes": "A structure/function claim says how a nutrient or dietary ingredient affects the normal structure or function of the body and cannot be a claim about a disease. For a dietary supplement the maker must tell FDA of the claim within 30 days of marketing; for a conventional food FDA requires no notification.",
+    "why_included": "What a structure/function claim is and when FDA must be told of it.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "United States"
+  },
+  {
+    "id": "SRC055",
+    "title": "Authorized Health Claims That Meet the Significant Scientific Agreement (SSA) Standard",
+    "organisation": "US Food and Drug Administration",
+    "url": "https://www.fda.gov/food/food-labeling-nutrition/authorized-health-claims-meet-significant-scientific-agreement-ssa-standard",
+    "retrieved": "2026-11-29",
+    "scope_ids": [
+      "SCI004",
+      "SCI013"
+    ],
+    "type": "regulatory",
+    "establishes": "An authorised health claim says a food or food component may reduce the risk of a disease or health-related condition. FDA allows it only where there is significant scientific agreement, and the authorised claims are listed in 21 CFR 101.72 to 101.83.",
+    "why_included": "That a United States health claim needs FDA authorisation.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "United States"
   }
 ]

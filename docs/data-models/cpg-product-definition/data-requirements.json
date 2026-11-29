@@ -823,5 +823,27 @@
     "withdrawn_reason": null,
     "prevent_how": [],
     "prevent_resolution": []
+  },
+  {
+    "id": "DRQ033",
+    "business_requirement_ids": [
+      "REQ048",
+      "REQ049",
+      "REQ050",
+      "REQ051"
+    ],
+    "must_record": [
+      "The kind of each claim: nutrition content, comparison, health or reduction of disease risk",
+      "For a health claim, the authorisation it relies on and the statements that must accompany it"
+    ],
+    "must_answer": [
+      "Which health claims does this pack make, and what authorisation does each rely on?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [],
+    "prevent_resolution": []
   }
 ]

@@ -617,7 +617,7 @@
   {
     "id": "LKP006",
     "code": "ProductClaimsTypes",
-    "definition": "The two kinds of claim a pack can make, which decide the conditions it must meet: a claim about what the food contains, and a claim that compares it with another product.",
+    "definition": "The four kinds of claim a pack can make, which decide the conditions it must meet: a claim about what the food contains, a claim that compares it with another product, a claim of a relationship to health, and a claim of a lower risk of disease. You can rely on it to say which kind a claim is. It is not the nutrient a claim is about or the authorisation it relies on, which the claim holds separately.",
     "scope": "concept",
     "values": [
       {
@@ -629,6 +629,16 @@
         "code": "COMPARATIVE",
         "name": "Comparative claim",
         "definition": "Rests on a stated difference against a named comparator."
+      },
+      {
+        "code": "HEALTH",
+        "name": "Health claim",
+        "definition": "Says a food, or something in it, has a relationship to health, such as that calcium helps maintain normal bones. It rests on an authorisation and on conditions of use. The United States calls this a structure/function claim."
+      },
+      {
+        "code": "RISK_REDUCTION",
+        "name": "Reduction of disease risk claim",
+        "definition": "Says a food, or something in it, reduces the risk of a disease. It rests on its own authorisation and must say that the disease has several risk factors. The United States calls this a health claim."
       }
     ],
     "dda_action": "create",
@@ -636,11 +646,15 @@
     "reuse_search": "Read all 67 lookup types in DDA; none governs claims. No other list in this model does.",
     "used_here": null,
     "data_requirement_ids": [
-      "DRQ010"
+      "DRQ010",
+      "DRQ033"
     ],
     "evidence_source_ids": [
       "SRC013",
-      "SRC014"
+      "SRC014",
+      "SRC050",
+      "SRC051",
+      "SRC053"
     ],
     "status": "active",
     "withdrawn_reason": null
