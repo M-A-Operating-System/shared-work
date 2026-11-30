@@ -113,7 +113,7 @@ We identify the relationships between actors and objects and express them as cle
 
 #### Step 4 — Identify Lifecycle Events
 
-We identify the events that actors, roles, and objects pass through as they live their natural lives and interact within business processes. These events include when an object is created, changed, activated, transferred, or retired; a subject assumes or ceases a role; or a relationship is established, modified, or ended. This determines what data must be captured at each stage.
+We identify the events that actors, roles, and objects pass through as they live their natural lives and interact within business processes. These events include when an object is created, activated, transferred, or retired; a subject assumes or ceases a role; or a relationship is established or ended. This determines what data must be captured at each stage.
 
 #### Step 5 — Design Logical Data Models
 
