@@ -775,11 +775,6 @@
             "lookup_code": "PCT",
             "lookup_name": "Per cent",
             "lookup_description": "A share of the whole, in per cent."
-          },
-          {
-            "lookup_code": "CASE",
-            "lookup_name": "Case",
-            "lookup_description": "A count of cases."
           }
         ]
       },
@@ -1031,7 +1026,7 @@
       "fields": {
         "concept_code": "Product",
         "concept_name": "Product",
-        "concept_description": "There is one of these for each product the business sells, for each ingredient or packaging item it buys to make one, and for each product definition that only groups related sizes and packs. Everything else about a product refers back to it: what it is made from, what it must be, how long it lasts and what its pack says are each kept in their own concept. It is not a batch, which is one production run of a product, and it is not the facts that only a consumer goods product has, which the product's consumer goods definition holds.",
+        "concept_description": "There is one of these for each product the business sells, for each ingredient or packaging item it buys to make one, and for each logical product that only groups related sizes and packs. Everything else about a product refers back to it: what it is made from, what it must be, how long it lasts and what its pack says are each kept in their own concept. It is not a batch, which is one production run of a product, and it is not the facts that only a consumer goods product has, which the product's consumer goods definition holds.",
         "concept_parent": "DMC000000100",
         "concept_parent_rel": "ONE_TO_ONE_OPTIONAL",
         "concept_is_domain": "DMD000000032"
@@ -1365,7 +1360,7 @@
       "fields": {
         "role_code": "CPGLogicalProduct",
         "role_name": "Logical Product",
-        "role_description": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what the versions share and is never itself made, bought or sold. It is not an Ingredient, which is defined by where a product goes and not by what it groups. A product definition with no sizes or packs left stops being a Logical Product, and its history remains on record.",
+        "role_description": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what the versions share and is never itself made, bought or sold. It is not an Ingredient, which is defined by where a product goes and not by what it groups. A logical product with no sizes or packs left stops being a Logical Product, and its history remains on record.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1632,7 +1627,7 @@
       "fields": {
         "relationship_code": "ProductVariants",
         "relationship_name": "ProductVariants",
-        "relationship_description": "A product belongs to a product definition for as long as it is one of that definition's sizes, formats or pack counts. This is the grouping arrangement. While it holds, the product is sold and counted on its own, and what the versions share is held once on the definition. A definition groups many products and a product belongs to one definition at a time. The kind of difference, such as size, format or pack count, and its value belong to the arrangement and are kept here. It does not say what goes into a product, which is its formulation, and a product definition is never made, bought or sold. To tell it apart from other arrangements between two products, ask whether the one is only another size or pack of the same thing.",
+        "relationship_description": "A product belongs to a logical product for as long as it is one of that definition's sizes, formats or pack counts. This is the grouping arrangement. While it holds, the product is sold and counted on its own, and what the versions share is held once on the definition. A definition groups many products and a product belongs to one definition at a time. The kind of difference, such as size, format or pack count, and its value belong to the arrangement and are kept here. It does not say what goes into a product, which is its formulation, and a logical product is never made, bought or sold. To tell it apart from other arrangements between two products, ask whether the one is only another size or pack of the same thing.",
         "relationship_domain": "DMD000000032",
         "relationship_destination_domain": "DMD000000032",
         "relationship_forward_verb": "Belongs To",
@@ -2013,7 +2008,7 @@
         "attribute_code": "ProductClaimComparatorsBasis",
         "attribute_name": "ProductClaimComparatorsBasis",
         "attribute_fqn_name": "ProductClaimComparatorsBasis",
-        "attribute_description": "What the claim is compared against: a named product, the average of leading brands, or a food composition database. This fact is kept in this one place for a comparison.",
+        "attribute_description": "What the claim is compared against: a named product, the average of leading brands, or a food composition database. The basis also says the category of foods the comparison is made within and the range of foods taken into account. This fact is kept in this one place for a comparison.",
         "attribute_type": "TEXT",
         "attribute_class": "PUBLIC",
         "attribute_relationship": "REL004"

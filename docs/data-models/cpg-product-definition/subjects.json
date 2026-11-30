@@ -2,7 +2,7 @@
   {
     "id": "SBJ001",
     "code": "Product",
-    "definition": "There is one of these for each product the business sells, for each ingredient or packaging item it buys to make one, and for each product definition that only groups related sizes and packs. Everything else about a product refers back to it: what it is made from, what it must be, how long it lasts and what its pack says are each kept in their own concept. It is not a batch, which is one production run of a product, and it is not the facts that only a consumer goods product has, which the product's consumer goods definition holds.",
+    "definition": "There is one of these for each product the business sells, for each ingredient or packaging item it buys to make one, and for each logical product that only groups related sizes and packs. Everything else about a product refers back to it: what it is made from, what it must be, how long it lasts and what its pack says are each kept in their own concept. It is not a batch, which is one production run of a product, and it is not the facts that only a consumer goods product has, which the product's consumer goods definition holds.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -175,8 +175,7 @@
     ],
     "evidence_source_ids": [
       "SRC005",
-      "SRC011",
-      "SRC012"
+      "SRC011"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -234,8 +233,8 @@
       "DRQ033"
     ],
     "evidence_source_ids": [
-      "SRC013",
-      "SRC014",
+      "SRC057",
+      "SRC059",
       "SRC007",
       "SRC050",
       "SRC051"

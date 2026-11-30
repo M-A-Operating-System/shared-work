@@ -76,7 +76,7 @@
     "id": "ROL004",
     "name": "Logical Product",
     "plural": "Logical Products",
-    "definition": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what the versions share and is never itself made, bought or sold. It is not an Ingredient, which is defined by where a product goes and not by what it groups. A product definition with no sizes or packs left stops being a Logical Product, and its history remains on record.",
+    "definition": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what the versions share and is never itself made, bought or sold. It is not an Ingredient, which is defined by where a product goes and not by what it groups. A logical product with no sizes or packs left stops being a Logical Product, and its history remains on record.",
     "played_by_domain_ids": [
       "DOM001"
     ],
@@ -160,7 +160,8 @@
       "REQ018"
     ],
     "evidence_source_ids": [
-      "SRC014"
+      "SRC057",
+      "SRC059"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -182,7 +183,8 @@
       "REQ018"
     ],
     "evidence_source_ids": [
-      "SRC014"
+      "SRC057",
+      "SRC059"
     ],
     "status": "active",
     "withdrawn_reason": null

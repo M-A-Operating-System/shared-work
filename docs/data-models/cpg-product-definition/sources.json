@@ -61,7 +61,7 @@
       "SCI002",
       "SCI004"
     ],
-    "type": "regulatory",
+    "type": "practitioner",
     "establishes": "The ingredient list covers all ingredients in descending order of weight as recorded at the time of their use in manufacture, each designated by its specific name.",
     "why_included": "Fixes the basis of the order — weight at the time of use, not weight in the finished product.",
     "status": "active",
@@ -77,7 +77,7 @@
     "scope_ids": [
       "SCI004"
     ],
-    "type": "regulatory",
+    "type": "practitioner",
     "establishes": "A nutrition declaration must show energy, fat, saturates, carbohydrate, sugars, protein and salt, and may show more. The values are for the food as sold, or as prepared where preparation instructions are given.",
     "why_included": "Names exactly which values must be declared, and on what basis.",
     "status": "active",
@@ -126,7 +126,7 @@
     "scope_ids": [
       "SCI004"
     ],
-    "type": "regulatory",
+    "type": "practitioner",
     "establishes": "Nine major food allergens must be declared by the food they come from — whey is declared as milk.",
     "why_included": "Establishes that an allergen is declared by its source food, including where it arrives inside another ingredient.",
     "status": "active",
@@ -193,8 +193,8 @@
     "type": "standard",
     "establishes": "To calculate nutrition from a recipe, weigh each ingredient and allow for the edible part. Then allow for yield and nutrient loss in preparation, add the values up, and divide by what the recipe produced.",
     "why_included": "Sets out the steps, and therefore what the model must hold for the calculation to be repeatable.",
-    "status": "active",
-    "withdrawn_reason": null,
+    "status": "withdrawn",
+    "withdrawn_reason": "Outside the three markets covered. Replaced by Regulation (EC) No 1924/2006 (SRC057, SRC058), 21 CFR 101.13 (SRC059) and the European Food Information Resource page (SRC011).",
     "applies": "Hong Kong"
   },
   {
@@ -209,8 +209,8 @@
     "type": "regulatory",
     "establishes": "A nutrition content claim may be made only where stated conditions are met. A source of a vitamin needs at least 10% of the reference daily intake in a serving, and a good source at least 25%. The claim obliges the label to carry the figure.",
     "why_included": "Shows a claim is conditional on a declared value, so claims cannot be held apart from the values they rest on.",
-    "status": "active",
-    "withdrawn_reason": null,
+    "status": "withdrawn",
+    "withdrawn_reason": "Outside the three markets covered. Replaced by Regulation (EC) No 1924/2006 (SRC057, SRC058), 21 CFR 101.13 (SRC059) and the European Food Information Resource page (SRC011).",
     "applies": "Australia and New Zealand"
   },
   {
@@ -225,8 +225,8 @@
     "type": "regulatory",
     "establishes": "A comparative claim requires a comparison against similar products. The difference must be at least 25% in energy or a macronutrient. The claim must name its comparator, such as the average of leading brands or a food composition database.",
     "why_included": "The only source establishing that a claim may depend on another product, which the model must be able to name.",
-    "status": "active",
-    "withdrawn_reason": null,
+    "status": "withdrawn",
+    "withdrawn_reason": "Outside the three markets covered. Replaced by Regulation (EC) No 1924/2006 (SRC057, SRC058), 21 CFR 101.13 (SRC059) and the European Food Information Resource page (SRC011).",
     "applies": "Hong Kong"
   },
   {
@@ -710,7 +710,7 @@
     "scope_ids": [
       "SCI004"
     ],
-    "type": "standard",
+    "type": "practitioner",
     "establishes": "Codex Alimentarius Commission guidelines limit precautionary allergen labels to cases where cross-contact cannot be prevented or controlled and the exposure is above stated thresholds.",
     "why_included": "The international rule for when an allergen is stated as possibly present.",
     "status": "active",
@@ -879,5 +879,85 @@
     "status": "active",
     "withdrawn_reason": null,
     "applies": "United States"
+  },
+  {
+    "id": "SRC056",
+    "title": "Regulation (EU) No 1169/2011, Annex VII, Part A",
+    "organisation": "UK Government (legislation.gov.uk)",
+    "url": "https://www.legislation.gov.uk/eur/2011/1169/annex/VII",
+    "retrieved": "2026-11-30",
+    "scope_ids": [
+      "SCI004"
+    ],
+    "type": "regulatory",
+    "establishes": "Ingredients that make up less than 2% of the finished product may be listed in a different order after the other ingredients.",
+    "why_included": "The rule behind the order ingredients are listed in, and the exception for small amounts.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "European Union and United Kingdom"
+  },
+  {
+    "id": "SRC057",
+    "title": "Regulation (EC) No 1924/2006, Chapter III: nutrition claims",
+    "organisation": "UK Government (legislation.gov.uk)",
+    "url": "https://www.legislation.gov.uk/eur/2006/1924/chapter/III",
+    "retrieved": "2026-11-30",
+    "scope_ids": [
+      "SCI004"
+    ],
+    "type": "regulatory",
+    "establishes": "Nutrition claims are permitted only if they are listed in the Annex and meet its conditions. A comparison may be made only between foods of the same category, taking account of a range of foods of that category, stating the difference in the quantity of a nutrient or the energy value, and relating to the same quantity of food.",
+    "why_included": "The conditions a nutrition claim must meet, and what a comparison must hold.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "European Union and United Kingdom"
+  },
+  {
+    "id": "SRC058",
+    "title": "Regulation (EC) No 1924/2006, Article 7: nutrition labelling",
+    "organisation": "UK Government (legislation.gov.uk)",
+    "url": "https://legislation.gov.uk/eur/2006/1924/article/7/data.xht",
+    "retrieved": "2026-11-30",
+    "scope_ids": [
+      "SCI004"
+    ],
+    "type": "regulatory",
+    "establishes": "Nutrition labelling is mandatory for a product that carries a nutrition or health claim, and the amount of any substance a claim relates to must be declared in the same field of vision.",
+    "why_included": "That a claim obliges the label to carry the figure behind it.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "European Union and United Kingdom"
+  },
+  {
+    "id": "SRC059",
+    "title": "21 CFR 101.13: nutrient content claims, general principles",
+    "organisation": "Legal Information Institute, Cornell Law School (text of the regulation)",
+    "url": "https://www.law.cornell.edu/cfr/text/21/101.13",
+    "retrieved": "2026-11-30",
+    "scope_ids": [
+      "SCI004"
+    ],
+    "type": "regulatory",
+    "establishes": "A nutrient content claim may not appear on a label unless it is made in accordance with the regulation. A relative claim must name the reference food and state the percentage or fraction by which the labelled food differs, and nutrition labelling must be provided for any food for which such a claim is made.",
+    "why_included": "The conditions a nutrient content claim must meet in the United States, and what a comparison must state.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "United States"
+  },
+  {
+    "id": "SRC060",
+    "title": "GTIN decision support tool: declared net content",
+    "organisation": "GS1",
+    "url": "https://gs1.org/1/gtinrules/en/rule/266/declared-net-content",
+    "retrieved": "2026-11-30",
+    "scope_ids": [
+      "SCI001"
+    ],
+    "type": "standard",
+    "establishes": "A new GTIN is required for any increase or decrease in the legally required declared net content of a trade item.",
+    "why_included": "The identity rule for a change to the net quantity of a product.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "Global GS1 rules"
   }
 ]

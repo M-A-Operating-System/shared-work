@@ -62,7 +62,7 @@
     ],
     "status": "active",
     "withdrawn_reason": null,
-    "definition": "A product belongs to a product definition for as long as it is one of that definition's sizes, formats or pack counts. This is the grouping arrangement. While it holds, the product is sold and counted on its own, and what the versions share is held once on the definition. A definition groups many products and a product belongs to one definition at a time. The kind of difference, such as size, format or pack count, and its value belong to the arrangement and are kept here. It does not say what goes into a product, which is its formulation, and a product definition is never made, bought or sold. To tell it apart from other arrangements between two products, ask whether the one is only another size or pack of the same thing."
+    "definition": "A product belongs to a logical product for as long as it is one of that definition's sizes, formats or pack counts. This is the grouping arrangement. While it holds, the product is sold and counted on its own, and what the versions share is held once on the definition. A definition groups many products and a product belongs to one definition at a time. The kind of difference, such as size, format or pack count, and its value belong to the arrangement and are kept here. It does not say what goes into a product, which is its formulation, and a logical product is never made, bought or sold. To tell it apart from other arrangements between two products, ask whether the one is only another size or pack of the same thing."
   },
   {
     "id": "REL003",
@@ -114,7 +114,8 @@
       "DRQ010"
     ],
     "evidence_source_ids": [
-      "SRC014"
+      "SRC057",
+      "SRC059"
     ],
     "status": "active",
     "withdrawn_reason": null,

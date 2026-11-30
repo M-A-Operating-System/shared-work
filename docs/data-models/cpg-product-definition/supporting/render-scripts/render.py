@@ -235,6 +235,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     head = head.replace("what goes into it, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The full",
                         "what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The full")
     head = re.sub(r"- \[Appendix B[^\n]*\n", "", head)
+    head = re.sub(r"  - \[Where the principles and the requirements could not be reconciled\][^\n]*\n", "", head)
     w(head.rstrip("\n"))
     w("")
 
@@ -249,18 +250,9 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     n_lk_re = sum(1 for l in lookups if l["dda_action"] == "reuse")
     w("### 1.3 Summary of Findings")
     w("")
-    w("This design covers what a food or beverage product is, what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. "
-      "The formulation, meaning the list of what goes into a product and how much, is at its heart. The order ingredients are listed in, the allergens, the nutrition values and the claims on a pack all follow from the formulation, "
-      "so a change to it shows which labels and claims it reaches. Where an ingredient is bought in already made, the design relies on what the supplier declares is inside it, and records who declared it and whether it was checked.")
-    w("")
-    w("Products are held in two layers. Each size, pack and recipe is a product in its own right, with its own identifiers, formulation, allergens and label. "
-      "A product definition above them groups the versions that belong together and is never made, bought or sold itself. "
-      "A product is listed in markets, each named by a country or by a wider region, and the items on its pack, the claims it makes and the sales channels it uses hang from that listing. "
-      "The design covers three markets, the United States, the European Union and the United Kingdom, and no others. It holds a market as a value in its lists, so it extends to any other country or wider region without a change of structure, but none is included here by choice.")
-    w("")
-    w("The design has three stated limits. It cannot say what is inside a bought-in ingredient beyond what the supplier declares. It finds every product that uses a recalled ingredient but not which batches. Batches, factories and the places inside them down to the shop floor, supplier sites and supply chain detail belong to the proposed CPG Manufacturing and Supply Chain model. "
-      "It keeps a shelf life for each product and does not work one out from the shelf lives of its ingredients, because none of the sources describe a rule for doing so.")
-    w("")
+    for para in str(state["summary"]).split("\n\n"):
+        w(para.strip())
+        w("")
     w("**What the business can answer with this design**")
     w("")
     for q in ("We reformulate to cut sugar by 30%. Which claims and labels does that reach?",

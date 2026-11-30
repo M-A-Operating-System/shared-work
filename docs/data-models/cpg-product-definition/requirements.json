@@ -48,6 +48,7 @@
     "subgroup_id": null,
     "satisfied_by": "model",
     "source_ids": [
+      "SRC056",
       "SRC003",
       "SRC004",
       "SRC010"
@@ -120,7 +121,8 @@
     "satisfied_by": "model",
     "source_ids": [
       "SRC001",
-      "SRC002"
+      "SRC002",
+      "SRC060"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -205,7 +207,6 @@
     "subgroup_id": null,
     "satisfied_by": "model",
     "source_ids": [
-      "SRC012",
       "SRC011"
     ],
     "status": "active",
@@ -232,7 +233,9 @@
     "subgroup_id": null,
     "satisfied_by": "model",
     "source_ids": [
-      "SRC013"
+      "SRC057",
+      "SRC058",
+      "SRC059"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -240,12 +243,13 @@
   {
     "id": "REQ018",
     "category": "Declaration",
-    "statement": "A claim that compares a product with others requires a named comparator and a defined difference.",
+    "statement": "A claim that compares a product with others requires a named comparator and a defined difference, and the comparison is made within the same category of foods, taking account of a range of foods of that category.",
     "owner": "Regulatory lead",
     "subgroup_id": null,
     "satisfied_by": "model",
     "source_ids": [
-      "SRC014"
+      "SRC057",
+      "SRC059"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -473,7 +477,7 @@
   {
     "id": "REQ035",
     "category": "Identity",
-    "statement": "Versions of one product that differ only in size, format or pack count are grouped under a single product definition that is never sold itself. Each version is identified, formulated and labelled in its own right.",
+    "statement": "Versions of one product that differ only in size, format or pack count are grouped under a single logical product that is never sold itself. Each version is identified, formulated and labelled in its own right.",
     "owner": "Commercial lead",
     "subgroup_id": null,
     "satisfied_by": "model",

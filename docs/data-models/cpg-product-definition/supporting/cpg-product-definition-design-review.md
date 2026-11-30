@@ -22,6 +22,8 @@
 
 None needs a redesign. Findings M01 to M04 were fixed on 19 November 2026; E01 to E03 need source work; D01 needs a read of DDA.
 
+**Position on 30 November 2026.** Fixed in the package: E01, E02, E04, E05 (claims, identity and ingredient-order requirements re-sourced from the primary texts; sources typed honestly), M07, M09 (here only; Manufacturing's list still needs agreeing, DEC003), S01 (stated as a limit in SCA012) and the single-successor question (stated as a limit in SCA021). Still open: E03 (REQ006, REQ025, REQ031 and REQ032 rest on practitioner sources), M05 (role consolidation, a design decision), X02 (the batch-to-formulation join, which needs Manufacturing's batch concept read), M08 (attributes are not listed in the document), D01 and the independent reading (D02), which should run last on the final document.
+
 ## 2 Scope decision applied in this pass
 
 Andrew's instruction of 17 November: the scope is **the United States, the United Kingdom and the European Union**. The model is designed to extend across regions, and other regions are deliberately not included.

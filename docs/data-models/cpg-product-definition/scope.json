@@ -1,6 +1,6 @@
 {
   "domain": "CPG - Product Definition",
-  "business": "Consumer packaged goods are products that a company makes and sells in packs to consumers through shops and online, and this design covers food and beverage products. The design records what each product is: the product definition, its variants (the sizes, packs and recipes that are sold) and the ingredients that go into it. Around that it records what a product must be, who may supply its ingredients, what may be said about it on pack, and where it is sold and how it is pictured. It does not cover how a product is made: factories, production lines, machines, batches and the steps of manufacture belong to the proposed CPG Manufacturing and Supply Chain model.",
+  "business": "Consumer packaged goods are products that a company makes and sells in packs to consumers through shops and online, and this design covers food and beverage products. The design records what each product is: the logical product, its variants (the sizes, packs and recipes that are sold) and the ingredients that go into it. Around that it records what a product must be, who may supply its ingredients, what may be said about it on pack, and where it is sold and how it is pictured. It does not cover how a product is made: factories, production lines, machines, batches and the steps of manufacture belong to the proposed CPG Manufacturing and Supply Chain model.",
   "subgroups": [
     {
       "id": "SCG001",
@@ -11,7 +11,7 @@
   "in_scope": [
     {
       "id": "SCI001",
-      "statement": "What a product is — how it is identified, how its variants (sizes, packs and recipes) relate to each other, and how they are grouped under one product definition that is not itself sold"
+      "statement": "What a product is — how it is identified, how its variants (sizes, packs and recipes) relate to each other, and how they are grouped under one logical product that is not itself sold"
     },
     {
       "id": "SCI002",
@@ -176,11 +176,11 @@
     },
     {
       "id": "SCA010",
-      "statement": "Each version of a product is a product in its own right. The product definition above them only groups them and is never made, bought or sold."
+      "statement": "Each version of a product is a product in its own right. The logical product above them only groups them and is never made, bought or sold."
     },
     {
       "id": "SCA012",
-      "statement": "The European Union is treated as one market. A product sold in the Union is listed once for the Union and not once for each member country, and the member countries are not mapped to it."
+      "statement": "The European Union is treated as one market. A product sold in the Union is listed once for the Union and not once for each member country, and the member countries are not mapped to it. The design records a language for each label item, but does not say which pack, in which language, is for which member country."
     },
     {
       "id": "SCA013",
@@ -213,15 +213,13 @@
     {
       "id": "SCA020",
       "statement": "The design treats the claim the United States calls a structure/function claim as a health claim, and the claim it calls a health claim as a reduction of disease risk claim, because each says what its counterpart in the European Union and the United Kingdom says."
-    }
-  ],
-  "questions_unanswered": [
+    },
     {
-      "id": "SCQ005",
-      "question_no": 12,
-      "note": "Is a single Successor field on the general Master record enough, or should a record be able to name several successors, for example when one product is split into two? The field holds one successor, and a general link between records would be needed for more."
+      "id": "SCA021",
+      "statement": "The general Master record holds one successor for a record. A product that is split into two would need a general link between records, which is held neither here nor on that record."
     }
   ],
+  "questions_unanswered": [],
   "candidate_dda_domains": [
     "DMD000000012",
     "DMD000000016"
@@ -294,6 +292,13 @@
       "note": "The allergen rules read for the United Kingdom market are written for Great Britain, and the design holds that list as the United Kingdom's. No source read says whether Northern Ireland needs a list of its own.",
       "scope_list": "questions_unanswered",
       "withdrawn_reason": "Settled: the United Kingdom is one market that includes Northern Ireland, and keeps one allergen list."
+    },
+    {
+      "id": "SCQ005",
+      "question_no": 12,
+      "note": "Is a single Successor field on the general Master record enough, or should a record be able to name several successors, for example when one product is split into two? The field holds one successor, and a general link between records would be needed for more.",
+      "status": "withdrawn",
+      "withdrawn_reason": "Stated as a limit in SCA021: the general Master record holds one successor."
     }
   ]
 }

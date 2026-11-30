@@ -11,7 +11,9 @@ Package for the **CPG - Product Definition** data model (Food and Beverage; DDA 
 | `supporting/editorial-review.md` | The same-agent reading of the 10 November 2026 version. It applies to that version only |
 | `supporting/render-scripts/` | `render.py <package> <static-source.md> <out.md>` and the static source it copies the cover and sections 1.1 and 1.2 from |
 
-## Status (2026-11-29)
+## Status (2026-11-30)
+
+- **Evidence and wording fixes (30 November 2026):** claims and comparison requirements (REQ017, REQ018) now cite Regulation (EC) 1924/2006 chapter III and Article 7 and 21 CFR 101.13 instead of the Australian and Hong Kong sources, which are withdrawn (SRC012–SRC014; E01); REQ004 cites Annex VII and REQ009 cites the GS1 declared net content rule (E04, E05); four practitioner sources are no longer typed as regulator or law (E02); the comparison basis names the category of foods and the range taken into account (M07); `CASE` is removed from the unit list here, and the list shared with Manufacturing needs agreeing (M09, DEC003); the limit on language by member country is stated in SCA012 (S01); the single successor limit is stated in SCA021 and SCQ005 is withdrawn; "product definition" for the grouping is now "logical product"; the section 1.3 summary is held in `state.json` and rendered from it. Five new sources (SRC056–SRC060). Applied by `supporting/render-scripts/apply_json_fixes_1130.py` and `render.py`.
 
 - **Health claims (29 November 2026):** health claims are in scope (review D-3). The claims concept (`ProductClaims`, SBJ008) holds four kinds in one list (LKP006): nutrition content, comparison, health, and reduction of disease risk. A claim also holds the authorisation it relies on where one is needed (ATR099). The United States structure/function claim is treated as a health claim and its health claim as a reduction of disease risk claim (SCA020). Six new sources (SRC050–SRC055) and four requirements (REQ048–REQ051). Applied by `supporting/render-scripts/apply_health_claims.py`.
 
@@ -25,7 +27,7 @@ Package for the **CPG - Product Definition** data model (Food and Beverage; DDA 
 
 - Validator v31.5 (`validate.py <package>`): **0 blocking, 0 material, 2 advisory** (the word *entity* in one concept and one list definition, the field's own word).
 - Run with `--document`, the document reports four hits: three come from the supplied house text (the full-edition section names, "review" in the cover paragraph, "changed" in section 1.1) and ER02, because the recorded editorial review applies to an earlier version.
-- 46 requirements, 29 data requirements, 3 domains (all reused), 21 concepts (4 reused, 17 new), 18 roles, 9 relationships, 86 attributes, 19 lists of values (15 new, 2 extended, 2 reused), 50 sources, 40 test cases (37 pass, 3 accepted limits). The change package has 148 operations.
+- 46 requirements, 29 data requirements, 3 domains (all reused), 21 concepts (4 reused, 17 new), 18 roles, 9 relationships, 86 attributes, 19 lists of values (15 new, 2 extended, 2 reused), 52 sources, 40 test cases (37 pass, 3 accepted limits). The change package has 148 operations.
 - Reconciled with DDA on 2026-11-16: the baseline (13 domains, 86 lookup types, 28 standards) is refreshed. The unit-of-measure list is `UniversalUnitOfMeasureCodes` (DLT000000156), shared with Manufacturing.
 
 ## Decisions

@@ -446,8 +446,7 @@
       "DRQ009"
     ],
     "evidence_source_ids": [
-      "SRC011",
-      "SRC012"
+      "SRC011"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -650,8 +649,8 @@
       "DRQ033"
     ],
     "evidence_source_ids": [
-      "SRC013",
-      "SRC014",
+      "SRC057",
+      "SRC059",
       "SRC050",
       "SRC051",
       "SRC053"
@@ -772,11 +771,6 @@
         "code": "PCT",
         "name": "Per cent",
         "definition": "A share of the whole, in per cent."
-      },
-      {
-        "code": "CASE",
-        "name": "Case",
-        "definition": "A count of cases."
       }
     ],
     "dda_action": "extend",

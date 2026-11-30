@@ -452,20 +452,20 @@
       "REQ008"
     ],
     "must_record": [
-      "Which products are the sizes, formats and pack counts of one product definition",
+      "Which products are the sizes, formats and pack counts of one logical product",
       "Which products are only groupings, never made, bought or sold"
     ],
     "must_answer": [
-      "Which products are sold as versions of this product definition, and how does each differ?"
+      "Which products are sold as versions of this logical product, and how does each differ?"
     ],
     "temporality": "current",
     "must_prevent": [
-      "A product that belongs to two product definitions"
+      "A product that belongs to two logical products"
     ],
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "A product belongs to at most one product definition."
+      "A product belongs to at most one logical product."
     ],
     "prevent_resolution": [
       {
