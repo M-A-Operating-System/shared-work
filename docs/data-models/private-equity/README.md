@@ -23,3 +23,7 @@ Open design decisions are in section 10 of the document (DEC001 to DEC005).
 
 - `validation.json` is the report from the 2026-10-28 baseline and has not been re-run. It records one blocking defect (RN03, change vocabulary), which appears to come from the standard MAOS introduction text and needs confirming, and 22 advisory items.
 - The generator scripts that produce these files are not in this folder.
+
+## DDA status as at 2026-11-29
+
+The design is the target state and stays ahead of DDA. Since the last baseline, DDA has gained the lists ValuationMeasures (DLT000000176), TransactionTypes (DLT000000177) and UniversalTransactionComponentTypes (DLT000000178), and the attributes ValuationMeasure (DMA000000988), TransactionType (DMA000000989) and TransactionLegComponent (DMA000000990). The retired valuation records (the LegalEntityValuations concept, the Valued Legal Entity role and six old attributes) have been deleted in DDA. The retire operations in `dda-changeset.json` are marked as applied.
