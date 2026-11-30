@@ -131,14 +131,14 @@ The design has four stated limits. It cannot say what is inside a bought-in ingr
 - Which of this ingredient's stated properties did we check, and which did we take on the supplier's word?
 - Where and through which channels is this product sold, and what must its pack say there?
 
-This design creates seventeen concepts, eighteen roles, nine relationships and fifteen lists of values in DDA, gathers the relationships into the existing CPG - Product Definition model, adds nine values to two existing lists, and reuses three existing domains, four existing concepts and two existing lists of values.
+This design creates seventeen concepts, fourteen roles, nine relationships and fifteen lists of values in DDA, gathers the relationships into the existing CPG - Product Definition model, adds nine values to two existing lists, and reuses three existing domains, four existing concepts and two existing lists of values.
 
 |  | Count |
 |---|---|
 | Business requirements | 46 |
 | Data requirements | 29 |
 | Areas of the business covered (domains) | 3 (3 already in DDA) |
-| Roles, meaning the part something plays in a relationship | 18 |
+| Roles, meaning the part something plays in a relationship | 14 |
 | Relationships between roles | 9 |
 | Concepts, meaning groups of related facts | 21 |
 | Lists of allowed values | 19 |
@@ -320,9 +320,9 @@ What the business must keep, the questions it must be able to answer, and the mi
 
 **How to read this section.** A *domain* is an area of the business the design keeps information about. A *concept* is a group of related facts kept about something in a domain. A *role* is the part something plays, such as an organisation while it supplies goods. A *relationship* links two roles with a verb that reads naturally in both directions. A *list of values* is a fixed set of allowed answers. Names follow DDA's naming rules, so a concept called ProductAllergens is the group of facts about a product's allergens.
 
-**The model.** DDA already holds a model for this field, **CPG - Product Definition** (DMM000000005), with nothing yet in it. The design gathers the nine relationships in 5.4 into it, and the eighteen roles in 5.3 are reached through them. Its description reads:
+**The model.** DDA already holds a model for this field, **CPG - Product Definition** (DMM000000005), with nothing yet in it. The design gathers the nine relationships in 5.4 into it, and the fourteen roles in 5.3 are reached through them. Its description reads:
 
-> The CPG - Product Definition model holds what a food and beverage manufacturer needs to define a product, what goes into it, who may supply it and who stands behind it. A Made Product is made from Ingredients, and each Ingredient is itself a product. Product is used across industries, so what only a consumer goods product has, including whether it is a Logical or a Local product, is held in its consumer goods definition. A Logical Product groups the Variants that are its sizes and packs, and is never made, bought or sold itself. A Replaceable Ingredient may be replaced by a Permitted Alternative, and a Claiming Product is compared with a Comparator when its pack makes a claim against another product. A Bought Material may be sourced from an Authorised Supplier, which is held only as a company. A Certification Holder holds its certification from a Certifying Body. A Labelled Product names a Responsible Business on its pack. A Declaring Document states properties of a Declared Product, and an Issuing Organisation issues the Issued Document. Which labels and claims a change to a recipe reaches and which suppliers may supply an ingredient on a given date are worked out from these arrangements and not kept as facts of their own. The allergens a product declares are kept for each market, and the ingredient that brings each one is worked out from the formulation. Factories and the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong to a separate, proposed CPG Manufacturing and Supply Chain model.
+> The CPG - Product Definition model holds what a food and beverage manufacturer needs to define a product, what goes into it, who may supply it and who stands behind it. A Made Product is made from Ingredients, and each Ingredient is itself a product. Product is used across industries, so what only a consumer goods product has, including whether it is a Logical or a Local product, is held in its consumer goods definition. A Logical Product groups the Variants that are its sizes and packs, and is never made, bought or sold itself. An Ingredient may be replaced by another Ingredient, and a Claiming Product is compared with a Comparator when its pack makes a claim against another product. An Ingredient may be sourced from an Authorised Supplier, which is held only as a company. A Certification Holder holds its certification from a Certifying Body. A Labelled Product names a Responsible Business on its pack. A Declaring Document states properties of an Ingredient, and an Issuing Organisation issues the Issued Document. Which labels and claims a change to a recipe reaches and which suppliers may supply an ingredient on a given date are worked out from these arrangements and not kept as facts of their own. The allergens a product declares are kept for each market, and the ingredient that brings each one is worked out from the formulation. Factories and the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong to a separate, proposed CPG Manufacturing and Supply Chain model.
 
 ### 5.1 Diagrams
 
@@ -339,12 +339,12 @@ flowchart LR
   DOM002("Legal Entity<br>LEGAL ENTITIES")
   DOM001 -->|"Made Product → is made from → Ingredient"| DOM001
   DOM001 -->|"Variant → belongs to → Logical Product"| DOM001
-  DOM001 -->|"Replaceable Ingredient → may be replaced by → Permitted Alternative"| DOM001
+  DOM001 -->|"Ingredient → may be replaced by → Ingredient"| DOM001
   DOM001 -->|"Claiming Product → is compared with → Comparator"| DOM001
-  DOM001 -->|"Bought Material → may be sourced from → Authorised Supplier"| DOM002
+  DOM001 -->|"Ingredient → may be sourced from → Authorised Supplier"| DOM002
   DOM001 -->|"Certification Holder → holds a certification from → Certifying Body"| DOM002
   DOM001 -->|"Labelled Product → is marketed by → Responsible Business"| DOM002
-  DOM003 -->|"Declaring Document → declares properties of → Declared Product"| DOM001
+  DOM003 -->|"Declaring Document → declares properties of → Ingredient"| DOM001
   DOM003 -->|"Issued Document → is issued by → Issuing Organisation"| DOM002
   classDef indda fill:#1f3a5f,stroke:#0d1f33,stroke-width:2px,color:#fff
   classDef prop fill:#3d2b56,stroke:#241733,stroke-width:2px,color:#fff,stroke-dasharray:5 3
@@ -362,14 +362,10 @@ flowchart LR
     ROL002("Ingredient")
     ROL003("Variant")
     ROL004("Logical Product")
-    ROL005("Replaceable Ingredient")
-    ROL006("Permitted Alternative")
     ROL007("Claiming Product")
     ROL008("Comparator")
-    ROL009("Bought Material")
     ROL011("Certification Holder")
     ROL013("Labelled Product")
-    ROL015("Declared Product")
   end
   subgraph SGDOM003["Documents"]
     ROL016("Declaring Document")
@@ -383,12 +379,12 @@ flowchart LR
   end
   ROL001 -->|is made from| ROL002
   ROL003 -->|belongs to| ROL004
-  ROL005 -->|may be replaced by| ROL006
+  ROL002 -->|may be replaced by| ROL002
   ROL007 -->|is compared with| ROL008
-  ROL009 -->|may be sourced from| ROL010
+  ROL002 -->|may be sourced from| ROL010
   ROL011 -->|holds a certification from| ROL012
   ROL013 -->|is marketed by| ROL014
-  ROL016 -->|declares properties of| ROL015
+  ROL016 -->|declares properties of| ROL002
   ROL017 -->|is issued by| ROL018
 ```
 
@@ -457,7 +453,7 @@ flowchart LR
 
 | Domain | In DDA | Main concept | What it covers | Roles | Concepts |
 |---|---|---|---|---|---|
-| <a id="dom001"></a>DOM001<br>**Products** | [DMD000000032](https://datadesign.maoperatingsystem.com/models/domains/DMD000000032) | Product | Everything an organisation makes, buys or sells, including ingredients, packaging, sizes and packs. This design uses it for what each product is, what it is made from, what it must be, how long it lasts and what its pack says. The domain has no concepts in DDA yet, so this design adds them. | [12](#53-canonical-roles) | [16](#55-concepts) |
+| <a id="dom001"></a>DOM001<br>**Products** | [DMD000000032](https://datadesign.maoperatingsystem.com/models/domains/DMD000000032) | Product | Everything an organisation makes, buys or sells, including ingredients, packaging, sizes and packs. This design uses it for what each product is, what it is made from, what it must be, how long it lasts and what its pack says. The domain has no concepts in DDA yet, so this design adds them. | [8](#53-canonical-roles) | [16](#55-concepts) |
 | <a id="dom003"></a>DOM003<br>**Documents** | [DMD000000016](https://datadesign.maoperatingsystem.com/models/domains/DMD000000016) | Document | Documents that give evidence for business processes. This design uses it for supplier certificates of analysis, change notices, certification documents and specification sheets. | [2](#53-canonical-roles) | [2](#55-concepts) |
 | <a id="dom002"></a>DOM002<br>**Legal Entities** | [DMD000000012](https://datadesign.maoperatingsystem.com/models/domains/DMD000000012) | Legal Entity | Organisations of every kind. This design uses it for suppliers, certifying bodies, the business named on a pack and the organisations that issue supplier documents. | [4](#53-canonical-roles) | [3](#55-concepts) |
 
@@ -468,20 +464,16 @@ A role describes what something is while it is in a relationship. The same produ
 | Area | Role | What it means | Requirements |
 |---|---|---|---|
 | Products | <a id="rol001"></a>ROL001<br>**Made Product** | A product is a Made Product while the organisation makes it. This is how the parts of a finished product are found. It is not a Variant, which is only another size or pack of the same product. A product the organisation stops making stops being a Made Product, and its earlier formulation remains on record. | [REQ002](#req002) · [REQ003](#req003) |
-| Products | <a id="rol002"></a>ROL002<br>**Ingredient** | A product is an Ingredient while it goes into another product. This is how every product an ingredient ends up in is found. It is not a Bought Material, which says an item is bought in and nothing about where it goes. A product that goes into no other product stops being an Ingredient, and its earlier uses remain on record. | [REQ002](#req002) · [REQ005](#req005) |
+| Products | <a id="rol002"></a>ROL002<br>**Ingredient** | A product is an Ingredient while it goes into another product, or may go into one. This is how every product an ingredient ends up in is found, which ingredients may be replaced by which, which outside organisations may supply them, and which documents declare their properties. It is not a Made Product, which is defined by what goes into it. A product that goes into no other product and is cleared for none stops being an Ingredient, and its earlier uses remain on record. | [REQ002](#req002) · [REQ005](#req005) · [REQ006](#req006) · [REQ007](#req007) · [REQ027](#req027) · [REQ028](#req028) · [REQ031](#req031) · [REQ023](#req023) |
 | Products | <a id="rol003"></a>ROL003<br>**Variant** | A product is a Variant while it belongs to a Logical Product that groups related sizes and packs, such as the 200g pack of a biscuit. It is sold and counted on its own. It is not a Made Product, which is defined by what goes into it and not by the group it belongs to. A product that leaves its group stops being a Variant, and its earlier membership remains on record. | [REQ008](#req008) |
 | Products | <a id="rol004"></a>ROL004<br>**Logical Product** | A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what the versions share and is never itself made, bought or sold. It is not an Ingredient, which is defined by where a product goes and not by what it groups. A logical product with no sizes or packs left stops being a Logical Product, and its history remains on record. | [REQ008](#req008) · [REQ035](#req035) |
-| Products | <a id="rol005"></a>ROL005<br>**Replaceable Ingredient** | A product is a Replaceable Ingredient while it may be replaced by another product. It shows which ingredients have a cleared substitute, so the effect of a swap on the label can be looked up. It is not an Ingredient, which says only that an item goes into something. An ingredient whose cleared replacements have all ended stops being a Replaceable Ingredient, and the earlier replacements remain on record. | [REQ006](#req006) |
-| Products | <a id="rol006"></a>ROL006<br>**Permitted Alternative** | A product is a Permitted Alternative while it may stand in for another product, under stated conditions. It is not a Bought Material, which is about who supplies an item and not about whether it may replace another. A product whose clearance ends stops being a Permitted Alternative, and the earlier clearance remains on record. | [REQ006](#req006) |
 | Products | <a id="rol007"></a>ROL007<br>**Claiming Product** | A product is a Claiming Product while it is compared with another product in a claim on its pack, such as lower in sugar than another. It is not a Labelled Product, which is defined by naming a responsible business and not by making a comparison. A product that stops making the claim stops being a Claiming Product, and the earlier comparison remains on record. | [REQ018](#req018) |
-| Products | <a id="rol008"></a>ROL008<br>**Comparator** | A product is a Comparator while it is used to compare another product in a claim on that product's pack. It is the reference the claim is measured against, whether a named product or an average of leading brands. It is not a Permitted Alternative, which stands in for an ingredient and is not measured against. A product that ceases to be used as a reference stops being a Comparator, and the earlier comparison remains on record. | [REQ018](#req018) |
-| Products | <a id="rol009"></a>ROL009<br>**Bought Material** | A product is a Bought Material while it may be sourced from an outside organisation. It shows which ingredients rely on an outside organisation. It is not an Ingredient, which is about where an item goes and not where it comes from. An ingredient the organisation stops buying in stops being a Bought Material, and its earlier sources remain on record. | [REQ007](#req007) · [REQ027](#req027) · [REQ028](#req028) |
+| Products | <a id="rol008"></a>ROL008<br>**Comparator** | A product is a Comparator while it is used to compare another product in a claim on that product's pack. It is the reference the claim is measured against, whether a named product or an average of leading brands. It is not an Ingredient, which goes into another product and is not measured against. A product that ceases to be used as a reference stops being a Comparator, and the earlier comparison remains on record. | [REQ018](#req018) |
 | Legal Entities | <a id="rol010"></a>ROL010<br>**Authorised Supplier** | An organisation is an Authorised Supplier while it may supply a product, for a stated period. It is cleared to supply a particular ingredient or packaging item. It is not a Certifying Body, which grants certifications and does not supply anything. An organisation whose clearance ends stops being an Authorised Supplier, and its earlier clearance remains on record. | [REQ027](#req027) · [REQ028](#req028) |
 | Products | <a id="rol011"></a>ROL011<br>**Certification Holder** | A product is a Certification Holder while it holds a certification from another party. The certification can be revoked. It is not a Labelled Product, which is about who is named as answerable on the pack and not about a certification held. A product whose certification is revoked or lapses stops being a Certification Holder for it, and the earlier certification remains on record. | [REQ033](#req033) |
 | Legal Entities | <a id="rol012"></a>ROL012<br>**Certifying Body** | An organisation is a Certifying Body while it grants a certification to another party, for a stated period. It stands behind that certification. It is not an Authorised Supplier, which supplies goods and does not grant anything. A body whose certification ends stops being a Certifying Body for it, and the earlier certification remains on record. | [REQ033](#req033) |
 | Products | <a id="rol013"></a>ROL013<br>**Labelled Product** | A product is a Labelled Product while it is marketed by another party named on its pack. The pack names who is answerable for it. It is not a Certification Holder, which holds a certification and does not name a party. A product that stops carrying another party's name on its pack stops being a Labelled Product for that party, and the earlier naming remains on record. | [REQ012](#req012) |
 | Legal Entities | <a id="rol014"></a>ROL014<br>**Responsible Business** | An organisation is a Responsible Business while it markets a product under its own name and address. It is the business the pack names as answerable. It is not an Authorised Supplier, which supplies an ingredient to a manufacturer and does not answer for a finished pack. A business that the pack stops naming stops being its Responsible Business, and its earlier responsibility remains on record. | [REQ012](#req012) |
-| Products | <a id="rol015"></a>ROL015<br>**Declared Product** | A product is a Declared Product while another party declares properties of it, for example in a supplier's certificate of analysis. It shows which facts about a product come from outside. It is not a Bought Material, which is about where an item is sourced and not about what is said of it. A product with no document declaring its properties stops being a Declared Product, and the earlier declarations remain on record. | [REQ031](#req031) · [REQ023](#req023) |
 | Documents | <a id="rol016"></a>ROL016<br>**Declaring Document** | A document is a Declaring Document while it declares properties of something else. It is the evidence for what a supplier says it supplied. It is not an Issued Document, which is about who produced a document and not about what it states. A document that is replaced stops being relied on as a Declaring Document, and it remains on record. | [REQ031](#req031) · [REQ023](#req023) |
 | Documents | <a id="rol017"></a>ROL017<br>**Issued Document** | A document is an Issued Document while it is issued by another party. It lets a statement be traced to whoever made it. It is not a Declaring Document, which is about what a document states about a product. A document stays an Issued Document for good, because who issued it does not change. | [REQ031](#req031) |
 | Legal Entities | <a id="rol018"></a>ROL018<br>**Issuing Organisation** | An organisation is an Issuing Organisation while it issues something to another party. It stands behind the statements in what it issues. It is not a Responsible Business, which answers for a finished pack and not for a document. An organisation that issues nothing further stops being an Issuing Organisation, and what it issued remains on record. | [REQ031](#req031) |
@@ -494,12 +486,12 @@ Each relationship reads as two sentences, one in each direction. *How many* says
 |---|---|---|---|---|---|
 | <a id="rel001"></a>REL001 | A [made product](#rol001) is made from [ingredients](#rol002).<br>An [ingredient](#rol002) is used in [made products](#rol001). | Many to many | Yes | [DRQ001](#drq001) · [DRQ002](#drq002) · [DRQ003](#drq003) · [DRQ008](#drq008) · [DRQ009](#drq009) · [DRQ005](#drq005) | New |
 | <a id="rel002"></a>REL002 | A [variant](#rol003) belongs to a [logical product](#rol004).<br>A [logical product](#rol004) groups [variants](#rol003). | Many to one | Yes | [DRQ006](#drq006) · [DRQ019](#drq019) | New |
-| <a id="rel003"></a>REL003 | A [replaceable ingredient](#rol005) may be replaced by [permitted alternatives](#rol006).<br>A [permitted alternative](#rol006) may stand in for [replaceable ingredients](#rol005). | Many to many | Yes | [DRQ004](#drq004) | New |
+| <a id="rel003"></a>REL003 | An [ingredient](#rol002) may be replaced by [ingredients](#rol002).<br>An [ingredient](#rol002) may stand in for [ingredients](#rol002). | Many to many | Yes | [DRQ004](#drq004) | New |
 | <a id="rel004"></a>REL004 | A [claiming product](#rol007) is compared with [comparators](#rol008).<br>A [comparator](#rol008) is used to compare [claiming products](#rol007). | Many to many | Yes | [DRQ010](#drq010) | New |
-| <a id="rel005"></a>REL005 | A [bought material](#rol009) may be sourced from [authorised suppliers](#rol010).<br>An [authorised supplier](#rol010) may supply [bought materials](#rol009). | Many to many | Yes | [DRQ014](#drq014) · [DRQ005](#drq005) | New |
+| <a id="rel005"></a>REL005 | An [ingredient](#rol002) may be sourced from [authorised suppliers](#rol010).<br>An [authorised supplier](#rol010) may supply [ingredients](#rol002). | Many to many | Yes | [DRQ014](#drq014) · [DRQ005](#drq005) | New |
 | <a id="rel006"></a>REL006 | A [certification holder](#rol011) holds a certification from [certifying bodies](#rol012).<br>A [certifying body](#rol012) grants a certification to [certification holders](#rol011). | Many to many | Yes | [DRQ016](#drq016) | New |
 | <a id="rel007"></a>REL007 | A [labelled product](#rol013) is marketed by [responsible businesses](#rol014).<br>A [responsible business](#rol014) markets [labelled products](#rol013). | Many to many | Yes | [DRQ007](#drq007) · [DRQ026](#drq026) | New |
-| <a id="rel008"></a>REL008 | A [declaring document](#rol016) declares properties of [declared products](#rol015).<br>A [declared product](#rol015) is declared by [declaring documents](#rol016). | Many to many | No | [DRQ012](#drq012) | New |
+| <a id="rel008"></a>REL008 | A [declaring document](#rol016) declares properties of [ingredients](#rol002).<br>An [ingredient](#rol002) is declared by [declaring documents](#rol016). | Many to many | No | [DRQ012](#drq012) | New |
 | <a id="rel009"></a>REL009 | An [issued document](#rol017) is issued by an [issuing organisation](#rol018).<br>An [issuing organisation](#rol018) issues [issued documents](#rol017). | Many to one | No | [DRQ012](#drq012) | New |
 
 ### 5.5 Concepts

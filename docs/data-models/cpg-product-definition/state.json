@@ -2,7 +2,7 @@
   "spec_version": "31.5",
   "spec_uri": "dda://skills/domain-discovery",
   "mechanics": "manual",
-  "pass": 56,
+  "pass": 57,
   "next_action": {
     "step": 9,
     "reason": "validate the elaborated model and run the new test cases"
@@ -1495,6 +1495,27 @@
       "growth_justified_by": [
         "DRQ033"
       ]
+    },
+    {
+      "pass": 57,
+      "counts": {
+        "domains": 3,
+        "roles": 14,
+        "relationships": 9,
+        "concepts": 21,
+        "attributes": 87,
+        "lookups": 19
+      },
+      "merged": [
+        "ROL005 Replaceable Ingredient, ROL006 Permitted Alternative, ROL009 Bought Material and ROL015 Declared Product merged into ROL002 Ingredient"
+      ],
+      "withdrawn": [
+        "ROL005",
+        "ROL006",
+        "ROL009",
+        "ROL015"
+      ],
+      "growth_justified_by": []
     }
   ],
   "standards_conformance": [

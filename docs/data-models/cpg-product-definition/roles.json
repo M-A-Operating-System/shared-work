@@ -28,23 +28,37 @@
     "id": "ROL002",
     "name": "Ingredient",
     "plural": "Ingredients",
-    "definition": "A product is an Ingredient while it goes into another product. This is how every product an ingredient ends up in is found. It is not a Bought Material, which says an item is bought in and nothing about where it goes. A product that goes into no other product stops being an Ingredient, and its earlier uses remain on record.",
+    "definition": "A product is an Ingredient while it goes into another product, or may go into one. This is how every product an ingredient ends up in is found, which ingredients may be replaced by which, which outside organisations may supply them, and which documents declare their properties. It is not a Made Product, which is defined by what goes into it. A product that goes into no other product and is cleared for none stops being an Ingredient, and its earlier uses remain on record.",
     "played_by_domain_ids": [
       "DOM001"
     ],
-    "distinct_need": "The capacity of going into another product, which no other role names.",
+    "distinct_need": "The capacity of going, or being cleared to go, into another product, which no other role names.",
     "aliases": [],
     "established_by": [
-      "REL001"
+      "REL001",
+      "REL003",
+      "REL005",
+      "REL008"
     ],
     "stated_in": [
       "REQ002",
-      "REQ005"
+      "REQ005",
+      "REQ006",
+      "REQ007",
+      "REQ027",
+      "REQ028",
+      "REQ031",
+      "REQ023"
     ],
     "evidence_source_ids": [
       "SRC002",
       "SRC003",
-      "SRC004"
+      "SRC004",
+      "SRC020",
+      "SRC015",
+      "SRC018",
+      "SRC019",
+      "SRC016"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -118,8 +132,8 @@
     "evidence_source_ids": [
       "SRC020"
     ],
-    "status": "active",
-    "withdrawn_reason": null
+    "status": "withdrawn",
+    "withdrawn_reason": "Merged into Ingredient (ROL002): the product plays the same part in this arrangement, and the verb says what the arrangement is."
   },
   {
     "id": "ROL006",
@@ -140,8 +154,8 @@
     "evidence_source_ids": [
       "SRC020"
     ],
-    "status": "active",
-    "withdrawn_reason": null
+    "status": "withdrawn",
+    "withdrawn_reason": "Merged into Ingredient (ROL002): the product plays the same part in this arrangement, and the verb says what the arrangement is."
   },
   {
     "id": "ROL007",
@@ -170,7 +184,7 @@
     "id": "ROL008",
     "name": "Comparator",
     "plural": "Comparators",
-    "definition": "A product is a Comparator while it is used to compare another product in a claim on that product's pack. It is the reference the claim is measured against, whether a named product or an average of leading brands. It is not a Permitted Alternative, which stands in for an ingredient and is not measured against. A product that ceases to be used as a reference stops being a Comparator, and the earlier comparison remains on record.",
+    "definition": "A product is a Comparator while it is used to compare another product in a claim on that product's pack. It is the reference the claim is measured against, whether a named product or an average of leading brands. It is not an Ingredient, which goes into another product and is not measured against. A product that ceases to be used as a reference stops being a Comparator, and the earlier comparison remains on record.",
     "played_by_domain_ids": [
       "DOM001"
     ],
@@ -213,8 +227,8 @@
       "SRC018",
       "SRC019"
     ],
-    "status": "active",
-    "withdrawn_reason": null
+    "status": "withdrawn",
+    "withdrawn_reason": "Merged into Ingredient (ROL002): the product plays the same part in this arrangement, and the verb says what the arrangement is."
   },
   {
     "id": "ROL010",
@@ -354,8 +368,8 @@
       "SRC018",
       "SRC019"
     ],
-    "status": "active",
-    "withdrawn_reason": null
+    "status": "withdrawn",
+    "withdrawn_reason": "Merged into Ingredient (ROL002): the product plays the same part in this arrangement, and the verb says what the arrangement is."
   },
   {
     "id": "ROL016",

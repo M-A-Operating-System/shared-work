@@ -1328,7 +1328,7 @@
       "fields": {
         "role_code": "CPGIngredient",
         "role_name": "Ingredient",
-        "role_description": "A product is an Ingredient while it goes into another product. This is how every product an ingredient ends up in is found. It is not a Bought Material, which says an item is bought in and nothing about where it goes. A product that goes into no other product stops being an Ingredient, and its earlier uses remain on record.",
+        "role_description": "A product is an Ingredient while it goes into another product, or may go into one. This is how every product an ingredient ends up in is found, which ingredients may be replaced by which, which outside organisations may supply them, and which documents declare their properties. It is not a Made Product, which is defined by what goes into it. A product that goes into no other product and is cleared for none stops being an Ingredient, and its earlier uses remain on record.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1371,38 +1371,6 @@
       "seq": 39,
       "op": "create",
       "entity": "roles",
-      "local_id": "ROL005",
-      "dda_id": null,
-      "fields": {
-        "role_code": "CPGReplaceableIngredient",
-        "role_name": "Replaceable Ingredient",
-        "role_description": "A product is a Replaceable Ingredient while it may be replaced by another product. It shows which ingredients have a cleared substitute, so the effect of a swap on the label can be looked up. It is not an Ingredient, which says only that an item goes into something. An ingredient whose cleared replacements have all ended stops being a Replaceable Ingredient, and the earlier replacements remain on record.",
-        "role_domains": [
-          "DMD000000032"
-        ]
-      },
-      "depends_on": []
-    },
-    {
-      "seq": 40,
-      "op": "create",
-      "entity": "roles",
-      "local_id": "ROL006",
-      "dda_id": null,
-      "fields": {
-        "role_code": "CPGPermittedAlternative",
-        "role_name": "Permitted Alternative",
-        "role_description": "A product is a Permitted Alternative while it may stand in for another product, under stated conditions. It is not a Bought Material, which is about who supplies an item and not about whether it may replace another. A product whose clearance ends stops being a Permitted Alternative, and the earlier clearance remains on record.",
-        "role_domains": [
-          "DMD000000032"
-        ]
-      },
-      "depends_on": []
-    },
-    {
-      "seq": 41,
-      "op": "create",
-      "entity": "roles",
       "local_id": "ROL007",
       "dda_id": null,
       "fields": {
@@ -1416,7 +1384,7 @@
       "depends_on": []
     },
     {
-      "seq": 42,
+      "seq": 40,
       "op": "create",
       "entity": "roles",
       "local_id": "ROL008",
@@ -1424,7 +1392,7 @@
       "fields": {
         "role_code": "CPGComparator",
         "role_name": "Comparator",
-        "role_description": "A product is a Comparator while it is used to compare another product in a claim on that product's pack. It is the reference the claim is measured against, whether a named product or an average of leading brands. It is not a Permitted Alternative, which stands in for an ingredient and is not measured against. A product that ceases to be used as a reference stops being a Comparator, and the earlier comparison remains on record.",
+        "role_description": "A product is a Comparator while it is used to compare another product in a claim on that product's pack. It is the reference the claim is measured against, whether a named product or an average of leading brands. It is not an Ingredient, which goes into another product and is not measured against. A product that ceases to be used as a reference stops being a Comparator, and the earlier comparison remains on record.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1432,23 +1400,7 @@
       "depends_on": []
     },
     {
-      "seq": 43,
-      "op": "create",
-      "entity": "roles",
-      "local_id": "ROL009",
-      "dda_id": null,
-      "fields": {
-        "role_code": "CPGBoughtMaterial",
-        "role_name": "Bought Material",
-        "role_description": "A product is a Bought Material while it may be sourced from an outside organisation. It shows which ingredients rely on an outside organisation. It is not an Ingredient, which is about where an item goes and not where it comes from. An ingredient the organisation stops buying in stops being a Bought Material, and its earlier sources remain on record.",
-        "role_domains": [
-          "DMD000000032"
-        ]
-      },
-      "depends_on": []
-    },
-    {
-      "seq": 44,
+      "seq": 41,
       "op": "create",
       "entity": "roles",
       "local_id": "ROL010",
@@ -1464,7 +1416,7 @@
       "depends_on": []
     },
     {
-      "seq": 45,
+      "seq": 42,
       "op": "create",
       "entity": "roles",
       "local_id": "ROL011",
@@ -1480,7 +1432,7 @@
       "depends_on": []
     },
     {
-      "seq": 46,
+      "seq": 43,
       "op": "create",
       "entity": "roles",
       "local_id": "ROL012",
@@ -1496,7 +1448,7 @@
       "depends_on": []
     },
     {
-      "seq": 47,
+      "seq": 44,
       "op": "create",
       "entity": "roles",
       "local_id": "ROL013",
@@ -1512,7 +1464,7 @@
       "depends_on": []
     },
     {
-      "seq": 48,
+      "seq": 45,
       "op": "create",
       "entity": "roles",
       "local_id": "ROL014",
@@ -1528,23 +1480,7 @@
       "depends_on": []
     },
     {
-      "seq": 49,
-      "op": "create",
-      "entity": "roles",
-      "local_id": "ROL015",
-      "dda_id": null,
-      "fields": {
-        "role_code": "CPGDeclaredProduct",
-        "role_name": "Declared Product",
-        "role_description": "A product is a Declared Product while another party declares properties of it, for example in a supplier's certificate of analysis. It shows which facts about a product come from outside. It is not a Bought Material, which is about where an item is sourced and not about what is said of it. A product with no document declaring its properties stops being a Declared Product, and the earlier declarations remain on record.",
-        "role_domains": [
-          "DMD000000032"
-        ]
-      },
-      "depends_on": []
-    },
-    {
-      "seq": 50,
+      "seq": 46,
       "op": "create",
       "entity": "roles",
       "local_id": "ROL016",
@@ -1560,7 +1496,7 @@
       "depends_on": []
     },
     {
-      "seq": 51,
+      "seq": 47,
       "op": "create",
       "entity": "roles",
       "local_id": "ROL017",
@@ -1576,7 +1512,7 @@
       "depends_on": []
     },
     {
-      "seq": 52,
+      "seq": 48,
       "op": "create",
       "entity": "roles",
       "local_id": "ROL018",
@@ -1592,7 +1528,7 @@
       "depends_on": []
     },
     {
-      "seq": 53,
+      "seq": 49,
       "op": "create",
       "entity": "relationships",
       "local_id": "REL001",
@@ -1619,7 +1555,7 @@
       ]
     },
     {
-      "seq": 54,
+      "seq": 50,
       "op": "create",
       "entity": "relationships",
       "local_id": "REL002",
@@ -1646,7 +1582,7 @@
       ]
     },
     {
-      "seq": 55,
+      "seq": 51,
       "op": "create",
       "entity": "relationships",
       "local_id": "REL003",
@@ -1659,21 +1595,20 @@
         "relationship_destination_domain": "DMD000000032",
         "relationship_forward_verb": "May Be Replaced By",
         "relationship_inverse_verb": "May Stand In For",
-        "relationship_source_role": "ROL005",
-        "relationship_target_role": "ROL006",
-        "relationship_source_role_plural": "Replaceable Ingredients",
-        "relationship_target_role_plural": "Permitted Alternatives",
+        "relationship_source_role": "ROL002",
+        "relationship_target_role": "ROL002",
+        "relationship_source_role_plural": "Ingredients",
+        "relationship_target_role_plural": "Ingredients",
         "relationship_cardinality": "MANY_TO_MANY",
         "relationship_dates": true,
         "relationship_order": 3
       },
       "depends_on": [
-        39,
-        40
+        36
       ]
     },
     {
-      "seq": 56,
+      "seq": 52,
       "op": "create",
       "entity": "relationships",
       "local_id": "REL004",
@@ -1695,12 +1630,12 @@
         "relationship_order": 4
       },
       "depends_on": [
-        41,
-        42
+        39,
+        40
       ]
     },
     {
-      "seq": 57,
+      "seq": 53,
       "op": "create",
       "entity": "relationships",
       "local_id": "REL005",
@@ -1713,21 +1648,21 @@
         "relationship_destination_domain": "DMD000000012",
         "relationship_forward_verb": "May Be Sourced From",
         "relationship_inverse_verb": "May Supply",
-        "relationship_source_role": "ROL009",
+        "relationship_source_role": "ROL002",
         "relationship_target_role": "ROL010",
-        "relationship_source_role_plural": "Bought Materials",
+        "relationship_source_role_plural": "Ingredients",
         "relationship_target_role_plural": "Authorised Suppliers",
         "relationship_cardinality": "MANY_TO_MANY",
         "relationship_dates": true,
         "relationship_order": 5
       },
       "depends_on": [
-        43,
-        44
+        36,
+        41
       ]
     },
     {
-      "seq": 58,
+      "seq": 54,
       "op": "create",
       "entity": "relationships",
       "local_id": "REL006",
@@ -1749,12 +1684,12 @@
         "relationship_order": 6
       },
       "depends_on": [
-        45,
-        46
+        42,
+        43
       ]
     },
     {
-      "seq": 59,
+      "seq": 55,
       "op": "create",
       "entity": "relationships",
       "local_id": "REL007",
@@ -1776,12 +1711,12 @@
         "relationship_order": 7
       },
       "depends_on": [
-        47,
-        48
+        44,
+        45
       ]
     },
     {
-      "seq": 60,
+      "seq": 56,
       "op": "create",
       "entity": "relationships",
       "local_id": "REL008",
@@ -1795,20 +1730,20 @@
         "relationship_forward_verb": "Declares Properties Of",
         "relationship_inverse_verb": "Is Declared By",
         "relationship_source_role": "ROL016",
-        "relationship_target_role": "ROL015",
+        "relationship_target_role": "ROL002",
         "relationship_source_role_plural": "Declaring Documents",
-        "relationship_target_role_plural": "Declared Products",
+        "relationship_target_role_plural": "Ingredients",
         "relationship_cardinality": "MANY_TO_MANY",
         "relationship_dates": false,
         "relationship_order": 8
       },
       "depends_on": [
-        49,
-        50
+        36,
+        46
       ]
     },
     {
-      "seq": 61,
+      "seq": 57,
       "op": "create",
       "entity": "relationships",
       "local_id": "REL009",
@@ -1830,19 +1765,19 @@
         "relationship_order": 9
       },
       "depends_on": [
-        51,
-        52
+        47,
+        48
       ]
     },
     {
-      "seq": 62,
+      "seq": 58,
       "op": "update",
       "entity": "models",
       "local_id": "DMM000000005",
       "dda_id": "DMM000000005",
       "fields": {
         "model_name": "CPG - Product Definition",
-        "model_description": "The CPG - Product Definition model holds what a food and beverage manufacturer needs to define a product, what goes into it, who may supply it and who stands behind it. A Made Product is made from Ingredients, and each Ingredient is itself a product. Product is used across industries, so what only a consumer goods product has, including whether it is a Logical or a Local product, is held in its consumer goods definition. A Logical Product groups the Variants that are its sizes and packs, and is never made, bought or sold itself. A Replaceable Ingredient may be replaced by a Permitted Alternative, and a Claiming Product is compared with a Comparator when its pack makes a claim against another product. A Bought Material may be sourced from an Authorised Supplier, which is held only as a company. A Certification Holder holds its certification from a Certifying Body. A Labelled Product names a Responsible Business on its pack. A Declaring Document states properties of a Declared Product, and an Issuing Organisation issues the Issued Document. Which labels and claims a change to a recipe reaches and which suppliers may supply an ingredient on a given date are worked out from these arrangements and not kept as facts of their own. The allergens a product declares are kept for each market, and the ingredient that brings each one is worked out from the formulation. Factories and the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong to a separate, proposed CPG Manufacturing and Supply Chain model.",
+        "model_description": "The CPG - Product Definition model holds what a food and beverage manufacturer needs to define a product, what goes into it, who may supply it and who stands behind it. A Made Product is made from Ingredients, and each Ingredient is itself a product. Product is used across industries, so what only a consumer goods product has, including whether it is a Logical or a Local product, is held in its consumer goods definition. A Logical Product groups the Variants that are its sizes and packs, and is never made, bought or sold itself. An Ingredient may be replaced by another Ingredient, and a Claiming Product is compared with a Comparator when its pack makes a claim against another product. An Ingredient may be sourced from an Authorised Supplier, which is held only as a company. A Certification Holder holds its certification from a Certifying Body. A Labelled Product names a Responsible Business on its pack. A Declaring Document states properties of an Ingredient, and an Issuing Organisation issues the Issued Document. Which labels and claims a change to a recipe reaches and which suppliers may supply an ingredient on a given date are worked out from these arrangements and not kept as facts of their own. The allergens a product declares are kept for each market, and the ingredient that brings each one is worked out from the formulation. Factories and the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong to a separate, proposed CPG Manufacturing and Supply Chain model.",
         "model_relationships": [
           "REL001",
           "REL002",
@@ -1856,19 +1791,19 @@
         ]
       },
       "depends_on": [
+        49,
+        50,
+        51,
+        52,
         53,
         54,
         55,
         56,
-        57,
-        58,
-        59,
-        60,
-        61
+        57
       ]
     },
     {
-      "seq": 63,
+      "seq": 59,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR001",
@@ -1882,11 +1817,11 @@
         "attribute_relationship": "REL001"
       },
       "depends_on": [
-        53
+        49
       ]
     },
     {
-      "seq": 64,
+      "seq": 60,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR002",
@@ -1901,12 +1836,12 @@
         "attribute_relationship": "REL001"
       },
       "depends_on": [
-        53,
+        49,
         10
       ]
     },
     {
-      "seq": 65,
+      "seq": 61,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR003",
@@ -1920,11 +1855,11 @@
         "attribute_relationship": "REL001"
       },
       "depends_on": [
-        53
+        49
       ]
     },
     {
-      "seq": 66,
+      "seq": 62,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR004",
@@ -1939,11 +1874,11 @@
         "attribute_relationship": "REL001"
       },
       "depends_on": [
-        53
+        49
       ]
     },
     {
-      "seq": 67,
+      "seq": 63,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR005",
@@ -1958,11 +1893,11 @@
         "attribute_relationship": "REL001"
       },
       "depends_on": [
-        53
+        49
       ]
     },
     {
-      "seq": 68,
+      "seq": 64,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR006",
@@ -1976,11 +1911,11 @@
         "attribute_relationship": "REL003"
       },
       "depends_on": [
-        55
+        51
       ]
     },
     {
-      "seq": 69,
+      "seq": 65,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR007",
@@ -1995,11 +1930,11 @@
         "attribute_relationship": "REL003"
       },
       "depends_on": [
-        55
+        51
       ]
     },
     {
-      "seq": 70,
+      "seq": 66,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR008",
@@ -2014,11 +1949,11 @@
         "attribute_relationship": "REL004"
       },
       "depends_on": [
-        56
+        52
       ]
     },
     {
-      "seq": 71,
+      "seq": 67,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR009",
@@ -2033,11 +1968,11 @@
         "attribute_relationship": "REL004"
       },
       "depends_on": [
-        56
+        52
       ]
     },
     {
-      "seq": 72,
+      "seq": 68,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR010",
@@ -2052,11 +1987,11 @@
         "attribute_relationship": "REL005"
       },
       "depends_on": [
-        57
+        53
       ]
     },
     {
-      "seq": 73,
+      "seq": 69,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR011",
@@ -2071,11 +2006,11 @@
         "attribute_relationship": "REL005"
       },
       "depends_on": [
-        57
+        53
       ]
     },
     {
-      "seq": 74,
+      "seq": 70,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR012",
@@ -2090,11 +2025,11 @@
         "attribute_relationship": "REL006"
       },
       "depends_on": [
-        58
+        54
       ]
     },
     {
-      "seq": 75,
+      "seq": 71,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR013",
@@ -2109,11 +2044,11 @@
         "attribute_relationship": "REL006"
       },
       "depends_on": [
-        58
+        54
       ]
     },
     {
-      "seq": 76,
+      "seq": 72,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR014",
@@ -2128,11 +2063,11 @@
         "attribute_relationship": "REL008"
       },
       "depends_on": [
-        60
+        56
       ]
     },
     {
-      "seq": 77,
+      "seq": 73,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR015",
@@ -2147,12 +2082,12 @@
         "attribute_relationship": "REL002"
       },
       "depends_on": [
-        54,
+        50,
         8
       ]
     },
     {
-      "seq": 78,
+      "seq": 74,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR016",
@@ -2166,11 +2101,11 @@
         "attribute_relationship": "REL002"
       },
       "depends_on": [
-        54
+        50
       ]
     },
     {
-      "seq": 79,
+      "seq": 75,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR017",
@@ -2188,7 +2123,7 @@
       ]
     },
     {
-      "seq": 80,
+      "seq": 76,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR018",
@@ -2207,7 +2142,7 @@
       ]
     },
     {
-      "seq": 81,
+      "seq": 77,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR019",
@@ -2226,7 +2161,7 @@
       ]
     },
     {
-      "seq": 82,
+      "seq": 78,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR020",
@@ -2247,7 +2182,7 @@
       ]
     },
     {
-      "seq": 83,
+      "seq": 79,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR021",
@@ -2267,7 +2202,7 @@
       ]
     },
     {
-      "seq": 84,
+      "seq": 80,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR022",
@@ -2285,7 +2220,7 @@
       ]
     },
     {
-      "seq": 85,
+      "seq": 81,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR023",
@@ -2303,7 +2238,7 @@
       ]
     },
     {
-      "seq": 86,
+      "seq": 82,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR024",
@@ -2321,7 +2256,7 @@
       ]
     },
     {
-      "seq": 87,
+      "seq": 83,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR025",
@@ -2339,7 +2274,7 @@
       ]
     },
     {
-      "seq": 88,
+      "seq": 84,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR026",
@@ -2357,7 +2292,7 @@
       ]
     },
     {
-      "seq": 89,
+      "seq": 85,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR027",
@@ -2375,7 +2310,7 @@
       ]
     },
     {
-      "seq": 90,
+      "seq": 86,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR028",
@@ -2393,7 +2328,7 @@
       ]
     },
     {
-      "seq": 91,
+      "seq": 87,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR030",
@@ -2411,7 +2346,7 @@
       ]
     },
     {
-      "seq": 92,
+      "seq": 88,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR031",
@@ -2429,7 +2364,7 @@
       ]
     },
     {
-      "seq": 93,
+      "seq": 89,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR032",
@@ -2447,7 +2382,7 @@
       ]
     },
     {
-      "seq": 94,
+      "seq": 90,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR033",
@@ -2465,7 +2400,7 @@
       ]
     },
     {
-      "seq": 95,
+      "seq": 91,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR034",
@@ -2486,7 +2421,7 @@
       ]
     },
     {
-      "seq": 96,
+      "seq": 92,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR035",
@@ -2505,7 +2440,7 @@
       ]
     },
     {
-      "seq": 97,
+      "seq": 93,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR036",
@@ -2524,7 +2459,7 @@
       ]
     },
     {
-      "seq": 98,
+      "seq": 94,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR037",
@@ -2545,7 +2480,7 @@
       ]
     },
     {
-      "seq": 99,
+      "seq": 95,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR038",
@@ -2564,7 +2499,7 @@
       ]
     },
     {
-      "seq": 100,
+      "seq": 96,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR039",
@@ -2585,7 +2520,7 @@
       ]
     },
     {
-      "seq": 101,
+      "seq": 97,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR040",
@@ -2604,7 +2539,7 @@
       ]
     },
     {
-      "seq": 102,
+      "seq": 98,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR041",
@@ -2622,7 +2557,7 @@
       ]
     },
     {
-      "seq": 103,
+      "seq": 99,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR042",
@@ -2640,7 +2575,7 @@
       ]
     },
     {
-      "seq": 104,
+      "seq": 100,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR043",
@@ -2658,7 +2593,7 @@
       ]
     },
     {
-      "seq": 105,
+      "seq": 101,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR044",
@@ -2677,7 +2612,7 @@
       ]
     },
     {
-      "seq": 106,
+      "seq": 102,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR045",
@@ -2698,7 +2633,7 @@
       ]
     },
     {
-      "seq": 107,
+      "seq": 103,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR047",
@@ -2717,7 +2652,7 @@
       ]
     },
     {
-      "seq": 108,
+      "seq": 104,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR048",
@@ -2738,7 +2673,7 @@
       ]
     },
     {
-      "seq": 109,
+      "seq": 105,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR050",
@@ -2757,7 +2692,7 @@
       ]
     },
     {
-      "seq": 110,
+      "seq": 106,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR051",
@@ -2776,7 +2711,7 @@
       ]
     },
     {
-      "seq": 111,
+      "seq": 107,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR053",
@@ -2794,7 +2729,7 @@
       ]
     },
     {
-      "seq": 112,
+      "seq": 108,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR054",
@@ -2812,7 +2747,7 @@
       ]
     },
     {
-      "seq": 113,
+      "seq": 109,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR055",
@@ -2833,7 +2768,7 @@
       ]
     },
     {
-      "seq": 114,
+      "seq": 110,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR056",
@@ -2853,7 +2788,7 @@
       ]
     },
     {
-      "seq": 115,
+      "seq": 111,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR057",
@@ -2871,7 +2806,7 @@
       ]
     },
     {
-      "seq": 116,
+      "seq": 112,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR058",
@@ -2890,7 +2825,7 @@
       ]
     },
     {
-      "seq": 117,
+      "seq": 113,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR059",
@@ -2909,7 +2844,7 @@
       ]
     },
     {
-      "seq": 118,
+      "seq": 114,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR060",
@@ -2928,7 +2863,7 @@
       ]
     },
     {
-      "seq": 119,
+      "seq": 115,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR061",
@@ -2947,7 +2882,7 @@
       ]
     },
     {
-      "seq": 120,
+      "seq": 116,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR062",
@@ -2965,7 +2900,7 @@
       ]
     },
     {
-      "seq": 121,
+      "seq": 117,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR063",
@@ -2983,7 +2918,7 @@
       ]
     },
     {
-      "seq": 122,
+      "seq": 118,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR064",
@@ -3001,7 +2936,7 @@
       ]
     },
     {
-      "seq": 123,
+      "seq": 119,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR065",
@@ -3017,7 +2952,7 @@
       "depends_on": []
     },
     {
-      "seq": 124,
+      "seq": 120,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR066",
@@ -3036,7 +2971,7 @@
       ]
     },
     {
-      "seq": 125,
+      "seq": 121,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR067",
@@ -3052,7 +2987,7 @@
       "depends_on": []
     },
     {
-      "seq": 126,
+      "seq": 122,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR068",
@@ -3070,7 +3005,7 @@
       ]
     },
     {
-      "seq": 127,
+      "seq": 123,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR069",
@@ -3088,7 +3023,7 @@
       ]
     },
     {
-      "seq": 128,
+      "seq": 124,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR079",
@@ -3109,7 +3044,7 @@
       ]
     },
     {
-      "seq": 129,
+      "seq": 125,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR080",
@@ -3129,7 +3064,7 @@
       ]
     },
     {
-      "seq": 130,
+      "seq": 126,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR081",
@@ -3148,7 +3083,7 @@
       ]
     },
     {
-      "seq": 131,
+      "seq": 127,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR082",
@@ -3167,7 +3102,7 @@
       ]
     },
     {
-      "seq": 132,
+      "seq": 128,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR083",
@@ -3188,7 +3123,7 @@
       ]
     },
     {
-      "seq": 133,
+      "seq": 129,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR084",
@@ -3207,7 +3142,7 @@
       ]
     },
     {
-      "seq": 134,
+      "seq": 130,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR085",
@@ -3226,7 +3161,7 @@
       ]
     },
     {
-      "seq": 135,
+      "seq": 131,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR086",
@@ -3247,7 +3182,7 @@
       ]
     },
     {
-      "seq": 136,
+      "seq": 132,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR087",
@@ -3266,7 +3201,7 @@
       ]
     },
     {
-      "seq": 137,
+      "seq": 133,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR088",
@@ -3287,7 +3222,7 @@
       ]
     },
     {
-      "seq": 138,
+      "seq": 134,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR089",
@@ -3306,7 +3241,7 @@
       ]
     },
     {
-      "seq": 139,
+      "seq": 135,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR090",
@@ -3326,7 +3261,7 @@
       ]
     },
     {
-      "seq": 140,
+      "seq": 136,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR091",
@@ -3342,12 +3277,12 @@
         "attribute_relationship": "REL007"
       },
       "depends_on": [
-        59,
+        55,
         12
       ]
     },
     {
-      "seq": 141,
+      "seq": 137,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR092",
@@ -3363,11 +3298,11 @@
         "attribute_relationship": "REL007"
       },
       "depends_on": [
-        59
+        55
       ]
     },
     {
-      "seq": 142,
+      "seq": 138,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR093",
@@ -3388,7 +3323,7 @@
       ]
     },
     {
-      "seq": 143,
+      "seq": 139,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR094",
@@ -3407,7 +3342,7 @@
       ]
     },
     {
-      "seq": 144,
+      "seq": 140,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR095",
@@ -3426,7 +3361,7 @@
       ]
     },
     {
-      "seq": 145,
+      "seq": 141,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR096",
@@ -3445,7 +3380,7 @@
       ]
     },
     {
-      "seq": 146,
+      "seq": 142,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR097",
@@ -3466,7 +3401,7 @@
       ]
     },
     {
-      "seq": 147,
+      "seq": 143,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR098",
@@ -3487,7 +3422,7 @@
       ]
     },
     {
-      "seq": 148,
+      "seq": 144,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR099",
