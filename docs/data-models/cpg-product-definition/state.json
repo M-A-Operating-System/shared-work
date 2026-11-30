@@ -429,7 +429,7 @@
         "REL001"
       ],
       "result": "accepted-limit",
-      "reason": "Every product using the ingredient can be found through the formulation. Which batches of those products contain the affected material is a manufacturing question and out of scope."
+      "reason": "Every product using the ingredient can be found through the formulation. Which batches of those products contain the affected material is a manufacturing question and out of scope. A batch reaches the formulation through its product and the date it was made (SCA022)."
     },
     {
       "id": "SCN026",

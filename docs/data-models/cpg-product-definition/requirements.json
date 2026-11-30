@@ -78,6 +78,7 @@
     "subgroup_id": null,
     "satisfied_by": "model",
     "source_ids": [
+      "SRC062",
       "SRC020"
     ],
     "status": "active",
@@ -342,11 +343,12 @@
   {
     "id": "REQ025",
     "category": "Shelf life",
-    "statement": "A shelf life is set for ingredients and part-made goods as well as for finished products.",
+    "statement": "A shelf life is held for ingredients and part-made goods as well as for finished products, because the shelf life of a finished product cannot exceed that of its shortest-lived ingredient unless processing extends it.",
     "owner": "Quality manager",
     "subgroup_id": null,
     "satisfied_by": "model",
     "source_ids": [
+      "SRC061",
       "SRC024"
     ],
     "status": "active",
@@ -429,8 +431,10 @@
     "subgroup_id": null,
     "satisfied_by": "model",
     "source_ids": [
-      "SRC019",
-      "SRC026"
+      "SRC062",
+      "SRC063",
+      "SRC026",
+      "SRC019"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -438,11 +442,12 @@
   {
     "id": "REQ032",
     "category": "Sourcing",
-    "statement": "A supplier must tell the organisation of changes that could affect an ingredient's safety, quality, shelf life, declared contents, allergens or nutrition, and of any loss of a site's certification.",
+    "statement": "A supplier must tell the organisation of changes in an ingredient's composition that could affect its safety, packaging, design or processing. The organisation also needs to learn of any change to the ingredient's declared contents, allergens, shelf life or nutrition, and of any loss of a site's certification.",
     "owner": "Procurement lead",
     "subgroup_id": null,
     "satisfied_by": "model",
     "source_ids": [
+      "SRC064",
       "SRC021",
       "SRC020"
     ],

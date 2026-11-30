@@ -959,5 +959,74 @@
     "status": "active",
     "withdrawn_reason": null,
     "applies": "Global GS1 rules"
+  },
+  {
+    "id": "SRC061",
+    "title": "Shelf-life guidance for food businesses, version 1.2 (March 2025)",
+    "organisation": "Food Standards Scotland",
+    "url": "https://www.foodstandards.gov.scot/downloads/Shelf-life_guidance_2025.pdf",
+    "retrieved": "2026-11-30",
+    "scope_ids": [
+      "SCI007",
+      "SCI002"
+    ],
+    "type": "regulatory",
+    "establishes": "Shelf-life setting is part of a food business's hazard analysis procedures. The shelf life of a ready-to-eat food cannot exceed that of its shortest-lived ingredient unless further processing inhibits microorganisms, and an ingredient with a use-by date that is not further processed keeps that date.",
+    "why_included": "Why the shelf life of an ingredient has to be known: it limits the shelf life of what is made from it.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "United Kingdom"
+  },
+  {
+    "id": "SRC062",
+    "title": "Regulation (EU) No 1169/2011, Article 8: responsibilities",
+    "organisation": "UK Government (legislation.gov.uk)",
+    "url": "https://www.legislation.gov.uk/eur/2011/1169/article/8/data.htm",
+    "retrieved": "2026-11-30",
+    "scope_ids": [
+      "SCI002",
+      "SCI005"
+    ],
+    "type": "regulatory",
+    "establishes": "The operator responsible for the food information ensures it is present and accurate, an operator may not supply food it knows or presumes is non-compliant, an operator is responsible for any change it makes to the information, and an operator that supplies another business must provide sufficient information for that business to meet its own obligation.",
+    "why_included": "That a change to an ingredient is the business's responsibility to carry to the label, and that a supplier must pass on what the buyer needs.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "European Union and United Kingdom"
+  },
+  {
+    "id": "SRC063",
+    "title": "21 CFR 117.415: responsibilities of the receiving facility",
+    "organisation": "Legal Information Institute, Cornell Law School (text of the regulation)",
+    "url": "https://www.law.cornell.edu/cfr/text/21/117.415",
+    "retrieved": "2026-11-30",
+    "scope_ids": [
+      "SCI003",
+      "SCI005",
+      "SCI006"
+    ],
+    "type": "regulatory",
+    "establishes": "The receiving facility approves its suppliers and determines and conducts appropriate verification activities. A supplier's own determination of verification activities or its own review of its records does not count as verification.",
+    "why_included": "That a buyer may rely on a supplier's statement only to the extent it has checked it, so the model records both.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "United States"
+  },
+  {
+    "id": "SRC064",
+    "title": "SQF Food Safety Code: Food Manufacturing, Edition 10, requirement 2.3.2.4",
+    "organisation": "Safe Quality Food Institute",
+    "url": "https://www.sqfi.com/the-sqf-code/choose-your-code/library-of-codes/food-manufacturing",
+    "retrieved": "2026-11-30",
+    "scope_ids": [
+      "SCI005",
+      "SCI006"
+    ],
+    "type": "standard",
+    "establishes": "Site management must require raw material suppliers to notify the site of changes in product composition where they could affect food sector packaging, design, processing or food safety.",
+    "why_included": "The certification scheme's own wording on what a supplier must tell the buyer.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "Global SQF certification"
   }
 ]

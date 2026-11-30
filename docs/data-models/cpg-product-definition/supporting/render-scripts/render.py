@@ -45,6 +45,10 @@ def load(p: Path) -> Json:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
+DICT: list[str] = []
+dw = DICT.append
+
+
 def words(n: int) -> str:
     return WORDS.get(n, str(n))
 
@@ -571,6 +575,37 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
             w(f"| Antarctica | Antarctica | {counts.get('ANTARCTICA', 0)} |")
             w("")
 
+    # Data dictionary: a companion file, not part of the lite document body (the method places attributes only in the full edition's Data Dictionary)
+    dw("# CPG - Product Definition Data Dictionary")
+    dw("")
+    dw("This dictionary lists every attribute in the design, as the companion to the Data Design Document. It holds every fact the design keeps about a concept, and about the links between products where the link carries facts of its own. *Required* says whether the fact must always be given. A fact with a list of values takes one of that list's values.")
+    dw("")
+    type_name = {"TEXT": "Text", "LONGTEXT": "Long text", "DATE": "Date", "FLOAT": "Number", "INTEGER": "Whole number", "BOOLEAN": "Yes or no", "LOOKUP": "One of a list"}
+    lk_id = {l["id"]: l for l in lookups}
+    owners: list[tuple[str, str, str, list[dict[str, Any]]]] = []
+    for s in subjects:
+        rows = [a for a in attrs if a["subject_id"] == s["id"]]
+        if rows:
+            owners.append((s["id"], plain(s["code"]), s["code"], rows))
+    for r in verbs:
+        rows = [a for a in attrs if a["relationship_id"] == r["id"]]
+        if rows:
+            owners.append((r["id"], plain(r["code"]) + " (the link)", r["code"], rows))
+    for oid, oname, ocode, rows in owners:
+        dw(f"**{oname}** ({oid})")
+        dw("")
+        dw("| Attribute | What it holds | Kind of answer | Required | Why it is needed |")
+        dw("|---|---|---|---|---|")
+        for a in rows:
+            short = a["code"][len(ocode):] if a["code"].startswith(ocode) else a["code"]
+            if a["lookup_id"]:
+                lc = lk_id[a["lookup_id"]]["code"]
+                kind = f"One of: {LOOKUP_TITLE.get(lc, plain(lc))}"
+            else:
+                kind = type_name.get(a["datatype"], a["datatype"])
+            dw(f"| {a['id']}<br>**{plain(short)}**<br>{a['code']} | {a['definition']} | {kind} | {'Yes' if a['mandatory'] else 'No'} | {' · '.join(a['data_requirement_ids'])} |")
+        dw("")
+
     # 6 decisions
     w("## 6 Outstanding Decisions")
     w("")
@@ -603,15 +638,17 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     return "\n".join(out)
 
 
-def main(pkg: Path, prev: Path, dest: Path) -> None:
+def main(pkg: Path, prev: Path, dest: Path, dictionary: Path | None = None) -> None:
     countries = load(pkg / "country-regions.json")
     cs = build_changeset(pkg, countries)
     (pkg / "dda-changeset.json").write_text(json.dumps(cs, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     md = render(pkg, prev, cs)
     dest.write_text(md, encoding="utf-8")
+    if dictionary is not None:
+        dictionary.write_text("\n".join(DICT).rstrip("\n") + "\n", encoding="utf-8")
     h = hashlib.sha256(md.encode("utf-8")).hexdigest()
     print("changeset ops:", len(cs["operations"]), "| document bytes:", len(md.encode()), "| sha256:", h[:12])
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]))
+    main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]) if len(sys.argv) > 4 else None)

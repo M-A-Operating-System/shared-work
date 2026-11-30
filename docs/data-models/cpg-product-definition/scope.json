@@ -217,6 +217,10 @@
     {
       "id": "SCA021",
       "statement": "The general Master record holds one successor for a record. A product that is split into two would need a general link between records, which is held neither here nor on that record."
+    },
+    {
+      "id": "SCA022",
+      "statement": "The quantities of what goes into a product are held here and only here. A batch made by the manufacturing model refers to a product, and the formulation it was made to is the version of that product's formulation in force on the date the batch was made. What a batch actually used is held by the manufacturing model, not here. Where a product's formulation differs by market, the batch does not say which market's version it was made to."
     }
   ],
   "questions_unanswered": [],
