@@ -963,7 +963,8 @@
       "dda_id": "DMC000000112",
       "fields": {
         "reason": "legal entity valuations merged into Valuation (SBJ009)",
-        "confirm_before_applying": true
+        "confirm_before_applying": false,
+        "applied": "2026-11-24 to 2026-11-29: approved by Andrew Bush and deleted in DDA"
       },
       "depends_on": []
     },
@@ -975,7 +976,8 @@
       "dda_id": "DMO000000019",
       "fields": {
         "reason": "the general valued-entity role replaced by the Fund and PortCo roles",
-        "confirm_before_applying": true
+        "confirm_before_applying": false,
+        "applied": "2026-11-24 to 2026-11-29: approved by Andrew Bush and deleted in DDA"
       },
       "depends_on": []
     },
@@ -987,7 +989,8 @@
       "dda_id": "DMA000000698",
       "fields": {
         "reason": "valuation type attribute replaced by ValuationMeasure",
-        "confirm_before_applying": true
+        "confirm_before_applying": false,
+        "applied": "2026-11-24 to 2026-11-29: approved by Andrew Bush and deleted in DDA"
       },
       "depends_on": []
     },
@@ -999,7 +1002,8 @@
       "dda_id": "DMA000000697",
       "fields": {
         "reason": "valuation date attribute replaced by ValuationDate",
-        "confirm_before_applying": true
+        "confirm_before_applying": false,
+        "applied": "2026-11-24 to 2026-11-29: approved by Andrew Bush and deleted in DDA"
       },
       "depends_on": []
     },
@@ -1011,7 +1015,8 @@
       "dda_id": "DMA000000699",
       "fields": {
         "reason": "valuation amount attribute replaced by ValuationAmount",
-        "confirm_before_applying": true
+        "confirm_before_applying": false,
+        "applied": "2026-11-24 to 2026-11-29: approved by Andrew Bush and deleted in DDA"
       },
       "depends_on": []
     },
@@ -1023,7 +1028,8 @@
       "dda_id": "DMA000000696",
       "fields": {
         "reason": "valuation currency attribute replaced by ValuationCurrency",
-        "confirm_before_applying": true
+        "confirm_before_applying": false,
+        "applied": "2026-11-24 to 2026-11-29: approved by Andrew Bush and deleted in DDA"
       },
       "depends_on": []
     }

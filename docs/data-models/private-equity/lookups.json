@@ -176,9 +176,9 @@
         "definition": "A holding moves from one fund to a continuation vehicle."
       }
     ],
-    "dda_action": "create",
-    "dda_id": null,
-    "reuse_search": "Searched DDA lookup types: only instrument date and trading status lists exist; none lists transaction kinds.",
+    "dda_action": "reuse",
+    "dda_id": "DLT000000177",
+    "reuse_search": "Created in DDA on 2026-11-24 as DLT000000177 with all of its values; the design now uses it.",
     "data_requirement_ids": [
       "DRQ007"
     ],
@@ -232,9 +232,9 @@
         "definition": "Money that the fund may call again."
       }
     ],
-    "dda_action": "create",
-    "dda_id": null,
-    "reuse_search": "Searched DDA lookup types: none lists purposes of a payment.",
+    "dda_action": "reuse",
+    "dda_id": "DLT000000178",
+    "reuse_search": "Created in DDA on 2026-11-24 as DLT000000178 with all of its values; the design now uses it.",
     "data_requirement_ids": [
       "DRQ005",
       "DRQ007"
@@ -334,9 +334,9 @@
         "definition": "The value of the whole business, being the owners' interest plus net debt."
       }
     ],
-    "dda_action": "create",
-    "dda_id": null,
-    "reuse_search": "Searched DDA lookup types: DLT000000063 holds market-value variants only; a list naming the measure of value is created for Valuation and DLT000000063 is left as it is.",
+    "dda_action": "reuse",
+    "dda_id": "DLT000000176",
+    "reuse_search": "Created in DDA on 2026-11-24 as DLT000000176 with all of its values; the design now uses it.",
     "data_requirement_ids": [
       "DRQ008"
     ],

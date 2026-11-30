@@ -417,9 +417,9 @@
     "mandatory": true,
     "critical": false,
     "classification": null,
-    "dda_action": "create",
-    "dda_id": null,
-    "reuse_search": "Searched DDA attributes on the concept or relationship: no attribute holds this fact.",
+    "dda_action": "reuse",
+    "dda_id": "DMA000000990",
+    "reuse_search": "Created in DDA on 2026-11-24 as DMA000000990; the design now uses it.",
     "data_requirement_ids": [
       "DRQ005",
       "DRQ007"
@@ -552,9 +552,9 @@
     "mandatory": true,
     "critical": false,
     "classification": null,
-    "dda_action": "create",
-    "dda_id": null,
-    "reuse_search": "Searched DDA attributes on the concept or relationship: no attribute holds this fact.",
+    "dda_action": "reuse",
+    "dda_id": "DMA000000989",
+    "reuse_search": "Created in DDA on 2026-11-24 as DMA000000989; the design now uses it.",
     "data_requirement_ids": [
       "DRQ005",
       "DRQ007"
@@ -958,9 +958,9 @@
     "mandatory": true,
     "critical": true,
     "classification": null,
-    "dda_action": "create",
-    "dda_id": null,
-    "reuse_search": "Searched DDA attributes on the concept or relationship: no attribute holds this fact.",
+    "dda_action": "reuse",
+    "dda_id": "DMA000000988",
+    "reuse_search": "Created in DDA on 2026-11-24 as DMA000000988; the design now uses it.",
     "data_requirement_ids": [
       "DRQ008"
     ],

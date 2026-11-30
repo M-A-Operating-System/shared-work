@@ -834,7 +834,7 @@ Each lookup is a governed list of business terms. Lists shared across models com
 
 | Lookup ID | Lookup | Scope | Definition | Used by | DDA | From |
 |---|---|---|---|---|---|---|
-| LKP005 | UniversalTransactionComponentTypes | Universal | The list of purposes for which an amount is paid or received in a transaction: investment, management fee, fund expense, return of capital, realised gain, income, and recallable amount. The chief financial officer of the funds decides what goes on it. | TransactionLegComponent | NEW | [DRQ005](#drq005), [DRQ007](#drq007) |
+| LKP005 | UniversalTransactionComponentTypes | Universal | The list of purposes for which an amount is paid or received in a transaction: investment, management fee, fund expense, return of capital, realised gain, income, and recallable amount. The chief financial officer of the funds decides what goes on it. | TransactionLegComponent | [DLT000000178](https://datadesign.maoperatingsystem.com/models/lookup-types/DLT000000178) | [DRQ005](#drq005), [DRQ007](#drq007) |
 
 | Value code | Name | Definition |
 |---|---|---|
@@ -1004,7 +1004,7 @@ Each lookup is a governed list of business terms. Lists shared across models com
 
 | Lookup ID | Lookup | Scope | Definition | Used by | DDA | From |
 |---|---|---|---|---|---|---|
-| LKP004 | TransactionTypes | Concept | The list of kinds of transaction in the fund structure: capital call, distribution, acquisition, follow-on investment, partial exit, full exit and transfer to a continuation vehicle. The chief financial officer of the funds decides what goes on it. | TransactionType | NEW | [DRQ007](#drq007) |
+| LKP004 | TransactionTypes | Concept | The list of kinds of transaction in the fund structure: capital call, distribution, acquisition, follow-on investment, partial exit, full exit and transfer to a continuation vehicle. The chief financial officer of the funds decides what goes on it. | TransactionType | [DLT000000177](https://datadesign.maoperatingsystem.com/models/lookup-types/DLT000000177) | [DRQ007](#drq007) |
 
 | Value code | Name | Definition |
 |---|---|---|
@@ -1023,7 +1023,7 @@ Each lookup is a governed list of business terms. Lists shared across models com
 
 | Lookup ID | Lookup | Scope | Definition | Used by | DDA | From |
 |---|---|---|---|---|---|---|
-| LKP008 | ValuationMeasures | Concept | The list of measures on which a legal entity is valued: net asset value, equity value and enterprise value. The head of portfolio valuation decides what goes on it. | ValuationMeasure | NEW | [DRQ008](#drq008) |
+| LKP008 | ValuationMeasures | Concept | The list of measures on which a legal entity is valued: net asset value, equity value and enterprise value. The head of portfolio valuation decides what goes on it. | ValuationMeasure | [DLT000000176](https://datadesign.maoperatingsystem.com/models/lookup-types/DLT000000176) | [DRQ008](#drq008) |
 
 | Value code | Name | Definition |
 |---|---|---|
