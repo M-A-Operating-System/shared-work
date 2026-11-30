@@ -1,15 +1,24 @@
 {
-  "defect_count": 23,
+  "defect_count": 22,
   "blocking": 1,
-  "material": 0,
-  "advisory": 22,
+  "material": 1,
+  "advisory": 20,
   "defects": [
     {
-      "check": "RN03",
+      "check": "ER02",
       "severity": "blocking",
-      "routes_to": "9",
+      "routes_to": "11",
       "artefact_ids": [],
-      "detail": "change vocabulary 'changed' appears in the document"
+      "detail": "no document SHA-256 recorded for the editorial review - record it before reading, so an edit cannot go unnoticed"
+    },
+    {
+      "check": "S07",
+      "severity": "material",
+      "routes_to": "8",
+      "artefact_ids": [
+        "SBJ009"
+      ],
+      "detail": "non-anchor concept has no parent or no cardinality to it"
     },
     {
       "check": "DF04",
@@ -43,25 +52,7 @@
       "severity": "advisory",
       "routes_to": "5-8",
       "artefact_ids": [
-        "ATR037"
-      ],
-      "detail": "attribute definition uses entity - keep it only if the business field itself uses that word (legal entity, per-occurrence limit); otherwise say what the thing actually is"
-    },
-    {
-      "check": "DF04",
-      "severity": "advisory",
-      "routes_to": "5-8",
-      "artefact_ids": [
         "ATR038"
-      ],
-      "detail": "attribute definition uses entity - keep it only if the business field itself uses that word (legal entity, per-occurrence limit); otherwise say what the thing actually is"
-    },
-    {
-      "check": "DF04",
-      "severity": "advisory",
-      "routes_to": "5-8",
-      "artefact_ids": [
-        "ATR039"
       ],
       "detail": "attribute definition uses entity - keep it only if the business field itself uses that word (legal entity, per-occurrence limit); otherwise say what the thing actually is"
     },
@@ -100,6 +91,15 @@
         "LKP014"
       ],
       "detail": "lookup definition uses entity - keep it only if the business field itself uses that word (legal entity, per-occurrence limit); otherwise say what the thing actually is"
+    },
+    {
+      "check": "DF04",
+      "severity": "advisory",
+      "routes_to": "5-8",
+      "artefact_ids": [
+        "REL005"
+      ],
+      "detail": "relationship definition uses entity - keep it only if the business field itself uses that word (legal entity, per-occurrence limit); otherwise say what the thing actually is"
     },
     {
       "check": "DF04",
@@ -169,15 +169,6 @@
       "severity": "advisory",
       "routes_to": "5-8",
       "artefact_ids": [
-        "ROL009"
-      ],
-      "detail": "role definition uses entity - keep it only if the business field itself uses that word (legal entity, per-occurrence limit); otherwise say what the thing actually is"
-    },
-    {
-      "check": "DF04",
-      "severity": "advisory",
-      "routes_to": "5-8",
-      "artefact_ids": [
         "SBJ002"
       ],
       "detail": "concept definition uses entity - keep it only if the business field itself uses that word (legal entity, per-occurrence limit); otherwise say what the thing actually is"
@@ -196,7 +187,7 @@
       "severity": "advisory",
       "routes_to": "5-8",
       "artefact_ids": [
-        "SBJ004"
+        "SBJ006"
       ],
       "detail": "concept definition uses entity - keep it only if the business field itself uses that word (legal entity, per-occurrence limit); otherwise say what the thing actually is"
     },
@@ -205,7 +196,7 @@
       "severity": "advisory",
       "routes_to": "5-8",
       "artefact_ids": [
-        "SBJ006"
+        "SBJ009"
       ],
       "detail": "concept definition uses entity - keep it only if the business field itself uses that word (legal entity, per-occurrence limit); otherwise say what the thing actually is"
     }

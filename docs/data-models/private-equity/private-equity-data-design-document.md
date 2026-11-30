@@ -113,7 +113,7 @@ We identify the relationships between actors and objects and express them as cle
 
 #### Step 4 — Identify Lifecycle Events
 
-We identify the events that actors, roles, and objects pass through as they live their natural lives and interact within business processes. These events include when an object is created, changed, activated, transferred, or retired; a subject assumes or ceases a role; or a relationship is established, modified, or ended. This determines what data must be captured at each stage.
+We identify the events that actors, roles, and objects pass through as they live their natural lives and interact within business processes. These events include when an object is created, activated, transferred, or retired; a subject assumes or ceases a role; or a relationship is established or ended. This determines what data must be captured at each stage.
 
 #### Step 5 — Design Logical Data Models
 
@@ -328,7 +328,7 @@ Each row reads as a sentence: the source domain, as the source role, performs th
 | <a id="rel005"></a>REL005 LegalEntityTransactionParty | [DRQ005](#drq005), [DRQ007](#drq007) | LegalEntities | [ROL008](#rol008) Transaction Party | Is Party To | [ROL007](#rol007) Transaction | Transactions | Has Party | LegalEntityTransactions | TransactionLegalEntityParties | Many to Many | No | [DMR000000037](https://datadesign.maoperatingsystem.com/models/relationships/DMR000000037) |
 | <a id="rel007"></a>REL007 TransactionInstrumentTraded | [DRQ007](#drq007) | Transactions | [ROL007](#rol007) Transaction | Transfers | [ROL010](#rol010) Traded Instrument | Instruments | Is Transferred By | TransactionTradedInstruments | InstrumentTransactions | Many to One | No | NEW |
 | <a id="rel008"></a>REL008 ValuationPrivateEquityFundValued | [DRQ008](#drq008) | Transactions | [ROL011](#rol011) Valuation | Values | [ROL001](#rol001) Fund | LegalEntities | Is Valued By | ValuationPrivateEquityFund | PrivateEquityFundValuations | Many to One | No | [DMR000000039](https://datadesign.maoperatingsystem.com/models/relationships/DMR000000039) |
-| <a id="rel009"></a>REL009 ValuationPrivateEquityPortCoValued | [DRQ008](#drq008) | Transactions | [ROL011](#rol011) Valuation | Values | [ROL005](#rol005) PortCo | LegalEntities | Is Valued By | ValuationPrivateEquityPortCo | PrivateEquityPortCoValuations | Many to One | No | [DMR000000050](https://datadesign.maoperatingsystem.com/models/relationships/DMR000000050) |
+| <a id="rel009"></a>REL009 ValuationPrivateEquityPortCoValued | [DRQ008](#drq008) | Transactions | [ROL011](#rol011) Valuation | Appraises | [ROL005](#rol005) PortCo | LegalEntities | Is Appraised By | ValuationPrivateEquityPortCo | PrivateEquityPortCoValuations | Many to One | No | [DMR000000050](https://datadesign.maoperatingsystem.com/models/relationships/DMR000000050) |
 
 
 What each relationship means:

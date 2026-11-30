@@ -27,3 +27,15 @@ Open design decisions are in section 10 of the document (DEC001 to DEC005).
 ## DDA status as at 2026-11-29
 
 The design is the target state and stays ahead of DDA. Since the last baseline, DDA has gained the lists ValuationMeasures (DLT000000176), TransactionTypes (DLT000000177) and UniversalTransactionComponentTypes (DLT000000178), and the attributes ValuationMeasure (DMA000000988), TransactionType (DMA000000989) and TransactionLegComponent (DMA000000990). The retired valuation records (the LegalEntityValuations concept, the Valued Legal Entity role and six old attributes) have been deleted in DDA. The retire operations in `dda-changeset.json` are marked as applied.
+
+## Status as at 2026-11-30
+
+Scope: target-state design for the fund and ownership core of the private equity model, with transactions, valuations and accounts attached to the fund. It is an MVP for discussion, not a finished model.
+
+- Descriptions of the model, its relationships, roles, concepts and attributes in DDA were rewritten in plain executive English on 2026-11-30. The wording in this folder is the target-state wording and still differs from DDA in places.
+- The legacy Position concept (DMC000000149) is marked retired in DDA.
+- The verb pair on the company valuation link (DMR000000050) is now "Appraises" and "Is Appraised By", so the two valuation links no longer share a pair.
+- Known gaps: Transaction Party is not joined to Limited Partner, Fund and Portfolio Company (needs role generalisation on the platform; draft issue prepared); board and advisory seats are a separate cluster; instruments are held only by an ID on a leg.
+- Open decisions: DEC001-003 and DEC005 (DEC005 also raises validation item S07), and the convention for two-way relationships ([#1186](https://github.com/M-A-Operating-System/datadesign/issues/1186)).
+- Leg party and account IDs stay. A leg records who and which account for that leg. The transaction party and account booking relationships give navigation at transaction level.
+- Validation as at 2026-11-30: one blocking item (the editorial review has not been recorded) and one material item (S07).
