@@ -740,8 +740,8 @@
       "fields": {
         "relationship_code": "ValuationPrivateEquityPortCoValued",
         "relationship_description": "A valuation judges the worth of one portfolio company on a date and on a named measure, such as its equity value or enterprise value. A company is valued many times, once for each date and measure, and each valuation is about one company. The date, amount, measure and currency belong to the valuation. It does not cover the value of a fund, which is linked to the fund, nor the value of an instrument, which is held with the instrument's price, and it is not a transaction, because nothing is paid or received.",
-        "relationship_forward_verb": "Values",
-        "relationship_inverse_verb": "Is Valued By",
+        "relationship_forward_verb": "Appraises",
+        "relationship_inverse_verb": "Is Appraised By",
         "relationship_source_role": "Valuation",
         "relationship_target_role": "PortCo",
         "relationship_source_role_plural": "Valuations",
