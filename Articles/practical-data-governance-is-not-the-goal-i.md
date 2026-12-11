@@ -1,6 +1,6 @@
 ---
 title: 'Practical Data: Data Governance Is Not the Goal'
-date: '2026-11-17T10:00:00-05:00'
+date: '2026-12-11T14:57:11.000Z'
 tags:
 - Data Governance
 - financial services
