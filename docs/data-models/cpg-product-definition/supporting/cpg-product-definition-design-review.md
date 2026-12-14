@@ -148,7 +148,7 @@ A client-ready final design states the design and nothing about how it was produ
 - **DDA not reachable today.** The model name and the state of the Products domain rest on the 16 November read.
 - **Sources partly verified.** Read and confirmed: [FSA allergen labelling](https://food.gov.uk/business-guidance/allergen-labelling), [Annex VII](https://www.legislation.gov.uk/eur/2011/1169/annex/VII), [Article 9 of 1924/2006](https://legislation.gov.uk/eur/2006/1924/article/9/data.htm), the [GS1 decision page](https://gs1.org/1/hcgtinrules/en/decision-support/decision/4) and [nibusinessinfo](https://www.nibusinessinfo.co.uk/content/labelling-food-products). **Not read:** 21 CFR 101.13 (the fetch was refused), the GS1 UK handbook, and the package's other 38 sources.
 - **Northern Ireland** is not settled: the page I read says EU food law applies to food produced there but names no regulation.
-- **Counts** are active items from the package JSON: 46 requirements, 29 data requirements, 21 concepts (4 reused), 14 roles, 9 relationships, 86 attributes, 19 lists of values, 56 sources, 40 test cases, 144 operations (after the 30 November 2026 fixes; the findings above describe the package before them).
+- **Counts** are active items from the package JSON: 46 requirements, 29 data requirements, 21 concepts (4 reused), 14 roles, 9 relationships, 86 attributes, 19 lists of values, 55 sources, 40 test cases, 144 operations (after the 30 November 2026 fixes; the findings above describe the package before them).
 
 ## Sources
 
