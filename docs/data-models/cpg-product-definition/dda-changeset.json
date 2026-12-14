@@ -1924,7 +1924,7 @@
         "attribute_code": "ProductAlternativesLabelConsequence",
         "attribute_name": "ProductAlternativesLabelConsequence",
         "attribute_fqn_name": "ProductAlternativesLabelConsequence",
-        "attribute_description": "What using the alternative changes on the label, such as an allergen added or the order of ingredients altered. This fact is kept in this one place for an alternative.",
+        "attribute_description": "What using the alternative changes on the label, such as an extra allergen or a different order of ingredients. This fact is kept in this one place for an alternative.",
         "attribute_type": "LONGTEXT",
         "attribute_class": "PUBLIC",
         "attribute_relationship": "REL003"
@@ -2247,7 +2247,7 @@
         "attribute_code": "ProductIdentifiersExpiryDate",
         "attribute_name": "ProductIdentifiersExpiryDate",
         "attribute_fqn_name": "ProductIdentifiersExpiryDate",
-        "attribute_description": "The date after which the identifier no longer identifies the product; left blank while it is still in use. This fact is kept in this one place for a product identifier.",
+        "attribute_description": "The last date on which the identifier identifies the product; left blank while it is still in use. This fact is kept in this one place for a product identifier.",
         "attribute_type": "DATE",
         "attribute_concept": "SBJ002"
       },
@@ -2430,7 +2430,7 @@
         "attribute_code": "ProductAllergensIsFromIngredient",
         "attribute_name": "ProductAllergensIsFromIngredient",
         "attribute_fqn_name": "ProductAllergensIsFromIngredient",
-        "attribute_description": "Whether the allergen comes into the product through an ingredient rather than being added directly, worked out from the formulation. This fact is kept in this one place for a product's allergen. It is worked out from the facts it names and is never typed in.",
+        "attribute_description": "Whether the allergen comes into the product through an ingredient rather than being put in directly, worked out from the formulation. This fact is kept in this one place for a product's allergen. It is worked out from the facts it names and is never typed in.",
         "attribute_type": "BOOLEAN",
         "attribute_class": "PUBLIC",
         "attribute_concept": "SBJ005"
@@ -2927,7 +2927,7 @@
         "attribute_code": "ProductIdentityChangesReason",
         "attribute_name": "ProductIdentityChangesReason",
         "attribute_fqn_name": "ProductIdentityChangesReason",
-        "attribute_description": "What was changed and which rule decided that it made a different product or did not. This fact is kept in this one place for a change to a product.",
+        "attribute_description": "What the change was and which rule decided that it made a different product or did not. This fact is kept in this one place for a change to a product.",
         "attribute_type": "LONGTEXT",
         "attribute_concept": "SBJ012"
       },
@@ -3151,7 +3151,7 @@
         "attribute_code": "ProductChannelsSoldUntil",
         "attribute_name": "ProductChannelsSoldUntil",
         "attribute_fqn_name": "ProductChannelsSoldUntil",
-        "attribute_description": "The day the channel closes for the product in the market, after which buyers can no longer use it. This fact is kept in this one place for a sales channel.",
+        "attribute_description": "The day the channel closes for the product in the market, after which buyers cannot use it. This fact is kept in this one place for a sales channel.",
         "attribute_type": "DATE",
         "attribute_class": "PUBLIC",
         "attribute_concept": "SBJ020"

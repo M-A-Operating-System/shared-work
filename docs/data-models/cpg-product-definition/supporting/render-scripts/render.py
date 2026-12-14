@@ -33,10 +33,10 @@ LOOKUP_TITLE = {
     "ProductVariantsAxisTypes": "Ways variants differ", "MasterCrossRefTypes": "Identifier types",
     "UniversalCountryCodes": "Country codes", "UniversalUnitOfMeasureCodes": "Units of measure", "UniversalRegions": "Wider markets",
     "UniversalLanguageCodes": "Languages", "ProductChannelsTypes": "Sales channels", "ProductImagesSides": "Sides of a product picture",
-    "ProductImagesFileTypes": "Picture file types",
+    "ProductImagesFileTypes": "Picture file types", "ProductCPGDefinitionCPGProductTypes": "Kinds of consumer goods product",
 }
 LOOKUP_ORDER = ["DocumentTypes", "ProductClaimsTypes", "UniversalAllergens", "ProductFoodBevAllergens", "ProductAllergensPresenceTypes", "ProductLabelItemsTypes", "ProductNutritionValuesBasisTypes",
-                "ProductNutritionValuesNutrientTypes", "ProductShelfLivesDateMarkTypes", "ProductVariantsAxisTypes", "MasterCrossRefTypes",
+                "ProductNutritionValuesNutrientTypes", "ProductShelfLivesDateMarkTypes", "ProductVariantsAxisTypes", "ProductCPGDefinitionCPGProductTypes", "MasterCrossRefTypes",
                 "UniversalCountryCodes", "UniversalRegions", "UniversalLanguageCodes", "ProductChannelsTypes", "ProductImagesSides",
                 "ProductImagesFileTypes", "UniversalUnitOfMeasureCodes"]
 
@@ -45,8 +45,6 @@ def load(p: Path) -> Json:
     return json.loads(p.read_text(encoding="utf-8"))
 
 
-DICT: list[str] = []
-dw = DICT.append
 
 
 def words(n: int) -> str:
@@ -239,6 +237,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     head = head.replace("what goes into it, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The full",
                         "what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The full")
     head = re.sub(r"- \[Appendix B[^\n]*\n", "", head)
+    head = head.replace("  - [5.6 Lookups and Values](#56-lookups-and-values)\n", "  - [5.6 Lookups and Values](#56-lookups-and-values)\n  - [5.7 Attributes](#57-attributes)\n")
     head = re.sub(r"  - \[Where the principles and the requirements could not be reconciled\][^\n]*\n", "", head)
     w(head.rstrip("\n"))
     w("")
@@ -575,11 +574,11 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
             w(f"| Antarctica | Antarctica | {counts.get('ANTARCTICA', 0)} |")
             w("")
 
-    # Data dictionary: a companion file, not part of the lite document body (the method places attributes only in the full edition's Data Dictionary)
-    dw("# CPG - Product Definition Data Dictionary")
-    dw("")
-    dw("This dictionary lists every attribute in the design, as the companion to the Data Design Document. It holds every fact the design keeps about a concept, and about the links between products where the link carries facts of its own. *Required* says whether the fact must always be given. A fact with a list of values takes one of that list's values.")
-    dw("")
+    # 5.7 Attributes: every attribute in the design, one table for each concept or link that holds any (lite edition: its own section)
+    w("### 5.7 Attributes")
+    w("")
+    w("Every fact the design keeps about each concept, and about the links between products where a link carries facts of its own. *Required* says whether the fact must always be given. A fact with a list of values takes one of that list's values, shown in 5.6.")
+    w("")
     type_name = {"TEXT": "Text", "LONGTEXT": "Long text", "DATE": "Date", "FLOAT": "Number", "INTEGER": "Whole number", "BOOLEAN": "Yes or no", "LOOKUP": "One of a list"}
     lk_id = {l["id"]: l for l in lookups}
     owners: list[tuple[str, str, str, list[dict[str, Any]]]] = []
@@ -592,10 +591,10 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
         if rows:
             owners.append((r["id"], plain(r["code"]) + " (the link)", r["code"], rows))
     for oid, oname, ocode, rows in owners:
-        dw(f"**{oname}** ({oid})")
-        dw("")
-        dw("| Attribute | What it holds | Kind of answer | Required | Why it is needed |")
-        dw("|---|---|---|---|---|")
+        w(f"#### {oname} ({oid})")
+        w("")
+        w("| Attribute | What it holds | Kind of answer | Required | Why it is needed |")
+        w("|---|---|---|---|---|")
         for a in rows:
             short = a["code"][len(ocode):] if a["code"].startswith(ocode) else a["code"]
             if a["lookup_id"]:
@@ -603,8 +602,8 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
                 kind = f"One of: {LOOKUP_TITLE.get(lc, plain(lc))}"
             else:
                 kind = type_name.get(a["datatype"], a["datatype"])
-            dw(f"| {a['id']}<br>**{plain(short)}**<br>{a['code']} | {a['definition']} | {kind} | {'Yes' if a['mandatory'] else 'No'} | {' · '.join(a['data_requirement_ids'])} |")
-        dw("")
+            w(f"| <a id=\"{a['id'].lower()}\"></a>{a['id']}<br>**{plain(short)}**<br>{a['code']} | {a['definition']} | {kind} | {'Yes' if a['mandatory'] else 'No'} | {' · '.join(link(i) for i in a['data_requirement_ids'])} |")
+        w("")
 
     # 6 decisions
     w("## 6 Outstanding Decisions")
@@ -638,17 +637,15 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     return "\n".join(out)
 
 
-def main(pkg: Path, prev: Path, dest: Path, dictionary: Path | None = None) -> None:
+def main(pkg: Path, prev: Path, dest: Path) -> None:
     countries = load(pkg / "country-regions.json")
     cs = build_changeset(pkg, countries)
     (pkg / "dda-changeset.json").write_text(json.dumps(cs, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     md = render(pkg, prev, cs)
     dest.write_text(md, encoding="utf-8")
-    if dictionary is not None:
-        dictionary.write_text("\n".join(DICT).rstrip("\n") + "\n", encoding="utf-8")
     h = hashlib.sha256(md.encode("utf-8")).hexdigest()
     print("changeset ops:", len(cs["operations"]), "| document bytes:", len(md.encode()), "| sha256:", h[:12])
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]), Path(sys.argv[4]) if len(sys.argv) > 4 else None)
+    main(Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3]))
