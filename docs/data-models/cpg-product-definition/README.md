@@ -6,11 +6,14 @@ Package for the **CPG - Product Definition** data model (Food and Beverage; DDA 
 |---|---|
 | `*.json` (16 files) | The package: scope, sources, requirements, data requirements, domains, subjects, roles, verbs, attributes, lookups, country regions, state, baseline, validation, derived and the DDA change package |
 | `cpg-product-definition-data-design-document.md` | The Data Design Document, lite edition, projected from the package. Regenerate it, never edit it. The PDF is built from it by the repository's own workflow |
+| `supporting/editorial-review.md` | The independent reading of the 14 December 2026 document (SHA-256 `7e1636521c38…`): 34 findings (6 blocking, 20 should fix, 8 minor) and 12 design questions, by a reviewer given the document only. It applies to that version only |
 | `supporting/previous-document/` | The earlier document (28 September 2026), markdown and PDF, moved here from `docs/data-models/`, and the same-agent reading of the 10 November 2026 version (`editorial-review-2026-11-10.md`). **Out of date**; the reading applies to that version only |
 | `supporting/cpg-product-definition-design-review.md` | Architect review of the 17 November 2026 document, findings ranked by severity, with decisions needed |
 | `supporting/render-scripts/` | `render.py <package> <static-source.md> <out.md>` and the static source it copies the cover and sections 1.1 and 1.2 from, with the apply scripts |
 
 ## Status (2026-12-14)
+
+- **Independent reading (14 December 2026):** a separate reader given only the document found 34 issues, 6 of them blocking for a client send (three kinds of claim against four; version, variant and recipe used inconsistently; the market a formulation applies in not held; the checked flag per document and not per property; "what must its pack say" not supported; section 1.2 describing stakeholder approval). Findings are not yet acted on. The review is kept as `supporting/editorial-review.md` and its hash recorded in `state.json`.
 
 - **Readiness fixes (14 December 2026):** the notes on SRC021 and SRC024 no longer say they are the only source, now that the standard and the regulator's guidance are cited beside them; section 2.6 says "None." instead of an empty table; the units list says Manufacturing adds one more value, for cases; the stale editorial record is cleared and its file moved beside the earlier document. Applied by `supporting/render-scripts/apply_readiness_fixes_1214.py` and `render.py`.
 
@@ -48,6 +51,6 @@ Package for the **CPG - Product Definition** data model (Food and Beverage; DDA 
 
 ## Still open
 
-- An independent reading of the current document (ER02). No editorial review of it is recorded; the earlier one is kept in `supporting/previous-document/`.
+- The six blocking findings of the independent reading (F01–F06) and the 20 should-fix findings in `supporting/editorial-review.md`. Any change to the document after 14 December 2026 means ER02 reports it, until it is read again or the difference is accepted.
 - Evidence items E01–E05 and the design findings M05–M09, X02 in the review.
 - The change package is unapplied, and the unit-of-measure list in DDA (DLT000000156) still has no values.
