@@ -51,7 +51,7 @@
     },
     {
       "id": "SCI012",
-      "statement": "The core product, and the hierarchy of what goes into what: which products and ingredients make up each product, to any depth. This design holds both, and other models, including CPG Manufacturing and Supply Chain, refer to them and do not hold their own"
+      "statement": "The product itself, and what goes into what: which products and ingredients make up each product, to any depth. This design holds both, and other models, including CPG Manufacturing and Supply Chain, refer to them and do not hold their own"
     },
     {
       "id": "SCI013",
@@ -106,7 +106,7 @@
     },
     {
       "id": "SCO011",
-      "statement": "A named successor: which product takes over from another when it is discontinued. This is a general capability for any record and not product information. It is held on the general Master record as a Successor field (DMA000000910), which must be given when a record has been merged into another or replaced by one.",
+      "statement": "A named successor: which product takes over from another when it is discontinued. This is a general capability for any record and not product information. It is held on the general Master record as a Successor field, which must be given when a record has been merged into another or replaced by one.",
       "owned_by": "Master data (general)"
     },
     {
@@ -168,7 +168,7 @@
     },
     {
       "id": "SCA008",
-      "statement": "The markets covered are the United States, the European Union and the United Kingdom, which includes Northern Ireland, and no others. A market is a country, or a wider region of the world, in which a product is intended to be sold. Requirements, allergen lists and label rules are provided for these three markets only. The design holds a market as a value in its lists, so it extends to any other country or wider region without a change of structure. No other market is included here by choice."
+      "statement": "The markets covered are the United States, the European Union and the United Kingdom, which includes Northern Ireland, and no others. A market is a country, or a wider region of the world, in which a product is intended to be sold. Requirements, allergen lists and label rules are provided for these three markets only."
     },
     {
       "id": "SCA009",

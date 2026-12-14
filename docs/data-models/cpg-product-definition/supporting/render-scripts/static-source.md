@@ -10,7 +10,9 @@ This **Data Model Design Document** by **M&A Operating System** provides a singl
 | Document date | 17 November 2026 |
 | Method version | 31.5 |
 
-**In brief.** This design covers what a food or beverage product is, what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The full summary, the questions it answers and the counts are in section 1.3. In this document, DDA means the Data Design Authority, the central register where the company's data model is kept.
+**In brief.** This version is built from published sources alone: the owner named beside each requirement is proposed, and has not yet confirmed it. The questions the design answers and the counts are in section 1.3. In this document, DDA means the Data Design Authority, the central register where the company's data model is kept.
+
+**Identifiers.** REQ is a business requirement, DRQ a data requirement, SCI, SCO, SCS, SCA and SCQ an item in scope, out of scope, shared, an assumption and an open question, DOM an area (domain), ROL a role, REL a relationship, SBJ a concept, LKP a list of values, ATR an attribute and SRC a source. Identifiers are not reused, so a gap in a sequence is an item the design does not hold.
 
 ## Table of Contents
 

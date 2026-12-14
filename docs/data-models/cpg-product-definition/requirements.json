@@ -78,7 +78,7 @@
     "subgroup_id": null,
     "satisfied_by": "model",
     "source_ids": [
-      "SRC062",
+      "SRC042",
       "SRC020"
     ],
     "status": "active",
@@ -431,7 +431,7 @@
     "subgroup_id": null,
     "satisfied_by": "model",
     "source_ids": [
-      "SRC062",
+      "SRC042",
       "SRC063",
       "SRC026",
       "SRC019"
@@ -669,7 +669,7 @@
   {
     "id": "REQ048",
     "category": "Declaration",
-    "statement": "A claim is of one of three kinds: about the nutrition of the food, about a relationship between the food and health, or about reducing the risk of a disease. The kind decides what the claim must meet.",
+    "statement": "In law a claim is one of three kinds: about the nutrition of the food, about a relationship between the food and health, or about reducing the risk of a disease. A comparison with another food is a nutrition claim that must name what it is compared with, so the design keeps it as a kind of its own. The kind decides what the claim must meet.",
     "owner": "Regulatory lead",
     "subgroup_id": null,
     "satisfied_by": "model",

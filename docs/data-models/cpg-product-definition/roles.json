@@ -28,7 +28,7 @@
     "id": "ROL002",
     "name": "Ingredient",
     "plural": "Ingredients",
-    "definition": "A product is an Ingredient while it goes into another product, or may go into one. This is how every product an ingredient ends up in is found, which ingredients may be replaced by which, which outside organisations may supply them, and which documents declare their properties. It is not a Made Product, which is defined by what goes into it. A product that goes into no other product and is cleared for none stops being an Ingredient, and its earlier uses remain on record.",
+    "definition": "A product is an Ingredient while it goes into another product, or may go into one. This is how every product an ingredient ends up in is found, which ingredients may be replaced by which, which outside organisations may supply them, and which documents declare their properties. Packaging that goes into a product counts as an Ingredient here, though it has no place in the declared list of ingredients. It is not a Made Product, which is defined by what goes into it. A product that goes into no other product and is cleared for none stops being an Ingredient, and its earlier uses remain on record.",
     "played_by_domain_ids": [
       "DOM001"
     ],
@@ -327,7 +327,7 @@
     "id": "ROL014",
     "name": "Responsible Business",
     "plural": "Responsible Businesses",
-    "definition": "An organisation is a Responsible Business while it markets a product under its own name and address. It is the business the pack names as answerable. It is not an Authorised Supplier, which supplies an ingredient to a manufacturer and does not answer for a finished pack. A business that the pack stops naming stops being its Responsible Business, and its earlier responsibility remains on record.",
+    "definition": "An organisation is a Responsible Business while the pack names it as answerable for the product: the business the product is marketed under or, where that business is not established in the market, the importer. It is not an Authorised Supplier, which supplies an ingredient to a manufacturer and does not answer for a finished pack. A business that the pack stops naming stops being its Responsible Business, and its earlier responsibility remains on record.",
     "played_by_domain_ids": [
       "DOM002"
     ],

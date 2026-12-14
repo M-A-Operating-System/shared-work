@@ -270,7 +270,7 @@
           },
           {
             "lookup_code": "EU-TREENUT",
-            "lookup_name": "Nuts (EU)",
+            "lookup_name": "Tree nuts (EU)",
             "lookup_description": "European Union. Almond, hazelnut, walnut, cashew, pecan, Brazil nut, pistachio and macadamia (Queensland nut).",
             "lookup_parent": {
               "lookup_type": "LKP017",
@@ -343,7 +343,7 @@
           {
             "lookup_code": "GB-GLUTEN",
             "lookup_name": "Cereals containing gluten (GB)",
-            "lookup_description": "United Kingdom. Declared by the cereal: wheat, including spelt and Khorasan, rye, barley and oats.",
+            "lookup_description": "United Kingdom. Declared by the cereal: wheat, including spelt and khorasan, rye, barley and oats.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "GLUTENCEREALS"
@@ -360,7 +360,7 @@
           },
           {
             "lookup_code": "GB-EGG",
-            "lookup_name": "Eggs (GB)",
+            "lookup_name": "Egg (GB)",
             "lookup_description": "United Kingdom. Declared as egg.",
             "lookup_parent": {
               "lookup_type": "LKP017",
@@ -451,7 +451,7 @@
           {
             "lookup_code": "GB-SULPHITES",
             "lookup_name": "Sulphur dioxide and sulphites (GB)",
-            "lookup_description": "United Kingdom. Declared where above ten parts per million.",
+            "lookup_description": "United Kingdom. Declared when present at more than 10 mg/kg or 10 mg/L.",
             "lookup_parent": {
               "lookup_type": "LKP017",
               "lookup_code": "SULPHITES"
@@ -647,7 +647,7 @@
       "fields": {
         "lookup_type_code": "ProductClaimsTypes",
         "lookup_type_name": "ProductClaimsTypes",
-        "lookup_type_description": "The four kinds of claim a pack can make, which decide the conditions it must meet: a claim about what the food contains, a claim that compares it with another product, a claim of a relationship to health, and a claim of a lower risk of disease. You can rely on it to say which kind a claim is. It is not the nutrient a claim is about or the authorisation it relies on, which the claim holds separately.",
+        "lookup_type_description": "The four kinds of claim a pack can make, which decide the conditions it must meet: a claim about what the food contains, a claim that compares it with another product, a claim of a relationship to health, and a claim of a lower risk of disease. The names differ between markets: the European Union and the United Kingdom call the second and third kinds a health claim and a reduction of disease risk claim, and the United States calls them a structure/function claim and a health claim. You can rely on it to say which kind a claim is. It is not the nutrient a claim is about or the authorisation it relies on, which the claim holds separately.",
         "lookups": [
           {
             "lookup_code": "CONTENT",
@@ -662,7 +662,7 @@
           {
             "lookup_code": "HEALTH",
             "lookup_name": "Health claim",
-            "lookup_description": "Says a food, or something in it, has a relationship to health, such as that calcium helps maintain normal bones. It rests on an authorisation and on conditions of use. The United States calls this a structure/function claim."
+            "lookup_description": "Says a food, or something in it, has a relationship to health, such as that calcium helps maintain normal bones. In the European Union and the United Kingdom it must be authorised in advance, and the authorisation and its conditions of use apply. In the United States it is not authorised in advance and FDA is notified of it. The United States calls this a structure/function claim."
           },
           {
             "lookup_code": "RISK_REDUCTION",
@@ -1001,7 +1001,7 @@
       "fields": {
         "lookup_type_code": "ProductCPGDefinitionCPGProductTypes",
         "lookup_type_name": "ProductCPGDefinitionCPGProductTypes",
-        "lookup_type_description": "The two kinds of consumer goods product that set a product apart by what it is: a grouping of related sizes and packs, and a version that can be sold. You can rely on it to say which of the two a product is. It is not whether the product is an ingredient, which is found from the formulations it appears in, nor the link from a version to its grouping, which is kept separately between products.",
+        "lookup_type_description": "The two kinds of consumer goods product that set a product apart by what it is: a grouping of related sizes and packs, and a version that can be sold. You can rely on it to say which of the two a product is. It is not whether the product is an ingredient, which is identified from the formulations it appears in, nor the link from a version to its grouping, which is kept separately between products.",
         "lookups": [
           {
             "lookup_code": "LOGICAL",
@@ -1210,7 +1210,7 @@
       "fields": {
         "concept_code": "ProductMarkets",
         "concept_name": "ProductMarkets",
-        "concept_description": "There is one of these for each market, a country or a wider region, in which a product is intended to be sold during a stated period. You can rely on it for where the product is sold and from when to when, and the pack items and claims it carries in that market hang from it. It is not the way the product is sold there, which is the sales channel, and it is not the rules of the market, which are applied through the label items and claims.",
+        "concept_description": "There is one of these for each market, a country or a wider region, in which a product is intended to be sold during a stated period. You can rely on it for where the product is sold and from when to when, and the pack items and claims it carries in that market belong to it. It is not the way the product is sold there, which is the sales channel, and it is not the rules of the market, which are applied through the label items and claims.",
         "concept_parent": "SBJ001",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -1328,7 +1328,7 @@
       "fields": {
         "role_code": "CPGIngredient",
         "role_name": "Ingredient",
-        "role_description": "A product is an Ingredient while it goes into another product, or may go into one. This is how every product an ingredient ends up in is found, which ingredients may be replaced by which, which outside organisations may supply them, and which documents declare their properties. It is not a Made Product, which is defined by what goes into it. A product that goes into no other product and is cleared for none stops being an Ingredient, and its earlier uses remain on record.",
+        "role_description": "A product is an Ingredient while it goes into another product, or may go into one. This is how every product an ingredient ends up in is found, which ingredients may be replaced by which, which outside organisations may supply them, and which documents declare their properties. Packaging that goes into a product counts as an Ingredient here, though it has no place in the declared list of ingredients. It is not a Made Product, which is defined by what goes into it. A product that goes into no other product and is cleared for none stops being an Ingredient, and its earlier uses remain on record.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1472,7 +1472,7 @@
       "fields": {
         "role_code": "CPGResponsibleBusiness",
         "role_name": "Responsible Business",
-        "role_description": "An organisation is a Responsible Business while it markets a product under its own name and address. It is the business the pack names as answerable. It is not an Authorised Supplier, which supplies an ingredient to a manufacturer and does not answer for a finished pack. A business that the pack stops naming stops being its Responsible Business, and its earlier responsibility remains on record.",
+        "role_description": "An organisation is a Responsible Business while the pack names it as answerable for the product: the business the product is marketed under or, where that business is not established in the market, the importer. It is not an Authorised Supplier, which supplies an ingredient to a manufacturer and does not answer for a finished pack. A business that the pack stops naming stops being its Responsible Business, and its earlier responsibility remains on record.",
         "role_domains": [
           "DMD000000012"
         ]
@@ -3410,7 +3410,7 @@
         "attribute_code": "ProductCPGDefinitionCPGProductType",
         "attribute_name": "ProductCPGDefinitionCPGProductType",
         "attribute_fqn_name": "ProductCPGDefinitionCPGProductType",
-        "attribute_description": "Whether the product is a Logical product, a grouping of related sizes and packs that is never sold, or a Local product, a version of a logical product that can be sold, chosen from a list. A product with no variants is simply a product and has neither, and that a product is an ingredient is found from the formulations it appears in. This fact is kept in this one place for a product.",
+        "attribute_description": "Whether the product is a Logical product, a grouping of related sizes and packs that is never sold, or a Local product, a version of a logical product that can be sold, chosen from a list. A product with no variants is simply a product and has neither, and that a product is an ingredient is identified from the formulations it appears in. This fact is kept in this one place for a product.",
         "attribute_type": "LOOKUP",
         "attribute_lookup_type": "LKP019",
         "attribute_class": "PUBLIC",

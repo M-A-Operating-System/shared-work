@@ -530,7 +530,7 @@
   {
     "id": "SBJ019",
     "code": "ProductMarkets",
-    "definition": "There is one of these for each market, a country or a wider region, in which a product is intended to be sold during a stated period. You can rely on it for where the product is sold and from when to when, and the pack items and claims it carries in that market hang from it. It is not the way the product is sold there, which is the sales channel, and it is not the rules of the market, which are applied through the label items and claims.",
+    "definition": "There is one of these for each market, a country or a wider region, in which a product is intended to be sold during a stated period. You can rely on it for where the product is sold and from when to when, and the pack items and claims it carries in that market belong to it. It is not the way the product is sold there, which is the sales channel, and it is not the rules of the market, which are applied through the label items and claims.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",

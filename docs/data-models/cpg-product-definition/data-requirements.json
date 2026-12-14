@@ -22,7 +22,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "The relationship is a composition, which cannot loop back on itself, so a product cannot be listed as an ingredient of itself, directly or through other products.",
+      "A product cannot be listed as an ingredient of itself, directly or through other products, because the link between a product and what it is made from cannot loop back on itself.",
       "Every line of a formulation carries the one version number it belongs to."
     ],
     "prevent_resolution": [

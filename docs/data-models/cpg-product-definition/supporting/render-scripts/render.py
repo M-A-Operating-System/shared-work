@@ -278,8 +278,8 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w(f"| Areas of the business covered (domains) | {len(doms)} ({n_dom_re} already in DDA) |")
     w(f"| Roles, meaning the part something plays in a relationship | {len(roles)} |")
     w(f"| Relationships between roles | {len(verbs)} |")
-    w(f"| Concepts, meaning groups of related facts | {len(subjects)} |")
-    w(f"| Lists of allowed values | {len(lookups)} |")
+    w(f"| Concepts, meaning groups of related facts | {len(subjects)} ({len(subjects) - n_con_re} new, {n_con_re} already in DDA) |")
+    w(f"| Lists of allowed values | {len(lookups)} ({n_lk_new} new, {n_lk_ext + n_lk_re} already in DDA) |")
     w(f"| Sources | {len(sources)} |")
     w("")
 
@@ -308,7 +308,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("### 2.4 Shared with other models")
     w("")
-    w("These are used as DDA already holds them.")
+    w("Legal Entities and Documents are used as DDA holds them. Products is held in DDA as an area but has no concepts yet, and this design adds them.")
     w("")
     w("| ID | Shared area | In DDA |")
     w("|---|---|---|")
@@ -336,7 +336,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # ---- 3 business requirements
     w("## 3 Business Requirements")
     w("")
-    w("Each requirement can be checked against the source beside it. Which rules apply to a product depends on the market it is sold in (assumption SCA008).")
+    w("These are the requirements the business is subject to, and the owner named beside each is asked to confirm that it applies. Each can be checked against the source beside it. Which rules apply to a product depends on the market it is sold in (assumption SCA008).")
     w("")
     w("| ID | Category | Business requirement | Proposed owner | Sources |")
     w("|---|---|---|---|---|")
@@ -374,11 +374,11 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("### 5.1 Diagrams")
     w("")
-    w("The diagrams come first, as a map of the model. The tables that follow give every area, role, relationship and concept in full: areas in 5.2, roles in 5.3, relationships in 5.4, concepts in 5.5 and lists of values in 5.6.")
+    w("The diagrams come first, as a map of the model. The tables that follow give every area, role, relationship and concept in full: areas in 5.2, roles in 5.3, relationships in 5.4, concepts in 5.5, lists of values in 5.6 and attributes in 5.7.")
     w("")
     w("#### 5.1.1 Domains Data Model")
     w("")
-    w("One box for each area of the business. Each arrow is one relationship, labelled with the role at each end and the verb between them. An arrow that returns to its own box is a relationship between two things of the same kind. Areas DDA already holds are solid.")
+    w("One box for each area of the business. Each arrow is one relationship, labelled with the role at each end and the verb between them. An arrow that returns to its own box is a relationship between two things of the same kind.")
     w("")
     w("```mermaid")
     w("flowchart LR")
@@ -445,7 +445,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # 5.3 roles
     w("### 5.3 Canonical Roles")
     w("")
-    w("A role describes what something is while it is in a relationship. The same product can play several roles at once.")
+    w("A role describes what something is while it is in a relationship. The same product can play several roles at once. Where a definition says a role is not another role, it means the two are different things, not that one product cannot play both. Each definition ends by saying when the role stops; what a product or organisation was remains on record.")
     w("")
     w("| Area | Role | What it means | Requirements |")
     w("|---|---|---|---|")
@@ -457,7 +457,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # 5.4 relationships
     w("### 5.4 Role–Verb–Role Relationships")
     w("")
-    w("Each relationship reads as two sentences, one in each direction. *How many* says how many on one side can link to the other. *Dates kept* says whether each link records when it starts and stops.")
+    w("Each relationship reads as two sentences, one in each direction. *How many* says how many on one side can link to the other. *Dates kept* says whether each link records when it starts and stops; those dates belong to the link and are not listed among its attributes in 5.7.")
     w("")
     w("| ID | How it reads | How many | Dates kept | Why it is needed | In DDA |")
     w("|---|---|---|---|---|---|")
@@ -519,7 +519,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
             if code == "MasterCrossRefTypes":
                 w("Adds three identifier types for products, the trade item number, the organisation's own material number and a supplier's part number, to the existing list of identifier types, which already covers identifiers of legal entities.")
             else:
-                w(l["definition"] + " DDA already holds this list, created without values. CPG Manufacturing and Supply Chain contributes the same values and adds one more, for cases.")
+                w(l["definition"] + " DDA already holds this list, created without values. This design adds these six values. The proposed manufacturing model is expected to add one more, for cases.")
         elif l["dda_action"] == "reuse":
             w(l.get("used_here") or "")
         else:
@@ -580,7 +580,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # 5.7 Attributes: every attribute in the design, one table for each concept or link that holds any (lite edition: its own section)
     w("### 5.7 Attributes")
     w("")
-    w("Every fact the design keeps about each concept, and about the links between products where a link carries facts of its own. *Required* says whether the fact must always be given. A fact with a list of values takes one of that list's values, shown in 5.6.")
+    w("Every fact the design keeps about each concept, and about the links between records where a link carries facts of its own. Each fact is kept in one place only. *Required* says whether the fact must always be given. A fact with a list of values takes one of that list's values, shown in 5.6.")
     w("")
     type_name = {"TEXT": "Text", "LONGTEXT": "Long text", "DATE": "Date", "FLOAT": "Number", "INTEGER": "Whole number", "BOOLEAN": "Yes or no", "LOOKUP": "One of a list"}
     lk_id = {l["id"]: l for l in lookups}
@@ -605,7 +605,8 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
                 kind = f"One of: {LOOKUP_TITLE.get(lc, plain(lc))}"
             else:
                 kind = type_name.get(a["datatype"], a["datatype"])
-            w(f"| <a id=\"{a['id'].lower()}\"></a>{a['id']}<br>**{plain(short)}**<br>{a['code']} | {a['definition']} | {kind} | {'Yes' if a['mandatory'] else 'No'} | {' · '.join(link(i) for i in a['data_requirement_ids'])} |")
+            defn = re.sub(r" This fact is kept in this one place for [^.]*\.", "", a['definition'])
+            w(f"| <a id=\"{a['id'].lower()}\"></a>{a['id']}<br>**{plain(short)}**<br>{a['code']} | {defn} | {kind} | {'Yes' if a['mandatory'] else 'No'} | {' · '.join(link(i) for i in a['data_requirement_ids'])} |")
         w("")
 
     # 6 decisions

@@ -340,7 +340,7 @@
     ],
     "type": "practitioner",
     "establishes": "A supplier must tell the buyer in writing of changes that could affect safety, quality, shelf life, the ingredient statement, the allergen profile or nutrition labelling. Such changes include materials, formula, raw materials, production line, site or process. The supplier must also say if one of its sites loses its certification.",
-    "why_included": "Quotes the supplier-notification clause of an audit standard in a practitioner forum. It is read beside the standard's own wording and adds how the clause is applied in practice.",
+    "why_included": "Quotes the supplier-notification clause of an audit standard as discussed in a practitioner forum. It adds how the clause is applied in practice.",
     "status": "active",
     "withdrawn_reason": null,
     "applies": "International (SQF)"
@@ -390,7 +390,7 @@
     ],
     "type": "practitioner",
     "establishes": "A shelf life is assigned to ingredients and work in progress as well as to finished products. The kind of date mark has to be taken into account when it is set.",
-    "why_included": "Industry guidance saying a shelf life belongs to ingredients and part-made goods, not only to what is sold. It is read beside the regulator's own guidance.",
+    "why_included": "Industry guidance that a shelf life belongs to ingredients and part-made goods as well as to what is sold.",
     "status": "active",
     "withdrawn_reason": null,
     "applies": "United Kingdom"
@@ -424,7 +424,7 @@
     ],
     "type": "practitioner",
     "establishes": "A documented, risk-based supplier authorisation programme is required. Every supplier of raw materials and packaging must be authorised before use, with specifications, certificates of analysis and controls against food fraud in place.",
-    "why_included": "The one source read that ties supplier authorisation to specifications, certificates of analysis and authenticity controls together. It is a consultancy's summary of the standard, not the standard itself.",
+    "why_included": "Ties supplier authorisation to specifications, certificates of analysis and authenticity controls. It is a consultancy's summary of the standard, not the standard itself.",
     "status": "active",
     "withdrawn_reason": null,
     "applies": "International (BRCGS)"
@@ -667,7 +667,7 @@
     ],
     "type": "regulatory",
     "establishes": "The business responsible for the food information is the one under whose name the food is marketed or, where that business is not established in the market concerned, the importer.",
-    "why_included": "Why the business named on a pack depends on the market.",
+    "why_included": "Why the business named on a pack depends on the market, and that a business must carry a change to an ingredient through to its label.",
     "status": "active",
     "withdrawn_reason": null
   },
@@ -790,7 +790,7 @@
     ],
     "type": "regulatory",
     "establishes": "A nutrition claim says a food has beneficial nutritional properties through its energy or its nutrients. A health claim says a relationship exists between a food, or one of its constituents, and health. A reduction of disease risk claim is a health claim that says the food significantly reduces a risk factor in the development of a human disease.",
-    "why_included": "What each of the three kinds of claim means.",
+    "why_included": "What each of the three kinds of claim means in law. A comparison is a form of nutrition claim.",
     "status": "active",
     "withdrawn_reason": null,
     "applies": "European Union and United Kingdom"
@@ -990,8 +990,8 @@
     "type": "regulatory",
     "establishes": "The operator responsible for the food information ensures it is present and accurate, an operator may not supply food it knows or presumes is non-compliant, an operator is responsible for any change it makes to the information, and an operator that supplies another business must provide sufficient information for that business to meet its own obligation.",
     "why_included": "That a change to an ingredient is the business's responsibility to carry to the label, and that a supplier must pass on what the buyer needs.",
-    "status": "active",
-    "withdrawn_reason": null,
+    "status": "withdrawn",
+    "withdrawn_reason": "Duplicate of SRC042: the same article at the same address. Its citations are moved to SRC042.",
     "applies": "European Union and United Kingdom"
   },
   {
