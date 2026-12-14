@@ -324,10 +324,13 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("### 2.6 Open questions")
     w("")
-    w("| ID | Question |")
-    w("|---|---|")
-    for i in scope["questions_unanswered"]:
-        w(f"| {i['id']} | {i['note']} |")
+    if scope["questions_unanswered"]:
+        w("| ID | Question |")
+        w("|---|---|")
+        for i in scope["questions_unanswered"]:
+            w(f"| {i['id']} | {i['note']} |")
+    else:
+        w("None.")
     w("")
 
     # ---- 3 business requirements
@@ -516,7 +519,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
             if code == "MasterCrossRefTypes":
                 w("Adds three identifier types for products, the trade item number, the organisation's own material number and a supplier's part number, to the existing list of identifier types, which already covers identifiers of legal entities.")
             else:
-                w(l["definition"] + " DDA already holds this list, created without values. CPG Manufacturing and Supply Chain contributes the same values.")
+                w(l["definition"] + " DDA already holds this list, created without values. CPG Manufacturing and Supply Chain contributes the same values and adds one more, for cases.")
         elif l["dda_action"] == "reuse":
             w(l.get("used_here") or "")
         else:

@@ -340,7 +340,7 @@
     ],
     "type": "practitioner",
     "establishes": "A supplier must tell the buyer in writing of changes that could affect safety, quality, shelf life, the ingredient statement, the allergen profile or nutrition labelling. Such changes include materials, formula, raw materials, production line, site or process. The supplier must also say if one of its sites loses its certification.",
-    "why_included": "Quotes the supplier-notification clause of an audit standard. It is a forum post, so it carries less weight than the standard itself, which was not read. It is the only source found on what a supplier must tell the buyer.",
+    "why_included": "Quotes the supplier-notification clause of an audit standard in a practitioner forum. It is read beside the standard's own wording and adds how the clause is applied in practice.",
     "status": "active",
     "withdrawn_reason": null,
     "applies": "International (SQF)"
@@ -390,7 +390,7 @@
     ],
     "type": "practitioner",
     "establishes": "A shelf life is assigned to ingredients and work in progress as well as to finished products. The kind of date mark has to be taken into account when it is set.",
-    "why_included": "The only source saying a shelf life belongs to ingredients and part-made goods, not only to what is sold.",
+    "why_included": "Industry guidance saying a shelf life belongs to ingredients and part-made goods, not only to what is sold. It is read beside the regulator's own guidance.",
     "status": "active",
     "withdrawn_reason": null,
     "applies": "United Kingdom"

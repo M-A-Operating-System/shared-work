@@ -6,12 +6,13 @@ Package for the **CPG - Product Definition** data model (Food and Beverage; DDA 
 |---|---|
 | `*.json` (16 files) | The package: scope, sources, requirements, data requirements, domains, subjects, roles, verbs, attributes, lookups, country regions, state, baseline, validation, derived and the DDA change package |
 | `cpg-product-definition-data-design-document.md` | The Data Design Document, lite edition, projected from the package. Regenerate it, never edit it. The PDF is built from it by the repository's own workflow |
-| `supporting/previous-document/` | The earlier document (28 September 2026), markdown and PDF, moved here from `docs/data-models/`. **Out of date** |
+| `supporting/previous-document/` | The earlier document (28 September 2026), markdown and PDF, moved here from `docs/data-models/`, and the same-agent reading of the 10 November 2026 version (`editorial-review-2026-11-10.md`). **Out of date**; the reading applies to that version only |
 | `supporting/cpg-product-definition-design-review.md` | Architect review of the 17 November 2026 document, findings ranked by severity, with decisions needed |
-| `supporting/editorial-review.md` | The same-agent reading of the 10 November 2026 version. It applies to that version only |
 | `supporting/render-scripts/` | `render.py <package> <static-source.md> <out.md>` and the static source it copies the cover and sections 1.1 and 1.2 from, with the apply scripts |
 
 ## Status (2026-12-14)
+
+- **Readiness fixes (14 December 2026):** the notes on SRC021 and SRC024 no longer say they are the only source, now that the standard and the regulator's guidance are cited beside them; section 2.6 says "None." instead of an empty table; the units list says Manufacturing adds one more value, for cases; the stale editorial record is cleared and its file moved beside the earlier document. Applied by `supporting/render-scripts/apply_readiness_fixes_1214.py` and `render.py`.
 
 - **Attributes in the lite document (14 December 2026):** all 86 attributes now render in the document as its own section, 5.7 Attributes, one table for each concept or link that holds any, so the separate data dictionary file is removed. This needed a change to the method rule that kept attributes out of the lite edition: validator check RN05 now allows them in the Attributes section of the Data Model (lite) or in the Data Dictionary, Appendix F (full), requires the lite section to hold every active attribute, and still blocks attribute tables anywhere else. The changed rule text is in `document.md` and `validation.md` of the method; the changed check is in `validate.py`. Five attribute definitions were reworded so the section carries no change vocabulary (`apply_attr_wording_1214.py`). The list of kinds of consumer goods product (LKP019, Logical and Local) was missing from 5.6 and is now shown. The document date is 14 December 2026.
 
@@ -47,6 +48,6 @@ Package for the **CPG - Product Definition** data model (Food and Beverage; DDA 
 
 ## Still open
 
-- An independent reading of the current document (ER02). The recorded editorial review applies to an earlier version.
+- An independent reading of the current document (ER02). No editorial review of it is recorded; the earlier one is kept in `supporting/previous-document/`.
 - Evidence items E01–E05 and the design findings M05–M09, X02 in the review.
 - The change package is unapplied, and the unit-of-measure list in DDA (DLT000000156) still has no values.

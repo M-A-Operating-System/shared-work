@@ -1844,18 +1844,7 @@
   "converged": false,
   "gate_decision": null,
   "summary": "This design covers what a food or beverage product is, what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The formulation, meaning the list of what goes into a product and how much, is at its heart. The order ingredients are listed in, the allergens, the nutrition values and the claims on a pack all follow from the formulation, so a change to it shows which labels and claims it reaches. Where an ingredient is bought in already made, the design relies on what the supplier declares is inside it, and records who declared it and whether it was checked.\n\nProducts are held in two layers. Each size, pack and recipe is a product in its own right, with its own identifiers, formulation, allergens and label. A logical product above them groups the versions that belong together and is never made, bought or sold itself. It exists only where there are versions to group, and a product with no versions is simply a product. Product is used by every industry, so the facts only a consumer goods product has sit in its consumer goods definition, which says whether the product is a logical product or a local one, a version that can be sold. Whether a product is an ingredient is found from the formulations it appears in. A product is listed in markets, each named by a country or by a wider region, and the items on its pack, the claims it makes and the sales channels it uses hang from that listing. A claim is a nutrition claim, a comparison, a health claim or a claim of lower disease risk, and holds the authorisation it relies on where one is needed. The design covers three markets, the United States, the European Union and the United Kingdom, which includes Northern Ireland, and no others. It holds a market as a value in its lists, so it extends to any other country or wider region without a change of structure, but none is included here by choice.\n\nThe design has four stated limits. It cannot say what is inside a bought-in ingredient beyond what the supplier declares. It finds every product that uses a recalled ingredient but not which batches. Batches, factories and the places inside them down to the shop floor, supplier sites and supply chain detail belong to the proposed CPG Manufacturing and Supply Chain model. It keeps a shelf life for each product and does not work one out from the shelf lives of its ingredients, because none of the sources describe a rule for doing so. It holds the authorisation a health claim relies on and does not check it against a register.",
-  "editorial": {
-    "document_sha256": "7fcf212b7f35233e4b1385fdf5e4fa6a0a762731a66b9f79d2330e56bb288291",
-    "reviewed_on": "2026-09-28",
-    "reviewer": "same-agent-clean-read",
-    "findings_count": {
-      "factual": 1,
-      "clarity": 1,
-      "language": 1,
-      "structure": 2,
-      "substance": 2
-    }
-  },
+  "editorial": {},
   "withdrawn_scenarios": [
     {
       "id": "SCN027",
