@@ -269,7 +269,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     lists_word = "list" if n_lk_re == 1 else "lists"
     w(f"The design has {words(n_concept_new)} concepts, {words(len(roles))} roles, {words(n_rel_new)} relationships and {words(n_lk_new)} lists of values of its own, and sits in the {load(pkg / 'scope.json')['model']['name']} model. "
-      f"It uses {words(n_dom_re)} existing domains, {words(n_con_re)} existing concepts and {words(n_lk_re)} existing {lists_word} of values from DDA, and extends {words(n_lk_ext)} existing {'list' if n_lk_ext == 1 else 'lists'} with {words(ext_vals)} values"
+      f"It uses {words(n_dom_re)} existing domains, {words(n_con_re)} existing concepts and {words(n_lk_re)} existing {lists_word} of values from DDA, and extends {words(n_lk_ext)} others with {words(ext_vals)} values, listed in 5.6. In all, {words(n_lk_re + n_lk_ext)} of the {words(len(lookups))} lists already exist in DDA"
       + (f", and names the region each of the {len(countries)} countries in the existing country list sits in." if countries else "."))
     w("")
     w("|  | Count |")
@@ -304,12 +304,12 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("| Kept in | What is kept |")
     w("|---|---|")
-    w("| [Product](#sbj001) | The reduced-sugar biscuit as a product of its own. It is not grouped with the original under the logical product, because it differs in recipe and not only in size, format or pack count; the original's successor is recorded on its Master record (SCO011). |")
+    w("| [Product](#sbj001) | The reduced-sugar biscuit as a product of its own. It is not grouped with the original under the logical product, because it differs in recipe and not only in size, format or pack count; the original's successor is recorded on DDA's general record for the item (SCO011). |")
     w("| [Product Identifiers](#sbj002) | Its own trade item number, because it is a different product. |")
     w("| [Product Formulation Versions](#sbj003) | Its own formulation: version 1, in force from 1 March 2027. |")
     w("| [Product Composition](#rel001) (relationship) | One line for each ingredient, such as wheat flour, with the quantity used and its unit, and the place of each food ingredient in the declared list. |")
     w("| [Product Nutrition Values](#sbj006) | The new declared sugars value, once for the United Kingdom stated per 100 g and once for the United States stated per 55 g serving, each with the market, how it was arrived at and how far it may vary. |")
-    w("| [Product Allergens And Substances](#sbj005) | In the United Kingdom, Cereals containing gluten (GB), which covers the oats and the wheat; in the United States, Wheat (US), and Added sugars (US) because the recipe still puts sugar in. The wheat flour carries its own entry for the same market lists, such as Wheat (US). |")
+    w("| [Product Allergens And Substances](#sbj005) | In the United Kingdom, Cereals containing gluten (GB), which covers the oats and the wheat, and Added sugars (GB); in the United States, Wheat (US) and Added sugars (US). Both added sugars entries are there because the recipe still puts sugar in. The wheat flour carries its own entry for the same market lists, such as Wheat (US). |")
     w("| [Product Markets](#sbj019) | The United Kingdom from 1 March 2027, and the United States from the same day. |")
     w("| [Product Label Items](#sbj007) | The date mark in the United Kingdom, which the market requires, with what the pack prints. In the United States the date mark is not required. |")
     w("| [Product Claims](#sbj008) | In the United Kingdom, a claim of reduced sugar that names sugars as its nutrient and compares the biscuit with the original, which is the product it is compared with. |")
@@ -349,7 +349,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("### 2.5 Assumptions and design rules")
     w("")
-    w("Some of these are assumptions that may prove untrue and others are rules the design follows. The owner named for the most closely related requirement answers for each.")
+    w("Some of these are assumptions that may prove untrue and others are rules the design follows.")
     w("")
     w("| ID | Assumption or rule |")
     w("|---|---|")
@@ -378,7 +378,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     for q in reqs:
         by_owner.setdefault(q["owner"], {})
         by_owner[q["owner"]][q["category"]] = by_owner[q["owner"]].get(q["category"], 0) + 1
-    w("| Who confirms | Requirements | Of which |")
+    w("| Owner | Requirements | Of which |")
     w("|---|---|---|")
     for o in sorted(by_owner):
         w(f"| {o} | {sum(by_owner[o].values())} | " + ", ".join(f"{c} {n}" for c, n in sorted(by_owner[o].items(), key=lambda x: (CAT_ORDER.index(x[0]) if x[0] in CAT_ORDER else 99))) + " |")
@@ -505,7 +505,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # 5.3 roles
     w("### 5.3 Roles")
     w("")
-    w("A role describes what something is while it is in a relationship. The same product can play several roles at once, such as a Made Product that is also an Ingredient. Where a definition says a role is separate from another, the two are different parts, and the same thing does not always play both. Something takes on a role when the relationship behind it starts and stops playing it when the relationship ends, and what it did while it played the role remains on record.")
+    w("A role describes what something is while it is in a relationship. The same product can play several roles at once, such as a Made Product that is also an Ingredient. Where a definition says a role is separate from another, the two are different parts, and the same thing does not always play both. Something takes on a role when the relationship behind it starts and stops playing it when the relationship ends, and where the relationship keeps dates (5.4) what it did while it played the role remains on record.")
     w("")
     w("| Area | Role | What it means | Requirements |")
     w("|---|---|---|---|")
@@ -577,9 +577,9 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
         w("")
         if l["dda_action"] == "extend":
             if code == "MasterCrossRefTypes":
-                w("Three of its identifier types are for products: the trade item number, the organisation's own material number and a supplier's part number. The list also covers identifiers of legal entities.")
+                w("The existing list of identifier types covers identifiers of legal entities, and three of its types are for products: the trade item number, the organisation's own material number and a supplier's part number.")
             else:
-                w(l["definition"] + f" It has these {words(len(l['values']))} values.")
+                w(l["definition"] + f" The design's {words(len(l['values']))} values in it are listed below.")
         elif l["dda_action"] == "reuse":
             w(l.get("used_here") or "")
         else:

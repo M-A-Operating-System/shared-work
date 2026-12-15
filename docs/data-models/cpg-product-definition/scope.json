@@ -177,7 +177,7 @@
     },
     {
       "id": "SCA005",
-      "statement": "What changes over time is kept with dates: formulations, specifications, supplier authorisations, certifications and shelf lives. The design does not follow a product from launch to discontinuation as a single lifecycle."
+      "statement": "What changes over time is kept with dates: formulations, specifications, supplier authorisations, certifications, shelf lives, identifiers, allergen and substance entries, nutrition values, markets, channels and pictures. The items on a pack and the claims it makes are dated through the market they belong to, so a change to either within a market starts a new period for that market. The design does not follow a product from launch to discontinuation as a single lifecycle."
     },
     {
       "id": "SCA006",
@@ -265,7 +265,7 @@
     },
     {
       "id": "SCA028",
-      "statement": "What depends on a market's rules hangs from the product's listing in that market: the items on the pack, the claims and the sales channels. Allergen and substance entries, and nutrition values, carry the market as a value of their own, because an ingredient, which is not itself listed in markets, has them too. The design does not check that a product has entries only for markets it is listed in."
+      "statement": "What depends on a market's rules hangs from the product's listing in that market: the items on the pack, the claims and the sales channels. Allergen and substance entries, and nutrition values, carry the market as a value of their own, because an ingredient, which is not itself listed in markets, has them too. The market on a nutrition value is typed as the lists name it and is not checked against the markets in the lists. The design does not check that a product has entries only for markets it is listed in."
     }
   ],
   "questions_unanswered": [
@@ -638,7 +638,7 @@
     {
       "id": "TRM016",
       "term": "Added sugars",
-      "meaning": "In the United States, the sugars put into a food during making or packaged as such, within the total sugars. Sugars naturally in the food are not part of them. Whether a product or ingredient has any is held as a substance, like an allergen, and how much is a nutrition value.",
+      "meaning": "The sugars put into a food during making or packaged as such, within the total sugars. Sugars naturally in the food are not part of them. The United States defines them for its nutrition label; the European Union and the United Kingdom use them to decide the wording that names sugars and sweeteners and whether a pack may claim to have none. Whether a product or ingredient has any is held as a substance, like an allergen, and how much is a nutrition value.",
       "held_as": [
         "SBJ005",
         "LKP001",
@@ -708,7 +708,7 @@
     {
       "id": "TRM020",
       "term": "Certification",
-      "meaning": "A certification a product holds from another party, for a stated period. It can be revoked.",
+      "meaning": "A statement by another party, held by a product for a stated period, that the product meets a scheme's standard. It can be revoked.",
       "held_as": [
         "ROL011",
         "ROL012",

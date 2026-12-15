@@ -343,7 +343,7 @@
   {
     "id": "SBJ012",
     "code": "ProductIdentityChanges",
-    "definition": "There is one of these for each change made to a product that affects what it is. You can rely on it to say whether the change made a different product or only a new formulation version of the same one, which of the two tests it met where the change was to a recipe, or whether the recipes differ between markets, and why. It is not the new formulation version itself, which is kept with the formulation, and a different product that results is a product of its own. A change is recorded against the product as it was before the change.",
+    "definition": "There is one of these for each change made to a product that affects what it is. You can rely on it to say whether the change made a different product or only a new formulation version of the same one, which of the two tests it met where the change was to a recipe, and why, including where the cause was a recipe that differs between markets. It is not the new formulation version itself, which is kept with the formulation, and a different product that results is a product of its own. A change is recorded against the product as it was before the change.",
     "kind": "occurrence",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -621,7 +621,7 @@
   {
     "id": "SBJ022",
     "code": "ProductCPGDefinition",
-    "definition": "There is one of these for each product that has a consumer goods fact to record, such as the name the law requires on its pack, how much its pack contains; a product of another industry has none. You can rely on it for those facts and for whether the product is a Logical or a Local product, which is recorded only for a product that groups variants or is one. It is not the product's own name and identity, which every industry shares, and it is not what the product is made from, its allergens or its labels, which are kept separately.",
+    "definition": "There is one of these for each product that has a consumer goods fact to record, such as the name the law requires on its pack and how much its pack contains. A product of another industry has none. You can rely on it for those facts and for whether the product is a Logical or a Local product, which is recorded only for a product that groups variants or is one. It is not the product's own name and identity, which every industry shares, and it is not what the product is made from, its allergens or its labels, which are kept separately.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",

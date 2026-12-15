@@ -132,7 +132,7 @@
   {
     "id": "LKP001",
     "code": "ProductFoodBevAllergensAndSubstances",
-    "definition": "The allergens a product must declare, and the other substances whose presence a market asks the pack to flag, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for the United Kingdom, Northern Ireland included, so the same one appears once for each market. Each allergen is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The meaning of each other substance gives the wording the market requires because it is present. Added sugars carry none of their own: they decide the wording of other substances and whether a pack may claim to have none. The United States list has nine allergens and two substances, the European Union list fourteen allergens and eight substances, and the United Kingdom list fourteen allergens and the same eight substances as the European Union's. The prefix GB means the United Kingdom, Northern Ireland included.",
+    "definition": "The allergens a product must declare, and the other substances whose presence a market asks the pack to flag, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for the United Kingdom, Northern Ireland included, so the same one appears once for each market. Each allergen is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The meaning of each other substance gives the wording the market requires because it is present. Added sugars carry none of their own: they decide the wording of other substances and whether a pack may claim to have none. The United States list has nine allergens and two substances, the European Union list fourteen allergens and eight substances, and the United Kingdom list fourteen allergens and the same eight substances as the European Union's.",
     "scope": "concept",
     "values": [
       {
@@ -1291,7 +1291,7 @@
   {
     "id": "LKP019",
     "code": "ProductCPGDefinitionCPGProductTypes",
-    "definition": "The two kinds of consumer goods product that set a product apart by what it is: a grouping of related sizes and packs, and a variant that can be sold. You can rely on it to say which of the two a product is. It is not whether the product is an ingredient, which is identified from the formulations it appears in and the suppliers authorised to supply it, nor the link from a variant to its grouping, which is kept separately between products.",
+    "definition": "The two kinds of consumer goods product that set a product apart by what it is: a grouping of related sizes and packs, and a variant that can be sold. You can rely on it to say whether a product is the grouping or a variant. It is not whether the product is an ingredient, which is identified from the formulations it appears in and the suppliers authorised to supply it, nor the link from a variant to its grouping, which is kept separately between products.",
     "scope": "concept",
     "values": [
       {

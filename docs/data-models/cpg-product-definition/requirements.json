@@ -2,7 +2,7 @@
   {
     "id": "REQ001",
     "category": "Product",
-    "statement": "A product is something the organisation sells, something it buys in order to make another product, or both. A logical product only groups other products, and is neither.",
+    "statement": "A product is something the organisation sells, something it buys in order to make another product, or both. The exception is a logical product, which only groups other products and is neither.",
     "owner": "Technical lead",
     "subgroup_id": null,
     "satisfied_by": "model",
@@ -851,7 +851,7 @@
     "satisfied_by": "model",
     "status": "active",
     "withdrawn_reason": null,
-    "statement": "In the European Union and the United Kingdom a food carries a statement because of what is in it: 'with sweetener(s)' beside its name where it holds a sweetener, and 'with sugar(s) and sweetener(s)' where sugars are put in as well; a statement that it is a source of phenylalanine where it holds aspartame; a warning of laxative effects where more than a tenth of it is polyols; 'contains liquorice', with a stronger warning at higher levels; a caffeine warning for drinks above 150 mg/l and for other food with caffeine put in for a physiological purpose; a statement, an amount and warnings where plant sterols or stanols are put in; and 'packaged in a protective atmosphere' where a packaging gas is used.",
+    "statement": "In the European Union and the United Kingdom a food carries a statement because of what is in it:<br>• 'with sweetener(s)' beside its name where it holds a sweetener, and 'with sugar(s) and sweetener(s)' where sugars are put in as well;<br>• a statement that it is a source of phenylalanine where it holds aspartame;<br>• a warning of laxative effects where more than a tenth of it is polyols;<br>• 'contains liquorice', with a stronger warning at higher levels;<br>• a caffeine warning for drinks above 150 mg/l and for other food with caffeine put in for a physiological purpose;<br>• a statement, an amount and warnings where plant sterols or stanols are put in;<br>• and 'packaged in a protective atmosphere' where a packaging gas is used.",
     "source_ids": [
       "SRC077"
     ]

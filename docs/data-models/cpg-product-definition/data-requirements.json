@@ -430,7 +430,7 @@
       "REQ011"
     ],
     "must_record": [
-      "The identifiers a product carries, who issued each, and the period each was in use"
+      "The identifiers a product carries, who issued each"
     ],
     "must_answer": [
       "Which product is this, whatever identifier the retailer or supplier used?"
