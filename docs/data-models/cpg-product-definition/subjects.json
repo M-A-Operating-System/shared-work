@@ -595,7 +595,7 @@
   {
     "id": "SBJ021",
     "code": "ProductImages",
-    "definition": "There is one of these for each picture of a product taken from one side, for each period in which it is the current picture. You can rely on it for which side it shows and where the file is held. It is not the wording printed on the pack, which is kept as label items.",
+    "definition": "There is one of these for each picture of a product taken from one side, for each period in which it is the current picture. A picture is tied to a product, and so to its trade item number. You can rely on it for which side it shows and where the file is held. It is not the wording printed on the pack, which is kept as label items.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",

@@ -269,7 +269,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     lists_word = "list" if n_lk_re == 1 else "lists"
     w(f"The design has {words(n_concept_new)} concepts, {words(len(roles))} roles, {words(n_rel_new)} relationships and {words(n_lk_new)} lists of values of its own, and sits in the {load(pkg / 'scope.json')['model']['name']} model. "
-      f"It uses {words(n_dom_re)} existing domains, {words(n_con_re)} existing concepts and {words(n_lk_re)} existing {lists_word} of values from DDA, and extends {words(n_lk_ext)} others with {words(ext_vals)} values, listed in 5.6. In all, {words(n_lk_re + n_lk_ext)} of the {words(len(lookups))} lists already exist in DDA"
+      f"It uses {words(n_dom_re)} existing domains, {words(n_con_re)} existing concepts and {words(n_lk_re)} existing {lists_word} of values from DDA, and extends {words(n_lk_ext)} others with {words(ext_vals)} values, listed in 5.6. In all, {words(n_con_re)} of the {words(len(subjects))} concepts and {words(n_lk_re + n_lk_ext)} of the {words(len(lookups))} lists already exist in DDA"
       + (f", and names the region each of the {len(countries)} countries in the existing country list sits in." if countries else "."))
     w("")
     w("|  | Count |")
@@ -309,7 +309,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("| [Product Formulation Versions](#sbj003) | Its own formulation: version 1, in force from 1 March 2027. |")
     w("| [Product Composition](#rel001) (relationship) | One line for each ingredient, such as wheat flour, with the quantity used and its unit, and the place of each food ingredient in the declared list. |")
     w("| [Product Nutrition Values](#sbj006) | The new declared sugars value, once for the United Kingdom stated per 100 g and once for the United States stated per 55 g serving, each with the market, how it was arrived at and how far it may vary. |")
-    w("| [Product Allergens And Substances](#sbj005) | In the United Kingdom, Cereals containing gluten (GB), which covers the oats and the wheat, and Added sugars (GB); in the United States, Wheat (US) and Added sugars (US). Both added sugars entries are there because the recipe still puts sugar in. The wheat flour carries its own entry for the same market lists, such as Wheat (US). |")
+    w("| [Product Allergens And Substances](#sbj005) | In the United Kingdom, Cereals containing gluten (GB), which covers the oats and the wheat, and Added sugars (GB); in the United States, Wheat (US) and Added sugars (US). Both added sugars entries are there because the recipe still puts sugar in. The wheat flour, as an ingredient, has its own entries, for example Wheat (US). |")
     w("| [Product Markets](#sbj019) | The United Kingdom from 1 March 2027, and the United States from the same day. |")
     w("| [Product Label Items](#sbj007) | The date mark in the United Kingdom, which the market requires, with what the pack prints. In the United States the date mark is not required. |")
     w("| [Product Claims](#sbj008) | In the United Kingdom, a claim of reduced sugar that names sugars as its nutrient and compares the biscuit with the original, which is the product it is compared with. |")
@@ -372,7 +372,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # ---- 3 business requirements
     w("## 3 Business Requirements")
     w("")
-    w("These are the requirements the business is subject to, and the owner named beside each is the role that answers for it. Most can be checked against the source beside them; REQ053 is the business's own decision and REQ058 is the design's own reading. Which rules apply to a product depends on the market it is sold in (requirement REQ020).")
+    w("These are the requirements the business is subject to, and the owner named beside each is the role that answers for it. Most can be checked against the source beside them. REQ053 records a decision the business makes, and REQ058 is the design's own reading, open until SCQ006 is answered. Requirements are grouped by category, so the numbers are not in order. Which rules apply to a product depends on the market it is sold in (requirement REQ020).")
     w("")
     by_owner: dict[str, dict[str, int]] = {}
     for q in reqs:
@@ -542,7 +542,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # 5.5 concepts
     w("### 5.5 Concepts")
     w("")
-    w("Every concept the design uses, whether DDA already has it or the design adds it. The code beneath each name is its DDA name.")
+    w("Every concept the design uses, whether DDA already has it or the design adds it. The code beneath each name is its DDA name. Some facts are kept on the link between two products or organisations and not on a concept: these are the nine relationships in 5.4, and their facts are in 5.7.")
     w("")
     w("| Area | Concept | DDA record | What it is | Belongs under | How many | Serves |")
     w("|---|---|---|---|---|---|---|")
@@ -577,7 +577,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
         w("")
         if l["dda_action"] == "extend":
             if code == "MasterCrossRefTypes":
-                w("The existing list of identifier types covers identifiers of legal entities, and three of its types are for products: the trade item number, the organisation's own material number and a supplier's part number.")
+                w("The existing list of identifier types covers identifiers of legal entities. The design adds three types for products: the trade item number, the organisation's own material number and a supplier's part number.")
             else:
                 w(l["definition"] + f" The design's {words(len(l['values']))} values in it are listed below.")
         elif l["dda_action"] == "reuse":
@@ -640,7 +640,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # 5.7 Attributes: every attribute in the design, one table for each concept or link that holds any (lite edition: its own section)
     w("### 5.7 Attributes")
     w("")
-    w("Every fact the design keeps about each concept, and about the links between records where a link carries facts of its own. A fact is kept once as a fact. What the pack prints is kept separately as label text, so that a pack that disagrees with the fact can be seen. *Required* says whether the fact must always be given. A fact with a list of values takes one of that list's values, shown in 5.6.")
+    w("Every fact the design keeps about each concept, and about the links between records where a link carries facts of its own. A fact is kept once as a fact. What the pack prints is kept separately as label text, so that a pack that disagrees with the fact can be seen. *Required* says whether the fact must always be given. A fact that is worked out is held for every entry but is not typed in. A fact with a list of values takes one of that list's values, shown in 5.6.")
     w("")
     type_name = {"TEXT": "Text", "LONGTEXT": "Long text", "DATE": "Date", "FLOAT": "Number", "INTEGER": "Whole number", "BOOLEAN": "Yes or no", "LOOKUP": "One of a list"}
     lk_id = {l["id"]: l for l in lookups}

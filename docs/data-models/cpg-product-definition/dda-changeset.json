@@ -1394,7 +1394,7 @@
       "fields": {
         "concept_code": "ProductImages",
         "concept_name": "ProductImages",
-        "concept_description": "There is one of these for each picture of a product taken from one side, for each period in which it is the current picture. You can rely on it for which side it shows and where the file is held. It is not the wording printed on the pack, which is kept as label items.",
+        "concept_description": "There is one of these for each picture of a product taken from one side, for each period in which it is the current picture. A picture is tied to a product, and so to its trade item number. You can rely on it for which side it shows and where the file is held. It is not the wording printed on the pack, which is kept as label items.",
         "concept_parent": "SBJ001",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -1927,7 +1927,7 @@
       "dda_id": "DMM000000005",
       "fields": {
         "model_name": "CPG - Product Definition",
-        "model_description": "The CPG - Product Definition model holds what a food and beverage manufacturer needs to define a product, what goes into it, who may supply it and who stands behind it. A Made Product is made from Ingredients, and each Ingredient is itself a product. Product is used across industries, so what only a consumer goods product has, including whether a product that has variants is a Logical or a Local product, is held in its consumer goods definition. A Logical Product groups the Variants that are its sizes and packs, and is never made, bought or sold itself. An Ingredient may be replaced by another Ingredient, and a Claiming Product is compared with a Comparator when its pack makes a claim against another product. An Ingredient may be sourced from an Authorised Supplier, which is held only as a company. A Certification Holder holds its certification from a Certifying Body. A Labelled Product names a Responsible Business on its pack. A Declaring Document states properties of an Ingredient, and an Issuing Organisation issues the Issued Document. Which products use a given ingredient, which claims are about a given nutrient, and which suppliers may supply an ingredient on a given date are worked out from these arrangements and not kept as facts of their own. The allergens a product declares are kept for each market, and the ingredient that brings each one is worked out from the formulation. Factories and the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong to a separate, proposed CPG Manufacturing and Supply Chain model.",
+        "model_description": "The CPG - Product Definition model holds what a food and beverage manufacturer needs to define a product, what goes into it, who may supply it and who stands behind it. A Made Product is made from Ingredients, and each Ingredient is itself a product. Product is used across industries, so what only a consumer goods product has, including whether a product that has variants is a Logical or a Local product, is held in its consumer goods definition. A Logical Product groups the Variants that are its sizes and packs, and is never made, bought or sold itself. An Ingredient may be replaced by another Ingredient, and a Claiming Product is compared with a Comparator when its pack makes a claim against another product. An Ingredient may be sourced from an Authorised Supplier, which is held only as a company. A Certification Holder holds its certification from a Certifying Body. A Labelled Product names a Responsible Business on its pack. A Declaring Document states properties of an Ingredient, and an Issuing Organisation issues the Issued Document. Which products use a given ingredient, which claims are about a given nutrient, and which suppliers may supply an ingredient on a given date are worked out from these arrangements and not kept as facts of their own. The allergens a product declares are kept for each market, and the ingredient that brings each one is worked out from the formulation. Factories and the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong to the separate companion CPG Manufacturing and Supply Chain model.",
         "model_relationships": [
           "REL001",
           "REL002",
@@ -2832,7 +2832,7 @@
         "attribute_code": "ProductShelfLivesDays",
         "attribute_name": "ProductShelfLivesDays",
         "attribute_fqn_name": "ProductShelfLivesDays",
-        "attribute_description": "How many days the product, ingredient or part-made good lasts under the stated storage condition. This fact is kept in this one place for a shelf life.",
+        "attribute_description": "How many days the product, ingredient or part-made good lasts under the stated storage condition. The figure held is the shorter of the safe life and the quality life, which are not held separately. This fact is kept in this one place for a shelf life.",
         "attribute_type": "INTEGER",
         "attribute_concept": "SBJ009"
       },
@@ -3885,7 +3885,7 @@
         "attribute_code": "ProductNutritionValuesMarket",
         "attribute_name": "ProductNutritionValuesMarket",
         "attribute_fqn_name": "ProductNutritionValuesMarket",
-        "attribute_description": "The market the value is declared for, where it is for a declaration. It is typed as the market is named in the lists, such as United States, and is not checked against the product's markets. It is empty for a value used only in working out another. This fact is kept in this one place for a nutrition value.",
+        "attribute_description": "The market the value is declared for, where it is for a declaration. It is typed as the market's full name, such as United States, United Kingdom or European Union, and is not checked against the product's markets. It is empty for a value used only in working out another. This fact is kept in this one place for a nutrition value.",
         "attribute_type": "TEXT",
         "attribute_class": "PUBLIC",
         "attribute_concept": "SBJ006"

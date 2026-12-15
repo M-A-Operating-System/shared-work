@@ -367,7 +367,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Kept by people: Every supplier authorisation has a start and an end date, so a lapsed authorisation is never treated as current."
+      "Kept by people: the end date of a supplier authorisation is entered when it lapses, so a lapsed authorisation is never treated as current."
     ],
     "prevent_resolution": [
       {
@@ -414,7 +414,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Kept by people: Every certification has a start and an end date, so a lapsed or revoked certification is never shown as current."
+      "Kept by people: the end date of a certification, or the date it was revoked, is entered when it happens, so a lapsed or revoked certification is never shown as current."
     ],
     "prevent_resolution": [
       {
@@ -888,7 +888,8 @@
     "withdrawn_reason": null,
     "prevent_how": [
       "Kept by people: Each product and ingredient has an entry for each substance it contains, so the ingredients that bring sugars in can be listed against a claim that there are none.",
-      "Built in: The wording is given once in the meaning of the value in the list of substances, not typed for each product."
+      "Built in: The wording is given once in the meaning of the value in the list of substances, not typed for each product.",
+      "Kept by people: Only an allergen is recorded as possibly present; any other substance is recorded as contained."
     ],
     "prevent_resolution": [
       {

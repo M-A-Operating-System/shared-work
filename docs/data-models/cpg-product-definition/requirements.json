@@ -822,7 +822,7 @@
     "satisfied_by": "model",
     "status": "active",
     "withdrawn_reason": null,
-    "statement": "Where the ingredients or the quantities of a product's recipe differ between two markets, the products sold in those markets are different products whether or not the two tests in REQ009 are met, because the ingredients each pack declares, or their order, then differ. A difference only in how the same recipe is declared, such as allergen names, nutrition units or label language, does not make a different product. This is the design's own reading of the identity rules.",
+    "statement": "Where the ingredients or the quantities of a product's recipe differ between two markets, the products sold in those markets are different products whether or not the two tests in REQ009 are met, because the ingredients each pack declares, or their order, then differ. A difference only in how the same recipe is declared, such as allergen names, nutrition units or label language, does not make a different product. This is the design's own reading of the identity rules, open until the regulatory lead answers SCQ006.",
     "source_ids": [
       "SRC065",
       "SRC066"
