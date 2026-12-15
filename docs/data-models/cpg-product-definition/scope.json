@@ -177,7 +177,7 @@
     },
     {
       "id": "SCA005",
-      "statement": "What changes over time is kept with dates: formulations, specifications, supplier authorisations, certifications, shelf lives, identifiers, allergen and substance entries, nutrition values, markets, channels and pictures. The items on a pack and the claims it makes are dated through the market they belong to, so a change to either within a market starts a new period for that market. The design does not follow a product from launch to discontinuation as a single lifecycle."
+      "statement": "What changes over time is kept with dates: formulations, specifications, supplier authorisations, certifications, shelf lives, identifiers, allergen and substance entries, nutrition values, markets, channels and pictures. The items on a pack and the claims it makes are dated through the market period they belong to: where either changes within a market, the market is held as a new period from the day the change applies, and its channels belong to the period they were entered under. The design does not follow a product from launch to discontinuation as a single lifecycle."
     },
     {
       "id": "SCA006",
@@ -265,7 +265,7 @@
     },
     {
       "id": "SCA028",
-      "statement": "What depends on a market's rules hangs from the product's listing in that market: the items on the pack, the claims and the sales channels. Allergen and substance entries, and nutrition values, carry the market as a value of their own, because an ingredient, which is not itself listed in markets, has them too. The market on a nutrition value is typed as the lists name it and is not checked against the markets in the lists. The design does not check that a product has entries only for markets it is listed in."
+      "statement": "What depends on a market's rules hangs from the product's listing in that market: the items on the pack, the claims and the sales channels. Allergen and substance entries, and nutrition values, carry the market as a value of their own, because an ingredient, which is not itself listed in markets, has them too. The market on a nutrition value is typed in full, as the attribute states, and is not checked against the markets in the lists. The design does not check that a product has entries only for markets it is listed in."
     }
   ],
   "questions_unanswered": [

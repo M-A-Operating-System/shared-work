@@ -2,7 +2,7 @@
   {
     "id": "SBJ001",
     "code": "Product",
-    "definition": "There is one of these for each product the business sells, for each ingredient or packaging item it buys to make one, and for each logical product that only groups related sizes and packs. Everything else about a product refers back to it: what it is made from, what it must be, how long it lasts and what its pack says are each kept in their own concept. It is not a batch, which is one production run of a product, and it is not the facts that only a consumer goods product has, which the product's consumer goods definition holds.",
+    "definition": "There is one of these for each product the business sells, for each ingredient or packaging item it buys to make one, for each part-made good it makes and uses itself, and for each logical product that only groups related sizes and packs. Everything else about a product refers back to it: what it is made from, what it must be, how long it lasts and what its pack says are each kept in their own concept. It is not a batch, which is one production run of a product, and it is not the facts that only a consumer goods product has, which the product's consumer goods definition holds.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -120,7 +120,7 @@
   {
     "id": "SBJ005",
     "code": "ProductAllergensAndSubstances",
-    "definition": "There is one of these for each allergen, or other substance a market asks to be flagged, that a product or ingredient has in a market, either because it contains it or because it may be present. The allergen or substance is a value from the list for that market, so a product sold in two markets has an entry for each, and an ingredient has one for each market list it is used under. Allergens are the first kind. The others are added sugars, sweeteners, aspartame, polyols, liquorice, caffeine, plant sterols and the gas a pack is filled with. You can rely on it to say which allergens and substances a product has, whether each is contained or only may be present, whether it comes from an ingredient, and whether it is known only from a supplier's word. People enter the entries, with a reason where they have one. Whether an entry comes from an ingredient is worked out from what the ingredients carry and is never typed in, so one that a product's entries leave off can be seen. The wording a market requires because of a substance is given in the meaning of its list value, and is read from there by the person completing the label. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model.",
+    "definition": "There is one of these for each allergen, or other substance a market asks to be flagged, that a product or ingredient has in a market, either because it contains it or because it may be present. The allergen or substance is a value from the list for that market, so a product sold in two markets has an entry for each, and an ingredient has an entry for each market whose list its allergens or substances come from. Allergens are the first kind. The others are added sugars, sweeteners, aspartame, polyols, liquorice, caffeine, plant sterols and the gas a pack is filled with. You can rely on it to say which allergens and substances a product has, whether each is contained or only may be present, whether it comes from an ingredient, and whether it is known only from a supplier's word. People enter the entries, with a reason where they have one. Whether an entry comes from an ingredient is worked out from what the ingredients carry and is never typed in. Because each ingredient's entries are kept, an allergen that the product's own entries leave out can be found by comparing them. The wording a market requires because of a substance is given in the meaning of its list value, and is read from there by the person completing the label. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -159,7 +159,7 @@
   {
     "id": "SBJ006",
     "code": "ProductNutritionValues",
-    "definition": "There is one of these for each nutrient value shown on a pack, for each way it was arrived at. It belongs to the product itself, whether the product is playing the part of an ingredient, a variant or a finished product. You can rely on it for the value, how it was arrived at and how far it may vary. It is not the ingredient lines a calculated value rests on, which are the product's formulation, and it is not the claims made from a value, which are kept as claims. Where a value is declared for a market, it names the market and the amount it is stated for, so the same nutrient can be held once per market.",
+    "definition": "There is one of these for each declared or calculated nutrient value of a product or ingredient, for each market, way of arriving at it, reference amount and period. It belongs to the product itself, whether the product is playing the part of an ingredient, a variant or a finished product. You can rely on it for the value, how it was arrived at and how far it may vary. It is not the ingredient lines a calculated value rests on, which are the product's formulation, and it is not the claims made from a value, which are kept as claims. Where a value is declared for a market, it names the market and the amount it is stated for, so the same nutrient can be held once per market.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -542,7 +542,7 @@
   {
     "id": "SBJ019",
     "code": "ProductMarkets",
-    "definition": "There is one of these for each market, a country or a wider region, in which a product is intended to be sold during a stated period. You can rely on it for where the product is sold and from when to when, and the pack items and claims it carries in that market belong to it. It is not the way the product is sold there, which is the sales channel, and it is not the rules of the market, which are applied through the label items and claims.",
+    "definition": "There is one of these for each market, a country or a wider region, in which a product is intended to be sold during a stated period. You can rely on it for where the product is sold and from when to when, and the label items and claims it carries in that market belong to it. It is not the way the product is sold there, which is the sales channel, and it is not the rules of the market, which are applied through the label items and claims.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",

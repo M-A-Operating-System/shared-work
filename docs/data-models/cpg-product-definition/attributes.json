@@ -2160,7 +2160,7 @@
     "subject_id": "SBJ019",
     "relationship_id": null,
     "code": "ProductMarketsSoldFrom",
-    "definition": "The first day the product is on sale in the market, from which its pack items and claims for that market apply. This fact is kept in this one place for a market.",
+    "definition": "The first day of the period: the day the product goes on sale in the market, or the day a change to its label items or claims applies. From this day the label items and claims held for the period apply. This fact is kept in this one place for a market.",
     "datatype": "DATE",
     "lookup_id": null,
     "nature": "observed",

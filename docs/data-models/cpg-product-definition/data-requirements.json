@@ -166,12 +166,12 @@
     ],
     "temporality": "as-at",
     "must_prevent": [
-      "A pack item recorded for a market the product is not sold in"
+      "A label item recorded for a market the product is not sold in"
     ],
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Built in: Every pack item belongs to a market the product is sold in."
+      "Built in: Every label item belongs to a market the product is sold in."
     ],
     "prevent_resolution": [
       {

@@ -2,7 +2,7 @@
   {
     "id": "REQ001",
     "category": "Product",
-    "statement": "A product is something the organisation sells, something it buys in order to make another product, or both. The exception is a logical product, which only groups other products and is neither.",
+    "statement": "A product is something the organisation sells, something it buys in order to make another product, or both. A part-made good the organisation makes and uses itself is also a product. The exception is a logical product, which only groups other products and is neither.",
     "owner": "Technical lead",
     "subgroup_id": null,
     "satisfied_by": "model",
