@@ -101,7 +101,7 @@
   {
     "id": "REQ008",
     "category": "Identity",
-    "statement": "The same product is sold in several sizes and pack formats, related to each other but identified and counted separately.",
+    "statement": "Variants of one product are sold in several sizes and pack formats, related to each other but identified and counted separately.",
     "owner": "Commercial lead",
     "subgroup_id": null,
     "satisfied_by": "model",
@@ -116,7 +116,7 @@
   {
     "id": "REQ009",
     "category": "Identity",
-    "statement": "A change to the recipe of a product makes a different product only when both of these are true: the change alters something the pack must show, which is the list of ingredients, an allergen statement or a declared nutrition value by more than the market's tolerance allows, and the business expects its customers or shoppers to tell the difference. A small change that alters neither, such as a little less salt that stays within the tolerance, is the same product. Where the recipes a product has in two markets differ, they are different products whether or not those two tests are met, because each market's pack declares its own recipe; the two tests decide only changes made over time to the recipe of one product.",
+    "statement": "A change to the recipe of a product makes a different product only when both of these are true: the change alters the list of ingredients or an allergen statement, or moves a declared nutrition value by more than the market's tolerance allows, and the business expects its customers or shoppers to tell the difference. A small change that does neither, such as a little less salt that stays within the tolerance, is the same product. These two tests decide changes made over time to the recipe of one product; a recipe that differs between markets is covered by REQ058.",
     "owner": "Regulatory lead",
     "subgroup_id": null,
     "satisfied_by": "model",
@@ -486,7 +486,7 @@
   {
     "id": "REQ035",
     "category": "Identity",
-    "statement": "Variants of one product, which differ only in size, format or pack count, are grouped under a single logical product that is never sold itself. Each variant is identified, formulated and labelled in its own right.",
+    "statement": "Variants of one product, which differ only in size, format or pack count, are grouped under a single logical product that is never sold itself. Each variant is identified, formulated and labelled in its own right. A product that differs in recipe is a different product and is not grouped with the original as a variant.",
     "owner": "Commercial lead",
     "subgroup_id": null,
     "satisfied_by": "model",
@@ -812,6 +812,20 @@
     "statement": "In the United States the sugars a food declares as put in are those put in during processing or packaged as such, such as sugar, syrups, honey and juice concentrated beyond its own sugar. Sugars that are naturally in the food, such as milk sugar, are counted in the total sugars only. Some juice concentrate is left out, according to how the finished product uses it. Where a food holds both natural and put-in sugars, the manufacturer keeps records to verify the amount declared.",
     "source_ids": [
       "SRC070"
+    ]
+  },
+  {
+    "id": "REQ058",
+    "category": "Identity",
+    "owner": "Regulatory lead",
+    "subgroup_id": null,
+    "satisfied_by": "model",
+    "status": "active",
+    "withdrawn_reason": null,
+    "statement": "Where the recipes a product has in two markets differ, they are different products whether or not the two tests in REQ009 are met, because each market's pack declares its own recipe and identifiers distinguish products whose declared information differs.",
+    "source_ids": [
+      "SRC065",
+      "SRC066"
     ]
   }
 ]

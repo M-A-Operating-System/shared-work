@@ -10,9 +10,9 @@ This **Data Model Design Document** by **M&A Operating System** provides a singl
 | Document date | 17 November 2026 |
 | Prepared by | M&A Operating System |
 
-**In brief.** This edition is built from published sources alone: the owner named beside each requirement is proposed, and has not yet confirmed it. The questions the design answers and the counts are in section 1.3. In this document, DDA means the Data Design Authority, the central register where the company's data model is kept. This is the lite edition; the full edition, which adds the source validation, the findings on what DDA already holds and the conformance of the design to DDA's standards, is available on request.
+**In brief.** This edition is built from published sources alone: the owner named beside each requirement is proposed, and has not yet confirmed it. The questions the design answers and the counts are in section 1.3. In this document, DDA means the Data Design Authority, the central register where the company's data model is kept, and CPG means consumer packaged goods. This is the lite edition; the full edition, which adds the source validation, the findings on what DDA already holds and the conformance of the design to DDA's standards, is available on request.
 
-**Identifiers.** REQ is a business requirement, DRQ a data requirement, SCI, SCO, SCS, SCA and SCQ an item in scope, out of scope, shared, an assumption and an open question, DOM an area (domain), ROL a role, REL a relationship, SBJ a concept (DDA's prefix, from "subject"), LKP a list of values, ATR an attribute and SRC a source. Identifiers are not reused, so a gap in a sequence is an item the design does not hold.
+**Identifiers.** REQ is a business requirement, DRQ a data requirement, SCI, SCO, SCS, SCA and SCQ an item in scope, out of scope, shared, an assumption and an open question, DOM an area (domain), ROL a role, REL a relationship, SBJ a concept (DDA's prefix, from "subject"), LKP a list of values, ATR an attribute and SRC a source. Identifiers are not reused.
 
 ## Table of Contents
 
@@ -26,7 +26,7 @@ This **Data Model Design Document** by **M&A Operating System** provides a singl
   - [2.2 In scope](#22-in-scope)
   - [2.3 Out of scope](#23-out-of-scope)
   - [2.4 Shared with other models](#24-shared-with-other-models)
-  - [2.5 Assumptions](#25-assumptions)
+  - [2.5 Assumptions and design rules](#25-assumptions-and-design-rules)
   - [2.6 What we need you to confirm](#26-what-we-need-you-to-confirm)
 - [3 Business Requirements](#3-business-requirements)
 - [4 Data Requirements](#4-data-requirements)
@@ -51,12 +51,13 @@ M&A Operating System (MAOS) is a data advisory practice that helps organisations
 
 ### 1.2 About the MAOS Practical Data Modelling Approach
 
-The approach turns business requirements into data requirements and then into a logical data model, in plain English, so that each part of the design can be followed back to the requirement that made it necessary and the source behind that requirement. It has five parts. The table says where each appears in this document.
+The approach turns business requirements into data requirements and then into a logical data model, in plain English, so that each part of the design can be followed back to the requirement that made it necessary and the source behind that requirement. It has six parts. The table says where each appears in this document.
 
 | Part | What it does | Where in this document |
 |---|---|---|
 | Business requirements | States what the business needs. | Section 3 and Appendix A |
 | Areas and roles | Groups what the business keeps facts about into areas, and names the part each plays in a relationship. | 5.2 and 5.3 |
+| Data requirements | States what the design must record, answer and guard against. | Section 4 |
 | Relationships | Expresses how they relate, as business verbs. | 5.4 |
 | Lifecycle | Says when a role is taken on or ends, and keeps what varies over time with dates. There is no separate lifecycle model. | The note at the head of 5.3, the dates kept in 5.4 and assumption SCA005 |
 | Logical data model | Sets out the concepts, the lists of values and the attributes. | 5.5, 5.6 and 5.7 |
@@ -222,7 +223,7 @@ What the business must keep, the questions it must be able to answer, and the mi
 
 ## 5 Data Model
 
-**How to read this section.** A *domain* is an area of the business the design keeps information about. A *concept* is a group of related facts kept about something in a domain. A *role* is the part something plays, such as an organisation while it supplies goods. A *relationship* links two roles with a verb that reads naturally in both directions. A *list of values* is a fixed set of allowed answers. Names follow DDA's naming rules, so a concept called ProductAllergens is the group of facts about a product's allergens.
+**How to read this section.** A *domain* is an area of the business the design keeps information about. A *concept* is a group of related facts kept about something in a domain. A *role* is the part something plays, such as an organisation while it supplies goods. A *relationship* links two roles with a verb that reads naturally in both directions. A *list of values* is a controlled set of allowed answers, and a value is put on a list through DDA's change process. An *ingredient* also covers a packaging item that goes into a product. Names follow DDA's naming rules, so a concept called ProductAllergens is the group of facts about a product's allergens.
 
 ### 5.1 Diagrams
 

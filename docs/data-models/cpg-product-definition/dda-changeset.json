@@ -1516,7 +1516,7 @@
       "fields": {
         "role_code": "CPGLabelledProduct",
         "role_name": "Labelled Product",
-        "role_description": "A product is a Labelled Product while it is marketed by another party named on its pack. The pack names who is answerable for it. It is separate from a Responsible Business, which is the organisation the pack names and not the product.",
+        "role_description": "A product is a Labelled Product while its pack names another party as answerable for it. The pack names who is answerable for it. It is separate from a Responsible Business, which is the organisation the pack names and not the product.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1760,8 +1760,8 @@
         "relationship_description": "A business is responsible for a product's pack for as long as the pack names it as answerable. This is the arrangement behind the name and address printed as marketing the product. While it holds, the business is the one a buyer or an authority is directed to, in the country or region the pack serves. A product may name different businesses in different places and a business may answer for many products. The region, or the country when the pack serves a single country, belongs to the arrangement and is kept here. It does not say who makes the product or who supplies its ingredients. To tell it apart from other arrangements between a product and an organisation, ask whether the pack names the business as answerable.",
         "relationship_domain": "DMD000000032",
         "relationship_destination_domain": "DMD000000012",
-        "relationship_forward_verb": "Is Marketed By",
-        "relationship_inverse_verb": "Markets",
+        "relationship_forward_verb": "Names As Responsible",
+        "relationship_inverse_verb": "Is Responsible For",
         "relationship_source_role": "ROL013",
         "relationship_target_role": "ROL014",
         "relationship_source_role_plural": "Labelled Products",
@@ -1872,7 +1872,7 @@
         "attribute_code": "ProductCompositionQuantityUsed",
         "attribute_name": "ProductCompositionQuantityUsed",
         "attribute_fqn_name": "ProductCompositionQuantityUsed",
-        "attribute_description": "How much of the ingredient or packaging item is used to make one of the product, in the unit given beside it, as measured at the time of use. This fact is kept in this one place for a formulation line.",
+        "attribute_description": "How much of the ingredient or packaging item is used to make one of the product, such as one pack or one kilogram, as the formulation states it, in the unit given beside it, as measured at the time of use. This fact is kept in this one place for a formulation line.",
         "attribute_type": "FLOAT",
         "attribute_relationship": "REL001"
       },
@@ -2452,7 +2452,7 @@
         "attribute_code": "ProductAllergensIsFromIngredient",
         "attribute_name": "ProductAllergensIsFromIngredient",
         "attribute_fqn_name": "ProductAllergensIsFromIngredient",
-        "attribute_description": "Whether the allergen is carried into the product by one of its ingredients, worked out from the allergens its ingredients carry. For example, a biscuit declares wheat and milk and its flour carries wheat, so wheat is from an ingredient and milk, which no ingredient carries, is not, and can be checked. This fact is kept in this one place for a product's allergen. It is worked out from the facts it names and is never typed in.",
+        "attribute_description": "Whether the allergen is carried into the product by one of its ingredients, worked out from the allergens its ingredients carry. For example, a biscuit declares wheat and milk and its flour carries wheat, so wheat is from an ingredient; milk, which no ingredient carries, is not, and can be checked. An allergen that an ingredient carries and the declaration leaves off is found by comparing the product's declaration with the allergens its ingredients carry. This fact is kept in this one place for a product's allergen. It is worked out from the facts it names and is never typed in.",
         "attribute_type": "BOOLEAN",
         "attribute_class": "PUBLIC",
         "attribute_concept": "SBJ005"
@@ -2931,7 +2931,7 @@
         "attribute_code": "ProductIdentityChangesMadeNewProduct",
         "attribute_name": "ProductIdentityChangesMadeNewProduct",
         "attribute_fqn_name": "ProductIdentityChangesMadeNewProduct",
-        "attribute_description": "Whether the change made a different product, rather than a new version of what goes into the same one. A recipe change makes a different product only when it altered the list of ingredients, an allergen statement or a declared nutrition value beyond the market's tolerance and customers were expected to notice; a change of net content, size, pack count or a certification mark that matters to the buyer always does. This fact is kept in this one place for a change to a product.",
+        "attribute_description": "Whether the change made a different product, rather than a new version of what goes into the same one. A recipe change makes a different product only when it altered the list of ingredients or an allergen statement, or moved a declared nutrition value beyond the market's tolerance, and customers were expected to notice; a change of net content, size, pack count or a certification mark that matters to the buyer always does. This fact is kept in this one place for a change to a product.",
         "attribute_type": "BOOLEAN",
         "attribute_concept": "SBJ012"
       },
@@ -3432,7 +3432,7 @@
         "attribute_code": "ProductCPGDefinitionCPGProductType",
         "attribute_name": "ProductCPGDefinitionCPGProductType",
         "attribute_fqn_name": "ProductCPGDefinitionCPGProductType",
-        "attribute_description": "Whether the product is a Logical product, a grouping of related sizes and packs that is never sold, or a Local product, a variant of a logical product that can be sold, chosen from a list. It is recorded only for a product that groups variants or is one; a product with no variants is simply a product and has no kind. This fact is kept in this one place for a product.",
+        "attribute_description": "Whether the product is a Logical product, a grouping of related sizes and packs that is never sold, or a Local product, a variant of a logical product that can be sold, chosen from a list. Local here does not mean a local market. It is recorded only for a product that groups variants or is one; a product with no variants is simply a product and has no kind. This fact is kept in this one place for a product.",
         "attribute_type": "LOOKUP",
         "attribute_lookup_type": "LKP019",
         "attribute_class": "PUBLIC",
@@ -3472,7 +3472,7 @@
         "attribute_code": "ProductIdentityChangesAlteredDeclaredInformation",
         "attribute_name": "ProductIdentityChangesAlteredDeclaredInformation",
         "attribute_fqn_name": "ProductIdentityChangesAlteredDeclaredInformation",
-        "attribute_description": "Whether the change altered something the pack must show: the list of ingredients, an allergen statement or a declared nutrition value by more than the market's tolerance allows. It is the first of the two tests for a recipe change and is not the decision itself, which is recorded separately. This fact is kept in this one place for a change to a product.",
+        "attribute_description": "Whether the change altered something the pack must show: the list of ingredients or an allergen statement, or a declared nutrition value by more than the market's tolerance allows. It is the first of the two tests for a recipe change and is not the decision itself, which is recorded separately. This fact is kept in this one place for a change to a product.",
         "attribute_type": "BOOLEAN",
         "attribute_concept": "SBJ012"
       },
@@ -3624,7 +3624,7 @@
         "attribute_code": "ProductNutritionValuesValueUnit",
         "attribute_name": "ProductNutritionValuesValueUnit",
         "attribute_fqn_name": "ProductNutritionValuesValueUnit",
-        "attribute_description": "The unit the declared value itself is stated in, such as kilojoules, kilocalories, grams, milligrams or micrograms, according to the nutrient and the market. This fact is kept in this one place for a nutrition value.",
+        "attribute_description": "The unit the declared value itself is stated in, such as kilojoules, kilocalories, grams, milligrams or micrograms, according to the nutrient and the market. It is text because the shared list of units holds no kilojoules, milligrams or micrograms. This fact is kept in this one place for a nutrition value.",
         "attribute_type": "TEXT",
         "attribute_class": "PUBLIC",
         "attribute_concept": "SBJ006"

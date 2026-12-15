@@ -192,7 +192,7 @@
     },
     {
       "id": "SCA010",
-      "statement": "Each variant of a product is a product in its own right. The logical product above them only groups them and is never made, bought or sold."
+      "statement": "Each variant of a product is a product in its own right. The logical product above them only groups them and is never made, bought or sold. A product that differs in recipe is a different product and is not one of the variants of the original."
     },
     {
       "id": "SCA012",
@@ -212,7 +212,7 @@
     },
     {
       "id": "SCA016",
-      "statement": "All allergen information about a product is held in one concept. A universal list holds each food once, and each market's list names the food each of its allergens is. A market allergen has one food, or one group of foods, above it. How an allergen came to be associated with a product is held as plain text."
+      "statement": "All allergen information about a product is held in one concept. A universal list holds each food once, and each market's list says which food, or which group of foods, each of its allergens is. How an allergen came to be associated with a product is held as plain text."
     },
     {
       "id": "SCA017",
@@ -224,7 +224,7 @@
     },
     {
       "id": "SCA019",
-      "statement": "Whether a health claim has the authorisation it needs is judged by the regulatory lead. The design holds a reference to the authorisation and does not check it against a register. The register that authorises a claim in Northern Ireland has not been read, and the reference is held whichever register it is."
+      "statement": "Whether a health claim has the authorisation it needs is judged by the regulatory lead. The design holds a reference to the authorisation and does not check it against a register. It does not identify the register that authorises a claim in Northern Ireland (SCQ004), and the reference is held whichever register it is."
     },
     {
       "id": "SCA020",
@@ -248,7 +248,7 @@
     },
     {
       "id": "SCA025",
-      "statement": "That a recipe which differs between two markets makes two products is this design's reading of the identity rules, which say a product is distinguished when declared information differs and customers are expected to notice. The sources do not address markets, and the regulatory lead is asked to confirm it."
+      "statement": "That a recipe which differs between two markets makes two products (requirement REQ058) is this design's own reading of the identity rules, which distinguish products whose declared information differs. The regulatory lead is asked to confirm it (SCQ006)."
     }
   ],
   "questions_unanswered": [
@@ -270,6 +270,11 @@
     {
       "id": "SCQ005",
       "note": "Whether a pack rule that differs for Northern Ireland alone needs an entry of its own (assumption SCA014).",
+      "owner": "Regulatory lead"
+    },
+    {
+      "id": "SCQ006",
+      "note": "Whether a recipe that differs between two markets makes two products, each with its own identifier and formulation (requirement REQ058 and assumption SCA025). It multiplies the products held for every market where the recipe differs.",
       "owner": "Regulatory lead"
     }
   ],

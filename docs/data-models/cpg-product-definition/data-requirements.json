@@ -128,12 +128,13 @@
       "REQ010",
       "REQ035",
       "REQ052",
-      "REQ053"
+      "REQ053",
+      "REQ058"
     ],
     "must_record": [
       "Each size, format and pack count as its own product, linked to its logical product, with what makes it differ",
       "Each change to a product, whether it made a different product or a new version of the same one",
-      "For each change, whether it altered the ingredient list, an allergen statement or a declared nutrition value beyond the market's tolerance, whether customers were expected to notice, and the reason"
+      "For each change, whether it altered the list of ingredients or an allergen statement, or moved a declared nutrition value beyond the market's tolerance, whether customers were expected to notice, and the reason"
     ],
     "must_answer": [
       "Which packs of this product exist, and did this change make a different product?",
@@ -224,7 +225,7 @@
     ],
     "must_answer": [
       "What are this product's nutrition values, how was each arrived at, and how far may each vary?",
-      "Which nutrients does the declaration of each market show?",
+      "Which nutrients does each market's declaration show, as the list of nutrients sets out?",
       "How much of this product's sugars were put in, and which ingredients bring them?"
     ],
     "temporality": "as-at",
