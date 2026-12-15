@@ -1,338 +1,447 @@
-# Editorial review: CPG - Product Definition Data Model Design Document
+# Editorial review: CPG - Product Definition, Data Model Design Document (Lite)
 
-| | |
-|---|---|
-| Document file name | document.md |
-| Line count | 1,148 |
-| Reviewer | independent agent given the document only |
-
----
+Reviewed as a reader, from the first line to the last, in order, before any checklist. The document was not edited. Nothing here comes from outside the document.
 
 ## 1. The reading
 
-I read the document once, top to bottom. The first 117 lines (the Version table, the "In brief" paragraph and sections 1.1 and 1.2) are about the consultancy and its method, not about the design. I skimmed them. Section 1.3 is where the document starts, and it is the best part. The six business questions are concrete and a food-industry reader will recognise them at once. The prose paragraphs around them are dense. The logical product, variant, "local" product, "version" and formulation are packed together in one paragraph, and I had to read it twice. The scope tables (2.2 and 2.3) are clear. The out-of-scope table, with the model that owns each excluded item, is the clearest thing in the document. The assumptions table (2.5) is candid, but it holds things a business owner needs to decide on or know about (Northern Ireland, EU member states, the claim-naming swap, formulations that differ by market). They are buried in single-sentence rows.
+This is a long, mostly well-made reference document with a readable front half and a reference-manual back half. Up to the end of section 2 a business reader can follow it. The "In brief" box, the six-part method table in 1.2, the list of questions the design answers in 1.3 and the in-scope and out-of-scope tables are the best parts. They say what the design is for, what it leaves out and who owns what it leaves out. The worked example in 1.4 is the right device. The accountable owners it names (regulatory lead, quality manager, procurement lead, technical lead, commercial lead, data steward) could each read their own rows in sections 3 and 5.7 and say "yes" or "no". The three people least well served are the commercial lead and the data steward, who own few requirements, and anyone asked to decide the one question the document is really about, whether this is recorded in DDA (SCQ002). That question appears last in a table in 2.6 and is never put plainly up front.
 
-Sections 3 and 4 are readable. The requirements read like regulation, not like the company's own needs, so an owner can agree that they are true but cannot tell which ones the company has chosen to meet. The "Mistakes it must prevent" column in section 4 is a good idea. Section 5 is where most business readers will fall away. The ID scheme is never explained. The vocabulary shifts between "area", "domain", "subject" and "Canonical Roles". The role definitions in 5.3 are a fixed template, repeated 14 times. Concepts in 5.5 follow another fixed template ("You can rely on it for... It is not..."). Every one of roughly 80 attribute rows in 5.7 ends with the same sentence ("This fact is kept in this one place for a ..."). The allergen tables in 5.6 are pleasant to scan. I stopped reading 5.7 closely after about the third table. The text is so formulaic that nothing in it prompts a business owner to agree or disagree.
+From section 4 on it becomes a reference manual. Section 5 is correct in kind but not meant to be read. The 37-row allergen list, the repeated "Applies From / Applies Until" rows in 5.7 and the sources appendix are all skimmable, and I skimmed them. The "Held in the design as" column in 4.1 is a modeller's cross-reference and I skipped it as a reader. I had to stop and re-read at four places. The first was the opening definition of Product (REQ001), which excludes the logical product it then includes. The second was "Master record" in 1.4, which is explained only in an out-of-scope row two sections later. The third was the "Health claim" and "Reduction of disease risk claim" names, which flip meaning between the EU/UK and the US. The fourth was the column "Rule the design keeps", which the introduction then says is partly not kept by the design at all. I had to look up GS1, FDA, GTIN, "part-made good", "cross-contact" and what "Local" means in "Logical or Local".
 
-The people who could read this and respond are the regulatory, quality and commercial leads named as owners in section 3, up to the end of section 4 and parts of 5.6. Past that point it needs a modeller beside them. A technical lead could follow 5.4 to 5.7. Nobody reading the document can find what they are being asked to decide. The introduction says the audience "decide whether this design is recorded" in DDA. Section 2.6 says "None" and section 6 says "No design choice remains open", and these sit beside assumptions that admit unknowns. There is no worked example anywhere, so no reader sees what a recipe, a market listing or an allergen entry looks like as data.
+Three things I believed early were contradicted later. I believed a product is something sold or bought, until the logical product and the part-made good turned out to be neither. I believed every shelf life carries a date mark, until the document said the United States needs one only for infant formula and that ingredients also have shelf lives. I believed a recipe that differs between markets makes two products, as a settled rule, until the summary and the last row of 2.6 showed it is the design's own unconfirmed reading, with a large consequence ("It multiplies the products held for every market where the recipe differs"). That consequence is mentioned nowhere else.
 
-Where I lost faith in the document was in the places where a headline claim does not survive contact with the body. The six business questions in 1.3 are the promise. Two of them ("which properties did we check" and "what must its pack say there") cannot be answered by the model as the body describes it (F04, F05). The shape of the claim taxonomy is stated as three kinds in one requirement and four everywhere else (F01). Formulation is stated to vary by market, and nothing in the model records the market (F03). "Version" and "recipe" are used in ways that contradict each other (F02). A client who reads the whole document, as I did, will find these.
-
----
+At the end I still did not know the following. I did not know whose business this describes, because it reads as a generic reference model but asks named roles to confirm. I did not know whether DDA is a system, a review body or a company, or who runs it. I did not know which assumptions in 2.5 are open to challenge and which are rules. I did not know which of the "rules the design keeps" the design actually enforces. I did not know how the 14 roles map to the 21 concepts, since 5.1.1 and 5.1.2 are not joined. I did not know what happens to the model if the regulatory lead answers "no" to SCQ006. The problem is not carelessness. The same three or four ideas are restated six to ten times each in slightly different words (the Logical/Local kind, the different-product tests, REQ058), and the places where the restatements drift are the places the reader trips. The counts I happened to cross-check in 1.3 agree with the tables. That is not a structural check and should not be read as one.
 
 ## 2. Findings
 
-Ordered by severity. "Wording only" means a text change. "Definition" means a definition or description has to be rewritten. "Requirement" means a requirement has to be restated. "Structural" means a structural question has to be settled.
-
-### Blocking for sending to a client
-
-**F01. Requirement says three kinds of claim; the rest of the document says four.**
-- Where: REQ048 (section 3), against 1.3, SCI013, DRQ033, 5.6 "Kinds of claim", ATR048, SRC050.
-- Quoted: REQ048 "A claim is of one of three kinds: about the nutrition of the food, about a relationship between the food and health, or about reducing the risk of a disease." SRC050 "What each of the three kinds of claim means." Against 5.6 "The four kinds of claim a pack can make" and 1.3 "A claim is a nutrition claim, a comparison, a health claim or a claim of lower disease risk."
-- What is wrong: the requirement that is supposed to establish the taxonomy lists three kinds and leaves out the comparison, which the design makes a fourth kind. The traced requirement does not support the design it traces to.
-- Reader takes away: either the design has a kind with no requirement behind it, or the requirement is wrong. They cannot tell which.
-- Suggested: "A claim is one of four kinds: about what the food contains, a comparison with another food, a relationship between the food and health, or a reduction in the risk of a disease. The kind decides what the claim must meet." Change the note beside SRC050 to say that the Regulation defines three kinds and treats a comparison as a form of nutrition claim, and that the design lists it separately.
-- Classification: factual. Severity: blocking. Effort: a requirement to restate.
-
-**F02. "Version", "variant", "local product" and "recipe" are used in ways that contradict each other.**
-- Where: 1.3 paragraph 2; 2.1; SCI001; SCA010; SCA018; REQ009; REQ010; REQ035; ROL003; 5.6 "Ways variants differ" and "Kinds of consumer goods product"; SBJ003; SBJ012.
-- Quoted: 1.3 "Each size, pack and recipe is a product in its own right"; 2.1 "its variants (the sizes, packs and recipes that are sold)". But REQ035 "Versions of one product that differ only in size, format or pack count" and the list "Ways variants differ" holds only Size, Format and Pack count. REQ009 "A change to the declared ingredients... makes a different product." REQ010 "What goes into a product changes over time while it remains the same product."
-- What is wrong, in three parts:
-  1. Recipes are called variants in the summary and scope, but the requirement and the list of allowed values do not allow a recipe to be a variant.
-  2. REQ009 and REQ010 read as opposites. They can be reconciled (declared ingredients versus other ingredients), but the document does not do it, and the 1.3 example question ("We reformulate to cut sugar by 30%") does not say whether that makes a new product or a new formulation version.
-  3. "Version" means a sellable pack ("the versions that belong together", SCA010, "Each version of a product is a product in its own right"), and also a dated formulation ("Product Formulation Versions") that is explicitly the same product. "Variant", "Local product" and "version" are three words for one thing (ROL003, LOCAL, SCA010), and SCA018 admits the Variant role and the Logical/Local kind "are expected to agree; the design does not enforce it."
-- Reader takes away: they cannot say whether changing a recipe makes a new product or a new version, which is the commonest change in their business.
-- Suggested: use one word for each. For example, "pack variant" for a sellable member of a logical product, and "formulation version" for a dated recipe of the same product, and never bare "version". State the identity rule once, in one place, in plain terms, and say which side a sugar reduction falls on. Remove "recipes" from the variant descriptions, or add it to the list of ways variants differ and reconcile REQ035.
-- Classification: factual, with clarity. Severity: blocking. Effort: a definition to rewrite and a requirement to restate.
-
-**F03. Formulation versions are said to apply by market, and nothing in the model records the market.**
-- Where: SBJ003 (5.5), SCA022, 5.7 "Product Formulation Versions", REL001 link attributes.
-- Quoted: SBJ003 "There is one of these for each version of a product's formulation, with the date it applies from and the market it applies in." SCA022 "Where a product's formulation differs by market, the batch does not say which market's version it was made to."
-- What is wrong: SBJ003 has two attributes, Version and Effective From. No market attribute exists, and the concept sits under Product, not under Product Markets. The formulation-line link has "Formulation Version" as a text field. A reader is told that formulation differs by market and cannot find where.
-- Reader takes away: either market-specific recipes are supported and the document is silent about how, or they are not supported and the description is wrong.
-- Suggested: if the market is held, add it to 5.7 and to the 5.1.3 diagram. If not, remove "and the market it applies in" and restate SCA022.
-- Classification: factual. Severity: blocking. Effort: a definition to rewrite (and possibly a structural question).
-
-**F04. The headline question "which stated properties did we check" is answered by a flag that sits at the wrong level.**
-- Where: 1.3 question 5; DRQ012; SBJ017; ATR014; REL008.
-- Quoted: 1.3 "Which of this ingredient's stated properties did we check, and which did we take on the supplier's word?" SBJ017 "it is not whether the organisation checked the statement, which is kept with the link to the product." ATR014 "Whether the organisation checked what the document states about the product."
-- What is wrong: the question is per property. Document Declarations holds one row per property. The Verified flag sits on the link between a document and an ingredient, which is per document. A document that states five properties, two of which were checked, cannot be recorded.
-- Reader takes away: the question is answerable per property. As built, it is answerable per document.
-- Suggested: either restate the question as "per supplier document", or move the flag to the individual statement and fix SBJ017 and ATR014.
-- Classification: factual. Severity: blocking. Effort: a definition to rewrite (or a structural question).
-
-**F05. The headline question "what must its pack say there" has nothing in the body that supports "must".**
-- Where: 1.3 question 6; DRQ007; SBJ007; 5.6 "Label items"; SBJ019.
-- Quoted: 1.3 "Where and through which channels is this product sold, and what must its pack say there?" DRQ007 "Is everything this market requires on this pack present". SBJ019 "it is not the rules of the market, which are applied through the label items and claims."
-- What is wrong: the label-item list is flat, with no market against any item. The one hint is "Batch number... Required in some markets only", and batch is out of scope. Label Items store what the pack prints. Nothing records which items a market requires. The design can compare pack text with itself but not with a market rule.
-- Reader takes away: the design checks a pack against market requirements. It records what is printed.
-- Suggested: reword both the question and DRQ007 to "what does its pack say there", or add where the market requirement is held.
-- Classification: factual. Severity: blocking. Effort: a requirement to restate (or a structural question).
-
-**F06. Section 1.2 describes stakeholder engagement and approval that the document says did not happen.**
-- Where: 1.2 (opening paragraph, "Step 1", "Step 4", "Step 5"); the opening paragraph before the Version table; Appendix A intro; SCA004; Section 3 "Proposed owner".
-- Quoted: 1.2 "We engage business stakeholders and data-consuming groups... Their needs are captured as plain-English business requirements"; "approved as the scope and source of knowledge for the design"; "approved logical data models". Against SCA004 "This design is built from published sources alone. The owner named for each requirement is proposed from those sources." Intro: "Every part of the design traces back to the requirement that made it necessary and to the source that evidences it." Appendix A: "Every statement in this design rests on at least one of these."
-- What is wrong:
-  1. A client who reads 1.2 expects their requirements, gathered from their people, and approved. Section 3 holds statements from public sources, with proposed owners.
-  2. "Step 4 — Identify Lifecycle Events" is described as producing "what data must be captured at each stage", yet no section of the document is about lifecycle events. The nearest is the "stops being..." sentence at the end of each role.
-  3. "Every part of the design traces" and "Every statement" are stronger than the document can support. The assumptions in 2.5 carry no sources, and ATR-level facts carry only a DRQ reference.
-- Reader takes away: the process in 1.2 was followed in full. It was not.
-- Suggested: say once, near the top, "This version is built from published sources. Requirement owners are proposed and have not yet confirmed the requirements." Make 1.2 a description of the method in general, labelled as such, with a sentence saying which steps this document covers.
-- Classification: factual (front to back). Severity: blocking. Effort: wording, plus a structural question about where the method description lives.
-
-### Should fix
-
-**F07. The summary says there are "four stated limits" and the body states more.**
-- Where: 1.3 paragraph 3; SCA012, SCA014, SCA020, SCA021, SCA022, SCA019.
-- Quoted: "The design has four stated limits." The body also states that Northern Ireland has no entry of its own, so "a pack rule that differs for Northern Ireland alone is not held" (SCA014); that EU member countries are not mapped (SCA012); that a product split in two cannot be recorded (SCA021); that formulation differing by market is not tied to a batch (SCA022); that the register for Northern Ireland health claims "has not been read" (SCA019); and that the US structure/function claim is treated as a health claim (SCA020).
-- What is wrong: the summary reads as the full list of limits. The biggest practical one for a UK business (Northern Ireland) is only in 2.5.
-- Suggested: "The design has these limits" followed by a short list that includes Northern Ireland and the EU treatment, or "The main limits are..." with a pointer to 2.5.
-- Classification: structure. Severity: should fix. Effort: wording only.
-
-**F08. The summary says no source describes a shelf-life rule; REQ025 states one.**
-- Where: 1.3 paragraph 3; REQ025; SRC024, SRC025, SRC061.
-- Quoted: 1.3 "It keeps a shelf life for each product and does not work one out from the shelf lives of its ingredients, because none of the sources describe a rule for doing so." REQ025 "the shelf life of a finished product cannot exceed that of its shortest-lived ingredient unless processing extends it." SRC061: "it limits the shelf life of what is made from it."
-- What is wrong: REQ025 is a rule, with two sources behind it. SRC025 says it does not say that, but SRC061 and SRC024 are quoted as supporting it.
-- Reader takes away: either a rule is stated and the design chose not to apply it, or no rule exists.
-- Suggested: "It does not work a product's shelf life out from its ingredients, because the rule depends on the processing, which the sources do not describe."
-- Classification: factual. Severity: should fix. Effort: wording only.
-
-**F09. "Open questions: None" and "No design choice remains open" sit beside admitted unknowns, and speak in process terms.**
-- Where: 2.6, 6, SCA006, SCA019.
-- Quoted: 2.6 "None." 6 "No design choice remains open." SCA019 "The register that authorises a claim in Northern Ireland has not been read". SCA006 "Whether the others exist is not known."
-- What is wrong: the unread register and the unknown existence of the commercial and digital marketing models are open. "Outstanding Decisions" is a project-status heading. Two near-empty sections add nothing, and the one decision the introduction says the reader has to make (whether to record the design in DDA) appears nowhere.
-- Suggested: merge 2.6 and 6 into one section, "What we need you to confirm", listing the unknowns in SCA006 and SCA019 and the NI position in SCA014, with an owner against each. If there is truly nothing, delete both sections.
-- Classification: structure and process. Severity: should fix. Effort: a structural question.
-
-**F10. "Ingredient" includes packaging, and the attributes behave as if it does not.**
-- Where: ROL002; SCI002; SCA007; REQ028; DRQ014; ATR001, ATR002, ATR004; 5.6 "Units of measure".
-- Quoted: ATR004 "Where the ingredient falls in the declared list for the product, worked out from the quantities used, heaviest first", Required: Yes. ATR001 "How much of the ingredient is used... by weight, as weighed at the time of use." The unit list includes Litre, Each and Per cent. ROL002: "A product is an Ingredient while it goes into another product, or may go into one." DRQ014: "ingredient or packaging item".
-- What is wrong:
-  1. ROL002 never says that packaging is an ingredient. A reader of "Ingredient" would not think so.
-  2. A packaging line cannot have a position in the ingredient list, but Declaration Order is required for every line.
-  3. "By weight" and "heaviest first" cannot be worked out across lines whose units are litres, each or per cent.
-  4. SCA018 says an ingredient "is found from the formulations it appears in". ROL002 adds "or may go into one" and "cleared for none", which are different tests.
-- Suggested: say in ROL002 that packaging counts as an ingredient for formulation and supplier purposes, but not for the declared list. Make Declaration Order not required (or applicable to ingredients only). Say how mixed units are compared.
-- Classification: factual. Severity: should fix. Effort: a definition to rewrite.
-
-**F11. Role definitions say "It is not X" about roles that the document says one product can play together.**
-- Where: 5.3 (every row); 5.3 intro; ROL001, ROL003, ROL007, ROL008, ROL011, ROL013.
-- Quoted: 5.3 intro "The same product can play several roles at once." ROL003 "It is not a Made Product, which is defined by what goes into it." ROL001 "It is not a Variant." ROL013 "It is not a Certification Holder."
-- What is wrong: a Variant has its own formulation (1.3, SCA010), so it is a Made Product. A labelled product commonly holds a certification. The sentences mean "is a different thing from", but they read as "cannot be both".
-- Also, every role ends with a near-identical sentence ("A product that... stops being ..., and its earlier ... remains on record"). It is the same statement 14 times and adds nothing about this model. Some are odd ("A document stays an Issued Document for good, because who issued it does not change").
-- Suggested: "It is separate from a Variant: a Variant is about the group a product belongs to; a Made Product is about what goes into it. A product can be both." State the "remains on record" principle once at the head of 5.3.
-- Classification: clarity and substance. Severity: should fix. Effort: wording only.
-
-**F12. The Comparator role is a product, but the comparison basis may not be a product.**
-- Where: ROL008; REL004; ATR008, ATR009.
-- Quoted: ROL008 "A product is a Comparator while it is used to compare another product... whether a named product or an average of leading brands." ATR008 "a named product, the average of leading brands, or a food composition database."
-- What is wrong: the relationship is between two products. An average of leading brands or a database is not a product. A reader cannot tell what plays the Comparator.
-- Suggested: say what is held when the comparator is not a product (for example, a pseudo-product, or the text in Basis only).
-- Classification: clarity. Severity: should fix. Effort: a definition to rewrite.
-
-**F13. The US/EU claim-name swap is correct but risky, and the "Health claim" value says something the US half contradicts.**
-- Where: 5.6 "Kinds of claim"; SCA020; REQ049, REQ050; ATR099.
-- Quoted: HEALTH "...It rests on an authorisation and on conditions of use. The United States calls this a structure/function claim." RISK_REDUCTION "...The United States calls this a health claim." REQ050 "A claim about how a nutrient affects the structure or function of the body is not authorised in advance".
-- What is wrong:
-  1. The same words mean different things in the two systems. A US regulatory reader seeing "Health claim" will assume FDA-authorised. A US reader seeing "Reduction of disease risk" will not recognise their own "health claim".
-  2. HEALTH is described as "rests on an authorisation", yet REQ050 says the US form is not authorised in advance, and the Authorisation attribute mentions "the notice given to FDA".
-- Suggested: put the mapping in a small table in 2.5 or 5.6 (EU/UK term, US term, model value), and reword the HEALTH meaning to "Authorised in advance in the EU and UK. In the US, a notification to FDA."
-- Classification: clarity and factual. Severity: should fix. Effort: wording only.
-
-**F14. The nutrient list is a UK/EU declaration and cannot hold a US one. The reference basis is not recorded.**
-- Where: 5.6 "Nutrients"; ATR038; ATR037; 1.3 ("three markets").
-- Quoted: "energy, fat, saturates, carbohydrate, sugars, protein and salt. Others may be shown as well." Elsewhere in 5.6: "Each list is a fixed set of allowed answers." ATR038 "per the reference quantity stated on the pack, in the unit for that nutrient."
-- What is wrong:
-  1. A US panel needs trans fat, cholesterol, sodium, fibre, added sugars, vitamin D and others. The list is closed, so "others may be shown" cannot be recorded. The design is declared to cover the United States.
-  2. Value is "per the reference quantity", but neither the quantity (per 100 g, per serving) nor the unit is an attribute.
-- Reader takes away: a US nutrition panel can be kept. It cannot.
-- Suggested: either extend the list to the US required nutrients, or say plainly that the nutrition declaration is held to the EU/UK set. Add the reference quantity and unit, or say where they are.
-- Classification: factual/substance. Severity: should fix. Effort: a definition to rewrite.
-
-**F15. "Free of" statements are mentioned and cannot be held.**
-- Where: REQ045; DRQ008; 5.6 "Whether an allergen is contained or may be present"; 5.6 "Kinds of claim".
-- Quoted: REQ045 "...not used for an allergen that is also declared as contained or claimed as absent." DRQ008 mistake: "A product declared free of an allergen one of its ingredients carries."
-- What is wrong: Presence has two values, Contains and May contain. The kinds of claim are four, none of them an absence claim ("gluten free", "nut free"). The mistake the model is supposed to prevent cannot be entered.
-- Suggested: add the form of an absence claim, or remove the reference.
-- Classification: substance (completeness). Severity: should fix. Effort: a structural question.
-
-**F16. Process, status and research-state language is in the design.**
-- Where: Version table; SCA004; SCA019; 2.6; 6; Appendix A column "Why it is included".
-- Quoted: "Method version 31.5". SCA019 "has not been read". SRC026 "The one source read that ties..." SRC024 "It is read beside the regulator's own guidance." SRC021 "It is read beside the standard's own wording". SCO013 and SCA008: "none is included here by choice". 6 "Outstanding Decisions".
-- What is wrong: "Method version" means nothing to the owner. The sources column describes how the author read, not what the source supports. There is no document version, author, owner or status. "By choice" is a defence of a decision no one has questioned.
-- Suggested: replace "Method version" with document version, prepared-for, prepared-by and status. Rewrite the source notes as what each source establishes, and say how reliable it is where that matters.
-- Classification: structure (process in design). Severity: should fix. Effort: wording only.
-
-**F17. One idea, many names: area, domain, subject; concept, subject; list, lookup, list of values.**
-- Where: 1.2 Step 2; 1.3 table; 5.1.1; 5.2 title and columns; 5.3 "Area"; 5.5 IDs (SBJ); 5.6 title; 5.7 intro.
-- Quoted: 1.2 "map them to domains representing the immutable subjects of the data". 5.2 "Subject Domains" (column "Domain"). 5.3 column "Area". 5.5 IDs "SBJ001 Product". 5.6 "Lookups and Values", each "List". 1.3 "Areas of the business covered (domains)". Also "consumer goods definition" (1.3, SCA018) is the concept "Product CPG Definition". Link names ("Product Variants (the link)") first appear in 5.6 ("Used for: Product Variants") and 5.7, and are never tied to 5.4.
-- What is wrong: SBJ stands for subject but marks concepts; "subject" in 1.2 means domain. A reader who learns "domain" in 1.3 meets "area" in 5.3 and "subject" in 1.2 and 5.5, and is left to work it out.
-- Suggested: choose one word for each (for example, "area" throughout the text, with "domain" only as DDA's term in 5.2) and say once what each ID prefix means. Rename SBJ or explain it. Give the link groups their names in 5.4.
-- Classification: language and coherence. Severity: should fix. Effort: wording only, plus an ID legend.
-
-**F18. Modelling and consultancy vocabulary where the document promises plain English.**
-- Where: 1.2; DRQ001; 5.2; 5.3; 5.4; SCO011; SCA021.
-- Quoted (with a plain version as a suggestion):
-  - 1.2 "Subject-Based Data Modelling... immutable subjects of the data... mastered subjects". The business reader takes it to mean nothing in particular. Plain: "We start from the things the business keeps information about (products, organisations, documents), which do not change from one process to the next."
-  - DRQ001 "The relationship is a composition, which cannot loop back on itself". Plain: "A product cannot be listed as an ingredient of itself, directly or through other products." The rule is not visible in 5.4 either: REL001 is shown as "Many to many".
-  - SCO011 "held on the general Master record as a Successor field (DMA000000910)". A DDA code in a scope table. Plain: "held in DDA for every kind of record, not just products."
-  - 5.3 heading "Canonical Roles", 5.4 heading "Role–Verb–Role Relationships", 5.6 heading "Lookups and Values". Plain: "Roles", "How roles relate", "Lists of allowed values".
-  - 1.3 "hang from that listing", "is found from the formulations it appears in". Plain: "belong to that listing", "is identified by looking at the formulations it appears in".
-  - 1.2 "The methodology deliberately avoids overly technical terminology", yet the document uses the above.
-  - "Summary of Findings": the design is not a set of findings. Plain: "Summary".
-- Classification: language. Severity: should fix. Effort: wording only.
-
-**F19. Formulaic text is repeated until it carries no information.**
-- Where: 5.7 (about 80 rows); 5.3 (14 rows); 5.5 (20 rows); 1.3, SCO013 and SCA008 (the markets sentence).
-- Quoted: "This fact is kept in this one place for a product." (ends every attribute description). "You can rely on it for ... It is not ..." (every concept). "It holds a market as a value in its lists, so it extends to any other country or wider region without a change of structure, but none is included here by choice." (three times, nearly word for word, and again as SCA008's first half).
-- What is wrong: the repeated sentence has no meaning for a business reader and hides the real descriptions. The exceptions that matter (for example "worked out from the facts it names and is never typed in", ATR004, ATR009, ATR035) disappear among rows that look the same.
-- Suggested: say the "one place" rule once at the head of 5.7 and cut it from rows. Keep the "worked out and never typed in" note, and show it in a separate column or with a marker. Keep the markets sentence in 2.3 only.
-- Classification: substance. Severity: should fix. Effort: wording only.
-
-**F20. LKP009 describes a model that does not exist as contributing to a list.**
-- Where: 5.6 "Units of measure"; 2.3; SCA006.
-- Quoted: "DDA already holds this list, created without values. CPG Manufacturing and Supply Chain contributes the same values and adds one more, for cases." Against 2.3 "The CPG Manufacturing and Supply Chain model is proposed and is not yet in DDA."
-- What is wrong: a model not yet in DDA cannot contribute values. A reader cannot tell what this design adds and what is someone else's. "Adds one more, for cases" is also about packing, which SCO010 puts out of scope.
-- Suggested: "This design adds these six values. The proposed manufacturing model is expected to add 'case'."
-- Classification: factual (contradiction). Severity: should fix. Effort: wording only.
-
-**F21. Responsible Business wording does not cover the importer, and the verb differs between places.**
-- Where: ROL013, ROL014; REQ042; REL007; the model description quoted in section 5.
-- Quoted: REQ042 "...or, where that business is not established in the market, the importer". ROL014 "An organisation is a Responsible Business while it markets a product under its own name and address." Model description: "A Labelled Product names a Responsible Business". REL007: "is marketed by".
-- What is wrong: an importer does not market the product under its own name. The relationship is read "names" in one place and "is marketed by" in another.
-- Suggested: ROL014 "...while the pack names it as answerable for the product: the business it is marketed under, or the importer where that business is not established in the market." Use one verb.
-- Classification: clarity. Severity: should fix. Effort: a definition to rewrite.
-
-**F22. Sections 1.1 and 1.2 are about the consultancy, sit before the design and restate their own headings.**
-- Where: 1.1, 1.2.
-- Quoted: heading "1.1 About M&A Operating System" followed by "M&A Operating System — AI & Data Advisory Practice" (the same words again). 1.1 lists services for "Legal Entity, Beneficial Owner, People, Securities" and "customer identity, segmentation, personalization".
-- What is wrong: a client for a food-and-beverage design gets 70 lines of marketing and method before the first line about their business. The capability list is unrelated to this client. The sub-heading repeats the heading.
-- Suggested: move 1.1 and 1.2 to an appendix, or cut each to a short paragraph. Start section 1 with the summary.
-- Classification: substance and structure. Severity: should fix. Effort: a structural question.
-
-**F23. Section 2.4 says Products is "used as DDA already holds" it, and 5.2 says DDA holds nothing for it.**
-- Where: 2.4, 5.2, 5, 1.3.
-- Quoted: 2.4 "These are used as DDA already holds them." 5.2 "The domain has no concepts in DDA yet, so this design adds them." 5 "CPG - Product Definition (DMM000000005), with nothing yet in it."
-- What is wrong: Products is "shared with other models" but the design creates all its concepts, 16 of 17 new ones. The statement is true of Legal Entities and Documents only.
-- Suggested: say that Legal Entities and Documents are reused as held, and that Products is held in DDA as a domain but with no concepts, which this design adds.
-- Classification: factual. Severity: should fix. Effort: wording only.
-
-**F24. The two domain-level diagrams add nothing to the tables, and the text around them has slips.**
-- Where: 5.1 intro; 5.1.1; 5.1.2; 5.7 intro.
-- Quoted: 5.1.1 "Areas DDA already holds are solid." All three boxes are drawn the same, so the sentence describes a distinction that does not appear. 5.1 intro lists "areas in 5.2, roles in 5.3, relationships in 5.4, concepts in 5.5 and lists of values in 5.6" and omits attributes (5.7). 5.7 intro says "the links between products", but the links include document-to-product and product-to-organisation.
-- What is wrong:
-  1. The nine relationships appear three times: 5.1.1, 5.1.2, 5.4. 5.1.1 has three boxes and nine arrows, four of them loops on one box, each labelled with a full sentence. It is the least legible of the three and adds nothing.
-  2. 5.1.2 shows the same nine edges grouped by area, which is a useful picture of which roles live in which area.
-  3. 5.1.3: every arrow is labelled "may have many, or none". Fourteen identical labels carry no information, and every box repeats its area name ("Product / PRODUCTS").
-- I found no edge without a relationship row behind it. The diagrams and tables agree.
-- Suggested: drop 5.1.1 or fold it into 5.1.2. Remove the "solid" sentence. Fix the two intro slips. Label arrows only where they differ.
-- Classification: structure. Severity: should fix. Effort: a structural question.
-
-**F25. The count table in 1.3 shows different numbers from the sentence above it, without saying why.**
-- Where: 1.3.
-- Quoted: "This design creates seventeen concepts... fifteen lists of values" and the table "Concepts... 21", "Lists of allowed values 19". The domain row says "3 (3 already in DDA)".
-- What is wrong: it reconciles if the reader works out that four concepts and four lists already exist, but nothing says so beside the table.
-- Suggested: "Concepts 21 (17 new, 4 already in DDA)"; "Lists of allowed values 19 (15 new, 4 already in DDA)".
-- Classification: clarity. Severity: should fix. Effort: wording only.
-
-**F26. There is no worked example, no ID legend and no plain statement of who reviews what.**
-- Where: whole document; 5 intro; 3.
-- What is wrong: the document is 1,148 lines for a business reader and never shows what the data looks like. An owner cannot judge "Product Claims" or "Product Markets" without seeing one product, one market, one claim. The prefixes REQ, DRQ, SCI, SCO, SCS, SCA, DOM, ROL, REL, SBJ, LKP, ATR and SRC are never explained. No section says which owner (technical lead, regulatory lead, quality manager, commercial lead, procurement lead, data steward) is expected to confirm which sections. The owners in 3 are role titles only.
-- Suggested: add a half-page worked example (a biscuit in the UK and the US: its formulation, one allergen, one claim, one pack item) near the start of 5, a one-paragraph ID legend after the Table of Contents, and a "who confirms what" table.
-- Classification: substance (completeness). Severity: should fix. Effort: a structural question.
-
-### Minor
-
-**F27. The "In brief" paragraph is the first paragraph of 1.3 again.** Lines 13 and 120 repeat the same opening sentence ("This design covers what a food or beverage product is, what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack."). The "In brief" line then points to 1.3 for "the full summary". Keep the sentence once. Classification: substance. Wording only.
-
-**F28. Identifiers jump and some are out of order.** REQ034, 036 to 038 and 044 are absent. SCI008, SCO009 and SCA011 are absent. SRC012 to 014, 031 to 034 and 040 are absent. Role IDs skip ROL005, 006, 009 and 015. In 5.2 the order is DOM001, DOM003, DOM002. The 5.5 order is SBJ001 to 012, 019 to 022, 016, 017, 013 to 015. 5.7 puts ATR093 to ATR099 in the middle, and ATR001 to ATR014 at the end. In 3, REQ035, 039 and 043 follow REQ011, and REQ022 and 023 follow them. A client will ask "what is REQ034?" Say once that numbers are not reused and gaps are removed items, or renumber. Classification: structure. Wording only.
-
-**F29. SRC042 and SRC062 are the same source twice.** Both are Regulation 1169/2011 Article 8 at the same URL (lines 1125 and 1145) with different IDs and descriptions. Merge. Some type labels look off: SRC045 (FAO) and SRC029 (Michigan State University Extension) are "Industry practice"; SRC018 (a SALSA news page) is "Industry standard". Several requirements rest on vendor or forum pages (SRC019, SRC021, SRC010). The document is honest about it in the notes, but a client may question a requirement that rests on a batch-tracking vendor blog. Classification: factual (duplicate) and substance. Wording only.
-
-**F30. Small inconsistencies in the allergen lists.**
-- Names: "Nuts (EU)" against "Tree nuts (US)" and "Tree nuts (GB)"; "Egg (EU)" against "Eggs (GB)"; "Crustacean shellfish (US)" against "Crustaceans".
-- Thresholds: EU sulphites "more than 10 mg/kg or 10 mg/L"; GB "above ten parts per million". The same rule is stated two ways.
-- GB gluten: "Declared by the cereal", while the EU row says "Wheat, including spelt and khorasan...". The two are meant to be the same fourteen, so the difference is unexplained. "Khorasan" is capitalised in one and not in the other.
-- "Tree nuts" is labelled "Group" in the universal list and has no members listed beneath it, unlike gluten cereals, which does.
-- Value codes: "MAY-CONTAIN" (hyphen) against "RISK_REDUCTION" (underscore). "QUID" and "OPERATOR" are unexplained code names for label items.
-Classification: language. Wording only.
-
-**F31. The "When" column in section 4 mixes meanings.** "Today", "On any past date" and "Today and on any past date" appear. "On any past date" in most rows seems to mean "now and at any earlier time", and the question beside it (for example DRQ011 "what did it have to be on a past date") says so. DRQ032 is "On any past date", but SBJ022 (the CPG definition) has no date attribute. Tidy the wording, and check DRQ032 and DRQ006. Classification: clarity. Wording only.
-
-**F32. Requirements read as regulation, not as what the company needs.** REQ004 "Ingredients are declared heaviest first" and REQ013 "An allergen is declared by the food it comes from" are facts about the world. The owner can say "true", but cannot say "we need this", and the "Proposed owner" column does not change that. Consider a short lead-in to section 3 saying the requirements are those the business is subject to, and that the owner confirms them as applicable. Some wording is awkward (REQ018 "taking account of a range of foods of that category"; SCI012 "The core product, and the hierarchy of what goes into what"). Classification: clarity. Wording only.
-
-**F33. DRQ001 cites a "cannot loop" rule that the relationship row does not show.** 5.4 gives REL001 as "Many to many". The "composition" rule is the document's only protection against a product being an ingredient of itself and it is not stated where the relationship is described. See also F18. Classification: clarity. Wording only.
-
-**F34. "Dates kept" is Yes for several relationships, but no start or end date appears among the attributes.** REL001 to REL007 say "Dates kept: Yes". DRQ014 and DRQ016 depend on "a start and an end date". 5.7 lists Programme and Suspended On for REL005, and Scheme and Certificate Number for REL006. The reader has to infer that the dates are implicit. Say so once in 5.4 or 5.7. Classification: clarity. Wording only.
+Severity scale: **blocking** means issuing the document as it stands would put a wrong statement in front of an accountable owner. **should-fix** means a reader will misunderstand or be unable to act. **minor** means friction or polish. Effort uses the instruction's four levels.
 
 ---
 
-## 3. Design observations (questions, not findings)
+### F01 — Every shelf life must state a date mark, but several legitimate cases carry none
 
-These are questions about the design as stated. They are not corrections.
+- **Where:** 3 (REQ025, REQ026, REQ054); 5.5 SBJ009; 5.7 Product Shelf Lives ATR055; 5.6 Label items (Date mark); 1.4.
+- **Quoted text:**
+  - REQ026: "A product carries a date mark — use-by where the food could soon become unsafe, best-before where it only loses quality — and the business labelling it decides which."
+  - REQ054: "...and requires a date mark only for infant formula."
+  - REQ025: "A shelf life is held for ingredients and part-made goods as well as for finished products".
+  - SBJ009: "There is one of these for each storage condition under which a product, ingredient or part-made good has a stated shelf life. You can rely on it for how long the item lasts under that storage, which date mark it carries..."
+  - ATR055 "Date Mark Type": "Which kind of date mark the product carries: use-by or best-before." Required: **Yes**.
+  - 1.4: "In the United States the date mark is not required."
+- **What is wrong:** REQ026 says a product carries a date mark, full stop. REQ054, the label-items list and the worked example say the United States mostly does not require one. REQ025 and SBJ009 hold shelf lives for ingredients and part-made goods, which carry no consumer date mark. ATR055 is mandatory. So the model cannot record a US shelf life or an ingredient shelf life without inventing a date mark.
+- **What a reader takes away:** The quality manager, who confirms REQ025, and the regulatory lead, who confirms REQ026 and REQ054, are each asked to agree to statements that cannot all hold. A careful reader concludes that either the US biscuit in 1.4 has a date mark it was said not to need, or the field will be filled with something untrue.
+- **Suggested wording:** REQ026: "Where a market requires a date mark, the product carries one, use-by where the food could soon become unsafe and best-before where it only loses quality, and the business labelling it decides which." ATR055: Required "No"; "Left blank where the item carries no date mark, such as an ingredient or a product sold where none is required."
+- **Classification:** factual
+- **Severity:** blocking
+- **Effort:** a requirement to restate (step 3), then one attribute flag and its definition (step 8).
 
-1. Allergens and nutrition values sit under Product, while label items, claims and channels sit under Product Markets. Is it intended that a product can carry a US allergen entry or a US nutrition value without being listed for sale in the US? DRQ007 prevents this for pack items; nothing prevents it for allergens.
-2. Are a product's allergen entries typed in, or generated from the formulation? DRQ008 says they are "worked out from everything in its formulation", and ATR035 says one attribute is "never typed in", but SBJ005 describes "one of these for each allergen a product declares".
-3. The comparison link (REL004) joins two products. A product can make more than one comparative claim, in more than one market. How is a given claim joined to its comparator? ATR009 "Difference" says nothing about which nutrient it is the difference in.
-4. The kind (Logical or Local) and the Variant/Logical Product relationship record the same fact two ways, and SCA018 says "the design does not enforce" agreement. Why hold both?
-5. Legal Name and Net Quantity (SBJ022) overlap with the label items NAME and NETQUANTITY (SBJ007). Which is the source for a pack, and what happens when they differ?
-6. The formulation version on each line is a text field (ATR003) while SBJ003 is a concept. Is the line meant to point at the version?
-7. Shelf-life storage condition is free text (ATR054) but the "answer" in DRQ013 is "under each storage condition". How would a user ask for all products with the same storage condition?
-8. Images are tied "by its trade item number" (REQ043), but Product Images sits under Product, not under the identifier. Is a picture for a given identifier recorded, and does it matter?
-9. The UK is one market and Northern Ireland is not held. Given REQ040 states the law differs, what is a UK business to do for a Northern Ireland-only pack?
-10. SCA020 treats the US structure/function claim and the EU/UK health claim as equivalent. Is that a legal equivalence or a modelling convenience, and who in the business agrees to it?
-11. Is "Ingredient" the right name for a role that includes packaging (F10)?
-12. Universal allergen "Wheat" is a child of the gluten group, and US allergen "Wheat (US)" maps to the child while EU maps to the group. If an ingredient contains rye, what does the US declaration hold?
+### F02 — The most consequential rule is presented as settled in the model and as open in the summary
+
+- **Where:** 1.3 (fourth paragraph); 2.5 SCA010, SCA022, SCA025; 2.6 SCQ006; 4.1 TRM009; 5.5 SBJ003; 5.7 ATR063.
+- **Quoted text:**
+  - 1.3: "a recipe whose ingredients or quantities differ between two markets (proposed, see SCQ006)".
+  - SBJ003: "A recipe that differs from one market to another is not held as a version that applies in one market: each is a different product, with its own formulation."
+  - TRM009: "...a recipe whose ingredients or quantities differ between markets... makes one."
+  - SCQ006: "...It multiplies the products held for every market where the recipe differs."
+- **What is wrong:** The rule is "the design's own reading" (section 3 intro). It is flagged as proposed only in a parenthesis in 1.3, in SCA025 and in the last row of 2.6. Everywhere else it is stated as fact. Its cost (a separate product, identifier and formulation for each market variant) appears only in SCQ006. Nothing in the model, such as a market on a formulation version, could carry the answer "no", and the document does not say what would change.
+- **What a reader takes away:** From 4.1, 5.5 and 5.7 the reader takes it that this is how the business works. From 1.3 they take it that it is a minor open point. Only a reader who reaches 2.6 learns that it changes how many products the business holds. The regulatory lead is asked a yes/no question, but only one of the two answers is designed for.
+- **Suggested wording:** Give it a sentence in 1.3: "One rule is this design's own reading and is not yet confirmed: that a recipe differing between two markets makes two products, which multiplies the products held. If the regulatory lead says no, the way formulations are held in 5.5 will need to change (SCQ006)." Where the model states it as fact, add "(proposed, SCQ006)".
+- **Classification:** structure
+- **Severity:** should-fix. Issuing this knowingly is a decision someone should take, not a default.
+- **Effort:** wording only for the flag. A structural question (step 5–8) for what the model does on a "no".
+
+### F03 — "Product" is defined as something sold or bought, then widened to things that are neither
+
+- **Where:** 3 REQ001; 4.1 TRM001; 5.5 SBJ001; 1.3.
+- **Quoted text:**
+  - REQ001: "A product is something the organisation sells, something it buys in order to make another product, or both. A logical product only groups other products, and is neither."
+  - TRM001: "Anything the organisation sells, or buys in order to make something it sells. It also covers a part-made good the organisation makes and uses itself, and a logical product that groups variants."
+  - SBJ001: "one of these for each product the business sells, for each ingredient or packaging item it buys to make one, and for each logical product..."
+- **What is wrong:** The opening clause of each definition is contradicted by its own tail. A logical product is by definition neither sold nor bought, and a part-made good made and used in house is neither. TRM001 is "Defined by REQ001", yet REQ001 does not mention part-made goods. SBJ001 leaves part-made goods out of its count of what a Product is.
+- **What a reader takes away:** The reader cannot tell whether an in-house intermediate, such as a dough or a sauce, is a Product record. REQ025, SBJ009 and TRM001 say it is. SBJ001 and REQ001 do not.
+- **Suggested wording:** "A product is anything the organisation sells, buys to make something else, or makes itself to use in something else. A logical product is a grouping of variants and is none of these."
+- **Classification:** factual
+- **Severity:** should-fix
+- **Effort:** a requirement to restate (step 3), then the term and concept definitions (step 8).
+
+### F04 — Authorisation is described as belonging to "a health claim", but the design holds it for more, and the US names are reversed
+
+- **Where:** 1.3 (limits paragraph); 2.5 SCA019; 4.2 DRQ033; 5.6 Kinds of claim; 5.7 ATR099.
+- **Quoted text:**
+  - 1.3: "It holds the authorisation a health claim relies on and does not check it against a register."
+  - DRQ033: "For a health claim, the authorisation it relies on and the statements that must accompany it".
+  - Reduction of disease risk claim (5.6): "It rests on its own authorisation and must say that the disease has several risk factors. The United States calls this a health claim."
+  - Health claim (5.6): "In the United States it is not authorised in advance and FDA is notified of it. The United States calls this a structure/function claim."
+  - ATR099: "The authorisation the claim relies on where one is needed: its entry on the register of authorised claims, the regulation under which FDA authorises it, or the notice given to FDA."
+  - REQ050: "In the United States a claim that a food may reduce the risk of a disease must be authorised by FDA."
+- **What is wrong:** DRQ033, SCA019 and the summary limit authorisation to health claims. SBJ008, ATR099 and the claim-kinds list say it also applies to reduction of disease risk claims, and REQ050 says the US ones need FDA authorisation. The same words, "health claim", mean the EU/UK relationship-to-health claim in the document's list and mean the FDA-authorised claim in US usage. A US regulatory reader will read "health claim must be authorised" as the US meaning, which is the other kind in this design.
+- **What a reader takes away:** The reader concludes either that risk-reduction claims need no authorisation, or that the document has the US names back to front. The reader will not trust the list.
+- **Suggested wording:** DRQ033: "For a health claim or a claim of reduced disease risk, the authorisation it relies on...". Add to 5.6 a three-column key: this document's name, EU/UK name, US name.
+- **Classification:** factual
+- **Severity:** should-fix
+- **Effort:** a requirement to restate (step 3) for DRQ033 and the summary. Wording for the key.
+
+### F05 — The five kinds of claim have too many names
+
+- **Where:** 1.3; 3 REQ048, REQ051; 4.1 TRM017; 5.6 Kinds of claim; 5.7 ATR048; 2.2 SCI013.
+- **Quoted text:**
+  - 1.3: "a nutrition claim, a comparison, a health claim, a claim of lower disease risk or a claim that a substance is absent".
+  - REQ051: "A claim of reduced disease risk".
+  - TRM017: "about what it contains, a comparison, a relationship to health, a lower risk of disease, or the absence of a substance".
+  - SCI013: "nutrition content, comparison, health, reduction of disease risk and absence of a substance".
+  - ATR048: "a content claim, a comparison, a health claim, a reduction of disease risk claim or an absence claim".
+  - 5.6 list: "Nutrition content claim / Comparative claim / Health claim / Reduction of disease risk claim / Absence claim".
+- **What is wrong:** One kind has up to four names ("lower disease risk", "reduced disease risk", "lower risk of disease", "reduction of disease risk claim"). Another has three ("nutrition claim", "content claim", "nutrition content claim"). The wording drifts exactly where F04's naming hazard sits.
+- **What a reader takes away:** The reader cannot be sure that "a claim of lower disease risk" in 1.3 and "reduced disease risk" in REQ051 are the same list value.
+- **Suggested wording:** Use the five list names, exactly, everywhere: nutrition content claim, comparative claim, health claim, reduction of disease risk claim, absence claim.
+- **Classification:** language
+- **Severity:** should-fix
+- **Effort:** wording only, no artefact changes (the artefact wording is in several definitions, so "a definition to rewrite (step 8)" in practice).
+
+### F06 — Gluten and tree nuts are said to be "declared by the food", but the model holds only the group
+
+- **Where:** 3 REQ013; 5.6 Universal allergens, Allergens by market; 5.7 ATR034; 1.4.
+- **Quoted text:**
+  - REQ013: "An allergen is declared by the food it comes from, including when it arrives inside another ingredient."
+  - GB-GLUTEN: "United Kingdom. Declared by the cereal: wheat, including spelt and khorasan, rye, barley and oats."
+  - Tree nuts (universal): "Group. The nuts that grow on trees. Markets differ on which nuts count, so each market's own entry says which."
+  - Universal allergens intro: "You can rely on it to say that the food in one market's allergen list is the same food as in another's."
+  - 1.4: "In the United Kingdom, Cereals containing gluten (GB), which covers the oats and the wheat; in the United States, Wheat (US)."
+- **What is wrong:** ATR034 takes one value from "Allergens by market". For the UK and EU that value is the whole gluten group. The text says it is "declared by the cereal", but nothing structured records which cereal. That can go only in the plain-text Explanation (ATR094). Tree nuts is called a "Group", but unlike the cereals group it has no members listed, so "the same food" can be answered only at group level. The US/EU nut lists differ (coconut, macadamia).
+- **What a reader takes away:** The reader believes a UK entry says "wheat" or "oats". It says "cereals containing gluten". In the 1.4 example the US entry is food-level and the UK entry is group-level, so the same biscuit is more precisely declared in the US than the UK. That is the opposite of what a regulator would expect.
+- **Suggested wording:** GB-GLUTEN: "United Kingdom. Declared as the group of cereals containing gluten; which cereal is given in the explanation." Add one sentence to the Universal allergens intro: "For the cereals and tree nuts it can say only that two entries are the same group."
+- **Classification:** factual (meaning text against structure)
+- **Severity:** should-fix
+- **Effort:** a definition to rewrite (step 8). The group-granularity question is in D06.
+
+### F07 — The description of Product Identity Changes promises facts its attributes do not hold
+
+- **Where:** 5.5 SBJ012; 5.7 Product Identity Changes (ATR062, 063, 064, 100, 101); 1.4.
+- **Quoted text:**
+  - SBJ012: "You can rely on it to say whether the change made a different product or only a new formulation version of the same one, which of the two tests it met where the change was to a recipe, or whether the recipes differ between markets, and why."
+  - "A change is recorded against the product as it was before the change."
+  - Attributes: Made On; Made New Product (yes/no); Reason (long text); Altered Declared Information (yes/no); Customers Expected To Notice (yes/no).
+- **What is wrong:** There is no attribute for "the recipes differ between markets", for a change of net content, size, pack count or a certification mark (REQ052), or for which product resulted. Those facts live only in the free-text Reason. "Made New Product" is a yes/no that does not point at the new product.
+- **What a reader takes away:** The reader believes the design can list, for example, every change that created a new product because recipes differ by market. It cannot, except by reading free text. DRQ006 asks "did this change make a different product", which is met, but the reader will also ask "which one", and the document is silent apart from one pointer in 1.4 to an out-of-scope field (F08).
+- **Suggested wording:** "...which of the two tests it met where the change was to a recipe, and the reason, in words, which also says where the difference was between markets or in net content, size, pack count or certification mark."
+- **Classification:** factual
+- **Severity:** should-fix
+- **Effort:** a definition to rewrite (step 8). Whether to hold the resulting product is D08.
+
+### F08 — "Master record" is used before it is explained, and is not in the model
+
+- **Where:** 1.4 (last table row, Product); 2.3 SCO011; 2.5 SCA021.
+- **Quoted text:**
+  - 1.4: "the original's successor is recorded on its Master record (SCO011)."
+  - SCO011: "It is held on DDA's general record for any item, the Master record, as a Successor field, which must be given when a record has been merged into another or replaced by one."
+  - SCA021: "...the Successor field on the Master record takes one product."
+- **What is wrong:** The worked example is the place the reader learns what happens when a product changes identity. It relies on a Master record that is described nowhere in 1.x, appears in no term in 4.1 and no concept in 5.5, and is explained only inside an out-of-scope row in 2.3. SCO011 also carries a rule ("must be given...") in a row whose heading is "Out of scope".
+- **What a reader takes away:** The reader cannot tell whether the successor is part of this design (the example says it is recorded) or not (the scope table says it is owned elsewhere), and cannot find the field in 5.
+- **Suggested wording:** In 1.4: "The original's successor is recorded on DDA's general record for the product, the Master record. That record is not part of this design (SCO011)." Add "Master record" to 4.1.
+- **Classification:** clarity
+- **Severity:** should-fix
+- **Effort:** wording only, plus one term.
+
+### F09 — The column "Rule the design keeps" does not say which rules the design keeps
+
+- **Where:** 4.2 (introduction and last-but-one column); 2.5 SCA018; 5.5 SBJ005.
+- **Quoted text:**
+  - 4.2: "Some of the rules in the column headed Rule the design keeps are built into the structure... The rest, such as one picture for each side of a product in a period, are rules that the people who keep the data uphold."
+  - SCA018: "...the two are expected to agree; the design does not enforce it."
+  - SBJ005: "...so an allergen the product's declaration leaves off can be seen."
+  - DRQ019: "A product belongs to at most one logical product."
+- **What is wrong:** The column title is a promise. The introduction takes the promise back for an unspecified part of the column, and no row says whether it is built in or left to people. An allergen declaration that "can be seen" to be incomplete is not a rule kept.
+- **What a reader takes away:** The owner confirming DRQ019 or DRQ023 will assume the data cannot go wrong. The data steward and the quality manager will learn only after go-live which rules were never checked.
+- **Suggested wording:** Split the column in two, "Built into the design" and "Kept by the people who maintain the data", or prefix each rule with one of those two labels. Rename the column "Rule".
+- **Classification:** clarity
+- **Severity:** should-fix
+- **Effort:** a structural question (step 5–8). The model has to say which rules are enforced.
+
+### F10 — 2.5 mixes assumptions, rules, boundaries and a status note, with no owner for any of them
+
+- **Where:** 2.5 (introduction, SCA004, SCA017, SCA019, SCA023–SCA026).
+- **Quoted text:**
+  - "Some of these are assumptions that may prove untrue and others are rules the design follows. The owner named for the most closely related requirement confirms each, in the same way as a requirement."
+  - SCA004: "The owners named in section 3 are proposals until they are confirmed (see 2.6)."
+  - SCA023: "Which items a market requires on the pack of a product is stated by the regulatory lead from the published rules..."
+- **What is wrong:** There are 25 rows. The reader cannot tell which "may prove untrue" and which are rules, and so cannot tell what to challenge. The owner is "the most closely related requirement" owner, so each reader must work it out. SCA004 is a status note, not an assumption. Seven rows give the regulatory lead a duty of judgement, and the regulatory lead has not yet confirmed the role.
+- **What a reader takes away:** An accountable owner confirming section 3 does not know that the assumptions are theirs to confirm, and the regulatory lead may not realise that SCA017, SCA019 and SCA023–SCA026 assign them the work.
+- **Suggested wording:** Add two columns: "Kind" (assumption, design rule, boundary) and "Who confirms" (as in 2.6). Move SCA004 into the "In brief" box.
+- **Classification:** structure
+- **Severity:** should-fix
+- **Effort:** a structural question (step 5–8).
+
+### F11 — DDA is described three ways, and the decision the document asks for is not put up front
+
+- **Where:** Opening paragraph; "In brief"; 2.6 SCQ002; 5.2 links.
+- **Quoted text:**
+  - Opening: "...who decide whether this design is recorded in a centralised Data Design Authority as the governed definition the organisation builds and reports on."
+  - In brief: "DDA means the Data Design Authority, the central register where the company's data model is kept".
+  - SCQ002: "Whether this design is recorded in DDA as the governed definition of a consumer goods product. DDA's own review decides the change, and this is the business's agreement that it should be proposed."
+- **What is wrong:** DDA is "an authority" (a body), "a register" (a system) and has "its own review" (a process). Links go to maoperatingsystem.com, so a reader cannot tell whose it is: the client's, the vendor's or a shared one. "The company" and "the organisation" are never identified, and the document reads as a generic CPG reference model but asks named roles to confirm.
+- **What a reader takes away:** The data steward, who answers SCQ002, cannot tell what is being agreed or who holds the register.
+- **Suggested wording:** In brief: "DDA is the Data Design Authority, the register, run by [who], where agreed data models are kept; its review decides whether a proposed change is recorded. What we ask of you is agreement that this design should be proposed to it (SCQ002)." State once at the top whose business the design describes.
+- **Classification:** clarity
+- **Severity:** should-fix
+- **Effort:** wording only.
+
+### F12 — 5.7 does not say which attributes are new, including on an existing DDA concept
+
+- **Where:** 5.7 "Document (SBJ016)"; 5.5 SBJ016; 2.4; 1.3 count table.
+- **Quoted text:**
+  - 5.7: "ATR065 Name ... ATR066 Type ... One of: Kinds of document ... ATR067 Issued On".
+  - 5.5 SBJ016 "In DDA": DMC000000142. "One document. This design uses it for supplier certificates of analysis..."
+  - 2.4: "This design adds to Documents a list of kinds of document, a concept for what a document declares and two relationships..."
+- **What is wrong:** The Document concept already exists. 2.4 lists what the design adds to it and attributes are not on the list, yet 5.7 shows three attributes, one using a new list. Nothing says whether Name and Issued On already exist, or whether Type is new. The 1.3 count table counts concepts, lists and relationships but not attributes, so the reader cannot size the change to DDA.
+- **What a reader takes away:** The reader cannot tell whether the design alters the existing Document concept.
+- **Suggested wording:** Add an "In DDA" marker to each attribute row (as the other tables have), or add: "Attributes of a concept DDA already holds are shown here only where this design adds them." Add an attribute count to the 1.3 table.
+- **Classification:** structure
+- **Severity:** should-fix
+- **Effort:** a structural question (step 5–8).
+
+### F13 — The opening claim that "every part of the design traces back" is not what section 3 later says
+
+- **Where:** Opening paragraph; 3 (introduction); 5.6 Label items.
+- **Quoted text:**
+  - Opening: "Every part of the design traces back to the requirement that made it necessary and to the source that evidences it, so that each statement can be followed in either direction."
+  - Section 3: "REQ053 is the business's own decision and REQ058 is the design's own reading."
+  - Batch number: "It is not one of the twelve the European Union names; it is kept because the business shows it on pack or a market's separate rules require it."
+- **What is wrong:** Two requirements have no authority behind them by the document's own admission. The label-items list is described as "open".
+- **What a reader takes away:** The reader reads the opening and assumes everything in the design is evidenced. They meet the exceptions only later, and the biggest (REQ058) in F02.
+- **Suggested wording:** "Each part of the design traces back to a business requirement and, where one exists, to the source that evidences it. Where a requirement is the design's own reading or the business's own decision, it says so."
+- **Classification:** substance
+- **Severity:** should-fix
+- **Effort:** wording only.
+
+### F14 — A stated limit has no assumption behind it, and one requirement is only half served
+
+- **Where:** 1.3 (limits paragraph); 3 REQ024, REQ025; 5.7 ATR053.
+- **Quoted text:**
+  - 1.3: "It holds a shelf life for each ingredient but does not use it to limit the product's, which stays a judgement for the quality manager."
+  - REQ024: "...limited by whichever is shorter of its safe life and its quality life."
+  - ATR053 "Days": "How many days the product, ingredient or part-made good lasts under the stated storage condition."
+- **What is wrong:** Every other limit in 1.3 has a matching row in 2.5 or 2.3. This one has none, and the quality manager is not asked to accept the judgement. REQ024 distinguishes a safe life from a quality life, and the design holds one number.
+- **What a reader takes away:** The quality manager is told a judgement is theirs without being asked to confirm it.
+- **Suggested wording:** Add an assumption: "Whether the shelf life of a product is limited by that of its shortest-lived ingredient is judged by the quality manager. The design holds each shelf life and does not apply one to the other." Say whether "Days" is the shorter of the two lives.
+- **Classification:** substance
+- **Severity:** minor
+- **Effort:** a requirement to restate (step 3) for one added assumption.
+
+### F15 — "Sugars put in" is a coinage for a term the regulatory reader knows as "added sugars"
+
+- **Where:** 3 REQ055, REQ057; 4.1 TRM016; 5.6 Nutrients (code ADDEDSUGARS).
+- **Quoted text:** "Sugars put in | In the United States, the sugars put into a food during making or packaged as such, within the total sugars."
+- **What is wrong:** The US label term is "added sugars". The document avoids it, but keeps the code ADDEDSUGARS, so the plain name and the code disagree.
+- **What a reader takes away:** The regulatory lead confirming REQ057 looks for "added sugars", and has to work out that "sugars put in" is the same thing.
+- **Suggested wording:** "Added sugars (the US label term): sugars put into the food during making, or packaged as such, within the total sugars."
+- **Classification:** language
+- **Severity:** minor
+- **Effort:** wording only.
+
+### F16 — Some key definitions can only be parsed by a modeller
+
+- **Where:** 5.5 SBJ007, SBJ012; 4.2 DRQ001; 5.7 ATR118.
+- **Quoted text:**
+  - SBJ007: "You can rely on it for what the pack prints and the language it prints it in, kept as text apart from the facts it repeats, such as the allergens or the nutrition values, so that a pack that disagrees with those facts can be seen."
+  - SBJ012: "It is not the new formulation version itself, which is kept with the formulation, and a different product that results is a product of its own."
+  - DRQ001: "The amount of the product that the quantities of a formulation version are stated for".
+- **What a reader takes away:** The reader skims all three and misses that SBJ007 holds the idea (text kept separately so contradictions show) the document leans on in 5.7.
+- **Suggested wording:**
+  - SBJ007: "It holds what the pack actually prints, as text and in its language, separately from the underlying facts, such as allergens and nutrition values, so that a pack that disagrees with them can be spotted."
+  - DRQ001: "The batch size the quantities are stated for, such as 100 kg." If another phrase is preferred, "the amount the recipe makes".
+- **Classification:** language
+- **Severity:** minor
+- **Effort:** a definition to rewrite (step 8).
+
+### F17 — The same three ideas are restated six to ten times, with drift
+
+- **Where:** 1.3; 2.5 SCA018, SCA022, SCA025; 4.1 TRM007, TRM008, TRM009; 5 (model description); 5.5 SBJ022; 5.6 LKP019; 5.7 ATR098.
+- **Quoted text:**
+  - 1.3: "Product is used by every industry, so the facts only a consumer goods product has sit in its consumer goods definition, which says whether a product is the grouping (Logical) or one of the variants that can be sold (Local)."
+  - SCA018: "Product is used by every industry, so the facts only a consumer goods product has are held in its consumer goods definition."
+  - 5 model description: "Product is used across industries, so what only a consumer goods product has..."
+- **What is wrong:** The Logical/Local kind is explained in at least eight places and the REQ058 rule in at least ten. The wording changes ("every industry" / "across industries", "Local... a variant that can be sold" / "sold and counted on its own"). "Can be sold" quietly suggests that some variants cannot.
+- **What a reader takes away:** The reader skims repeats and misses the one place they differ. Each extra restatement is a place the wording can drift.
+- **Suggested wording:** State each idea once, in 1.3 or 4.1, and have the other places say "see 4.1".
+- **Classification:** substance
+- **Severity:** minor
+- **Effort:** wording only, no artefact changes.
+
+### F18 — The allergen-by-market list is 37 near-identical rows where a grid would show the point
+
+- **Where:** 5.6 Allergens by market.
+- **Quoted text:** "**Egg (US)**<br>US-EGG | United States. Declared as egg.<br>*Universal allergen: Egg*" (repeated, with small variations, for 37 values).
+- **What is wrong:** REQ047 is about a comparison across markets. The format hides it. "Declared as egg", "Declared as fish" and similar add nothing. The differences (wheat vs the gluten group, nut lists, sulphites threshold) are buried.
+- **What a reader takes away:** Nothing, because they skim it.
+- **Suggested wording:** Add a grid (rows are the universal foods, columns are US, EU, GB, with the market's own name in each cell). Keep the 37 codes in a compact list.
+- **Classification:** substance
+- **Severity:** minor
+- **Effort:** a structural question (step 5–8), a rendering choice.
+
+### F19 — Filler and boilerplate that the document could lose
+
+- **Where:** 1.1; 1.3 (count sentence and table); 5.1 (introduction); 5.3 ROL013; 5.5 SBJ021.
+- **Quoted text:**
+  - 1.1: "a data advisory practice that helps organisations turn data into measurable business outcomes."
+  - 5.1: "The tables that follow give every area, role, relationship and concept in full: areas in 5.2, roles in 5.3, relationships in 5.4, concepts in 5.5, lists of values in 5.6 and attributes in 5.7."
+  - ROL013: "A product is a Labelled Product while its pack names another party as answerable for it. The pack names who is answerable for it."
+  - SBJ021: "...it is not a document that gives evidence, which is a document."
+  - 1.3: "This design creates seventeen concepts, fourteen roles, nine relationships and fifteen lists of values in DDA..." followed by a table with the same counts.
+- **What is wrong:** Each repeats something already said: the TOC, the 1.2 table, the sentence before. 1.1 is promotional and says nothing about the design.
+- **Suggested wording:** Cut the second sentence of ROL013, "which is a document" from SBJ021, and the repeated route-map in 5.1. Fold the 1.3 count sentence into the table.
+- **Classification:** substance
+- **Severity:** minor
+- **Effort:** wording only.
+
+### F20 — Abbreviations and terms a business reader has to look up
+
+- **Where:** 3 REQ050 (first use of FDA); 5.6 Identifier types (GS1, GTIN code); 3 REQ045 and 5.6 (cross-contact); 3 REQ025 / 4.1 TRM001 (part-made good); 5.6 Label items (QUID code); 5.5/5.6 (Local).
+- **Quoted text:** "must be authorised by FDA"; "allocated to a product under GS1 rules"; "may be present through cross-contact that cannot be avoided"; "a part-made good the organisation makes and uses itself".
+- **What is wrong:** The opening defines only DDA and CPG. FDA, GS1 and cross-contact are not explained anywhere; "part-made good" is used in requirements and 5.5 but is not a term in 4.1.
+- **Suggested wording:** Add one line to "In brief" for FDA and GS1, and add "part-made good" and "cross-contact" to 4.1.
+- **Classification:** language
+- **Severity:** minor
+- **Effort:** wording only, plus two terms.
+
+### F21 — Names drift between "area/domain", "region/wider market", "nation/country", and heading style
+
+- **Where:** 5 (introduction, "How to read this section"); 5.1.2 heading and text; 5.2; 5.6 Wider markets; 5.7 Product Markets, Product Responsible Businesses.
+- **Quoted text:**
+  - 5: "A *domain* is an area of the business the design keeps information about."
+  - 5.2: "An area is what DDA calls a domain".
+  - 5.1.2: heading "Concept Models by Domain"; text "One diagram for each area".
+  - ATR080 "Nation": "The country the product is intended to be sold in".
+  - ATR092 "Country".
+  - ATR079 "Region"; list "Wider markets"; LKP012 "UniversalRegions"; text "wider region".
+- **What is wrong:** Both directions of the domain/area definition appear. The same attribute is called Nation in one concept and Country in the other. A "region of the world" is "Wider markets" in the list. Headings are inconsistent in case ("Concept Models by Domain", "Relationships Between Roles" against "What we need you to confirm").
+- **What a reader takes away:** The reader wonders whether Nation and Country, or region and wider market, are different.
+- **Suggested wording:** Pick "area" (with domain as DDA's word, once), "Country", and "Wider market"; sentence-case all headings.
+- **Classification:** language
+- **Severity:** minor
+- **Effort:** wording only.
+
+### F22 — "Today only" sits beside rows that hold history
+
+- **Where:** 4.2 (introduction, DRQ017, DRQ019, DRQ030).
+- **Quoted text:**
+  - 4.2: "*When* says whether the answer is needed for today only, or as at any date including today."
+  - DRQ017: "The identifiers a product carries, who issued each, and the period each was in use | Which product is this, whatever identifier the retailer or supplier used? | Today only".
+- **What is wrong:** DRQ017 asks the design to keep the period each identifier was in use, and also says "whatever identifier ... used", which implies old identifiers must still resolve. DRQ019 is "Today only", yet REL002 keeps dates. A reader takes "Today only" to mean no history.
+- **Suggested wording:** Rename the column "Answer needed for" and add: "'Today only' means only the current answer is needed. History may still be held." Reconsider DRQ017.
+- **Classification:** clarity
+- **Severity:** minor
+- **Effort:** a requirement to restate (step 3) if DRQ017 changes. Otherwise wording only.
+
+### F23 — The note on roles says dates are kept, and two relationships keep none
+
+- **Where:** 5.3 (introduction); 5.4 REL008, REL009.
+- **Quoted text:**
+  - 5.3: "Something takes on a role when the relationship behind it starts and stops playing it when the relationship ends, and what it did while it played the role remains on record."
+  - REL008 and REL009: "Dates kept | No".
+- **What is wrong:** For the document roles, nothing records when the role began or ended.
+- **What a reader takes away:** The reader believes every role has a history. Declaring Document, Issued Document and Issuing Organisation have none.
+- **Suggested wording:** "...where the relationship keeps its dates (see 5.4)."
+- **Classification:** factual
+- **Severity:** minor
+- **Effort:** wording only.
+
+### F24 — Appendix A overstates what some sources show and treats like sources differently
+
+- **Where:** Appendix A (SRC019, SRC045, SRC070, SRC071, SRC059, SRC063).
+- **Quoted text:**
+  - SRC045 (FAO newsroom story, typed "Industry practice"): "The international rule for when an allergen is stated as possibly present."
+  - SRC019 (a software vendor's blog on batch tracking): "Establishes that a supplier's statement about what it supplied is a document the organisation holds and can point to."
+  - SRC070 organisation: "United States". SRC059: "Legal Information Institute, Cornell Law School (text of the regulation)".
+- **What is wrong:** "Rule" and "establishes" are claimed for a news story and a vendor blog. The honest notes on SRC021 ("as discussed in a practitioner forum") and SRC026 ("not the standard itself") show the standard other rows do not meet. CFR text is attributed to the host in some rows and to "United States" in others.
+- **What a reader takes away:** The reader will assume the weaker sources are regulations.
+- **Suggested wording:** SRC045: "A news article on allergen labelling that mentions precautionary statements." SRC019: "A vendor's guide that shows how batch records are kept; it does not itself set a requirement."
+- **Classification:** language
+- **Severity:** minor
+- **Effort:** wording only.
+
+### F25 — The worked example has loose ends
+
+- **Where:** 1.4.
+- **Quoted text:**
+  - "withdraws the original on 28 February 2027."
+  - "a claim of reduced sugar that names sugars as its nutrient and compares the biscuit with the original, which is the product it is compared with."
+  - "The requirements behind it." (REQ009, REQ052, REQ053 only.)
+- **What is wrong:** The withdrawal date is never used, and the table shows only the new biscuit's records. The claim sentence repeats itself. The example sells in two markets, but REQ058 is not among the requirements behind it. The 1.4 table does not show where "which cereal" is held (F06).
+- **What a reader takes away:** The reader does not see how the end of the original's sale is recorded.
+- **Suggested wording:** "...compares the biscuit with the original." Either drop the 28 February date or add "Product Markets (original): sold until 28 February 2027".
+- **Classification:** clarity
+- **Severity:** minor
+- **Effort:** wording only.
+
+### F26 — Section 3 is hard to use for the people it exists for
+
+- **Where:** 3 (introduction and table); REQ032.
+- **Quoted text:**
+  - "These are the requirements the business is subject to, and the owner named beside each is asked to confirm that it applies. Most can be checked against the source beside them; REQ053 is the business's own decision and REQ058 is the design's own reading."
+  - REQ032: "...and of any loss of a site's certification. The loss of a site's certification is out of scope (SCO014)."
+- **What is wrong:** A requirement that is the design's own reading is not something "the business is subject to". REQ032 states a requirement and withdraws part of it in the same cell. The table is in category order, so IDs run 011, 035, 039, 043, 052, 053, 058, 022. The regulatory lead's 29 requirements are scattered across 53 rows with no list of which they are.
+- **What a reader takes away:** The owner who is asked to answer "for each requirement" has to find their own rows by hand.
+- **Suggested wording:** Add an "Origin" marker (source, business decision, design's reading) to the table. Move the REQ032 carve-out to a note. Add each owner's requirement IDs to the owner summary table.
+- **Classification:** structure
+- **Severity:** minor
+- **Effort:** a structural question (step 5–8) for the owner list. Wording otherwise.
+
+### F27 — The two diagrams do not join up, and the second adds little
+
+- **Where:** 5.1.1; 5.1.2.
+- **Quoted text:**
+  - 5.1.1: "The same product can play several roles at once, which is why its roles share a box."
+  - 5.1.2: "One diagram for each area that has four or more concepts..." (only Products has one).
+- **What is wrong:** Roles share a box because they are in one area, not because one product plays several. The role diagram shows no concepts and the concept diagram shows no roles, so the reader cannot go from "Ingredient" to "Product". 5.1.2 is a star with one hub and fifteen spokes whose one extra fact (Product Markets owns three concepts) is already in 5.5's "Belongs under". The 5.1.1 nine edges do match 5.4.
+- **Suggested wording:** Add to 5.3 a "Held on concept" column. Keep 5.1.2 only if it earns a legend for what "belongs under" means in the Product Markets layer.
+- **Classification:** substance
+- **Severity:** minor
+- **Effort:** a structural question (step 5–8).
 
 ---
+
+## 3. Design observations
+
+These are questions about the model, offered separately, and are not defects in the document.
+
+- **D01 — Does a comparison belong to a claim or to a pair of products?** SBJ008 says "the product a claim compares with is named through the comparison relationship", and REL004 links two products. ATR009 holds one "Difference" for the pair. If a pack makes two comparative claims against the original (for example sugar and salt), where does each difference go?
+- **D02 — Why does a formulation line carry three time mechanisms?** Product Composition keeps link dates ("Dates kept: Yes"), a Formulation Version text (ATR003) and, on the version, "Effective From". The version on a line is a typed copy, not a reference, so "Every line of a formulation carries the one version number it belongs to" depends on typing. What decides which date wins if they disagree?
+- **D03 — Is "market" one thing?** Product Markets uses the Country codes and Wider markets lists. Nutrition values have a free-text Market (ATR117). Allergens carry market in a value prefix and sit under Product, not Product Markets, so an allergen could be declared for a market the product is not sold in, though DRQ007 says "Every pack item belongs to a market the product is sold in".
+- **D04 — Why are some units lists and some text?** LKP009 is "so that kilograms are never mixed up with litres", while ATR108 Value Unit is text ("kilojoules, kilocalories, grams, milligrams or micrograms") and none of those is in the list.
+- **D05 — Is it safe to hold Logical/Local twice?** The role (via REL002) and the kind (ATR098) record the same thing, and SCA018 says they are "expected to agree; the design does not enforce it".
+- **D06 — Should tree nuts and cereals be broken down?** Cereals have members in the universal list but entries select only the group. Tree nuts have no members. See F06.
+- **D07 — Is one number enough for a shelf life?** REQ024 distinguishes safe life and quality life, and REQ025 says a product's shelf life cannot exceed its shortest-lived ingredient's. The design holds "Days" and a date mark type (F01, F14).
+- **D08 — Should the new product be pointed to?** SBJ012 records the change against the old product, and the successor is in an out-of-scope field that takes one product (SCA021). A product replaced by two is "not recorded". Is that acceptable for the very scenario the design is built around?
+- **D09 — How does the design tell a certification "mark that matters to the buyer" from any other certification?** REQ052 makes its change a new product. REQ033 lets certifications lapse or be revoked on the same product. Nothing says which certifications are marks.
+- **D10 — Why does Product have one attribute?** SBJ001 holds only a name. The design covers food and beverage, but nothing records which, nor a category or brand. Net Quantity and its unit are both optional, so a quantity can exist with no unit (ATR019, ATR020).
+- **D11 — Is a single "Suspended On" date enough?** REQ027 says an authorisation may "lapse or be suspended"; a suspension that is lifted cannot be shown (ATR011).
+- **D12 — How does a document attach to the thing it evidences?** Kinds of document include "Certification document" and "Specification sheet", but REL006 Product Certifications has a certificate number and no document link, and REL008 links documents only to ingredients, while SBJ017 speaks of "a product or ingredient".
 
 ## 4. What works
 
-Do not disturb these.
+- The "In brief" box, the 1.2 table and the 1.3 list of questions give a business reader the shape, scope and purpose in about two pages. Do not move or merge them.
+- The in-scope and out-of-scope tables name the owning model for each exclusion, and SCA006 and SCQ003 are candid that some of those models may not exist.
+- The "It is not..." boundary sentences in 5.5 and 5.6 mostly earn their place. They say what a concept is not, which is how a business reader tells two similar concepts apart.
+- The attribute descriptions in 5.7 give worked examples ("such as 100 or 55", "such as chilled or ambient"). Keep them.
+- The 1.4 worked example follows one question through requirements, data requirement and stored facts. It is the strongest teaching device in the document.
+- The diagrams that exist agree with the tables beside them: the nine edges in 5.1.1 match the nine relationships in 5.4, and 5.1.2 matches "Belongs under" in 5.5. No edge lacks a row.
+- The US and EU claim-name differences are called out in 5.6, and SCA014 states the Northern Ireland limitation plainly rather than hiding it.
+- The notes on weak sources (SRC021, SRC026) are the right register for a lite edition.
 
-- **1.3 "What the business can answer"**: six concrete questions in the language of the business. Fix the two that are not supported (F04, F05) and keep the form.
-- **2.3 Out of scope**, with "Owned by another model" against each row. It is the clearest scope statement in the document.
-- **2.5 Assumptions**, for their candour (the Northern Ireland entry, the EU-as-one-market entry, and the "does not check against a register" entries). These are the entries a business owner most needs. Make them easier to find (F07, F09).
-- **Section 4's "Mistakes it must prevent" and "How the design prevents them"**. They state the point of the model in the reader's terms.
-- **5 "How to read this section"**: five short definitions, in plain words. Keep it.
-- **5.4 "How it reads"**: each relationship written as two sentences, one each way. This is the best readable form of the model.
-- **5.6 universal and market allergen lists**, with a universal food above each market's entry, are explained well. REQ047 shows why.
-- **Anchors and cross-references**: requirement, role, relationship and data-requirement links work consistently. I found no broken in-document reference.
-- **Counts that I noticed agree** between 1.3, 5.2 and the tables (roles 14, relationships 9, requirements 46, data requirements 29, sources 56). The allergen counts (nine, fourteen, fourteen) match the lists.
+## 5. Coverage note
 
----
+Every part of the document was read once, in order, before any checklist.
 
-## 5. Coverage
+- **Front matter:** title block, Document details, In brief, Identifiers, Table of Contents. Findings F11, F13, F20.
+- **1 Introduction:** 1.1 About M&A Operating System (F19); 1.2 About the MAOS Practical Data Modelling Approach (F17); 1.3 Summary (F02, F04, F14, F17, F19); 1.4 A worked example (F06, F08, F25).
+- **2 Scope:** 2.1 The business (no finding); 2.2 In scope (F05 via SCI013); 2.3 Out of scope (F08); 2.4 Shared with other models (F12); 2.5 Assumptions and design rules (F10, F17); 2.6 What we need you to confirm (F02, F11).
+- **3 Business Requirements:** F01, F03, F04, F05, F13, F26.
+- **4 Data Requirements:** 4.1 Terms (F03, F15, F20); 4.2 Data requirements (F09, F22).
+- **5 Data Model:** introduction and the proposed model description (F17); 5.1 Diagrams, 5.1.1 Roles Data Model, 5.1.2 Concept Models by Domain (F21, F27); 5.2 Areas (F21); 5.3 Roles (F19, F23); 5.4 Relationships Between Roles (F23); 5.5 Concepts (F03, F06, F07, F16); 5.6 Lists of Values (F01, F04, F05, F06, F15, F18); 5.7 Attributes (F01, F07, F12, F21).
+- **Appendix A — Sources:** F24.
 
-I read all of the document, in order, once through before working through the checks.
+I did not check traceability, conformance or structure mechanically, and the counts I noted in the reading are not a substitute for step 9.
 
-- Title and opening paragraph: read.
-- Version table: read.
-- "In brief": read.
-- Table of Contents: read.
-- 1 Introduction: read.
-- 1.1 About M&A Operating System: read.
-- 1.2 About the MAOS Practical Data Modelling Approach: read (including the Five-Step Process, Steps 1 to 5).
-- 1.3 Summary of Findings: read (summary paragraphs, six questions, count table).
-- 2 Scope: read.
-- 2.1 The business: read.
-- 2.2 In scope: read.
-- 2.3 Out of scope: read.
-- 2.4 Shared with other models: read.
-- 2.5 Assumptions: read.
-- 2.6 Open questions: read.
-- 3 Business Requirements: read (all 46 rows).
-- 4 Data Requirements: read (all 29 rows).
-- 5 Data Model, opening ("How to read this section", "The model" and the quoted description): read.
-- 5.1 Diagrams: read.
-- 5.1.1 Domains Data Model: read.
-- 5.1.2 Roles Data Model: read.
-- 5.1.3 Concept Models by Domain: read (Products, Documents, Legal Entities).
-- 5.2 Subject Domains: read.
-- 5.3 Canonical Roles: read.
-- 5.4 Role–Verb–Role Relationships: read.
-- 5.5 Concepts: read.
-- 5.6 Lookups and Values: read (all lists, from Kinds of document to Units of measure).
-- 5.7 Attributes: read (concept tables and the link tables REL001 to REL008).
-- 6 Outstanding Decisions: read.
-- Appendix A — Sources: read (SRC001 to SRC064 as listed).
+## 6. Count
+
+Blocking 1; should-fix 12; minor 14. Total 27 findings.

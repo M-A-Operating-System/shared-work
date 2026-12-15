@@ -361,7 +361,7 @@
   {
     "id": "REQ026",
     "category": "Shelf life",
-    "statement": "A product carries a date mark — use-by where the food could soon become unsafe, best-before where it only loses quality — and the business labelling it decides which.",
+    "statement": "Where a market requires a date mark, the product carries one: use-by where the food could soon become unsafe, best-before where it only loses quality, and the business labelling it decides which. An ingredient, or a product sold where no date mark is required, may have a shelf life and carry none.",
     "owner": "Regulatory lead",
     "subgroup_id": null,
     "satisfied_by": "model",
