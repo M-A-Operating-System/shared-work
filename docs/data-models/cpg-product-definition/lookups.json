@@ -444,9 +444,9 @@
         "parent_code": null
       },
       {
-        "code": "EU-SUGARSPUTIN",
-        "name": "Sugars put in (EU)",
-        "definition": "European Union. No statement of its own. It decides the 'with sugar(s) and sweetener(s)' statement and whether a pack may claim to have no sugars put in.",
+        "code": "EU-ADDEDSUGARS",
+        "name": "Added sugars (EU)",
+        "definition": "European Union. No statement of its own. It decides the 'with sugar(s) and sweetener(s)' statement and whether a pack may claim to have no added sugars.",
         "parent_lookup": null,
         "parent_code": null
       },
@@ -500,15 +500,15 @@
         "parent_code": null
       },
       {
-        "code": "GB-SUGARSPUTIN",
-        "name": "Sugars put in (GB)",
-        "definition": "United Kingdom. No statement of its own. It decides the 'with sugar(s) and sweetener(s)' statement and whether a pack may claim to have no sugars put in.",
+        "code": "GB-ADDEDSUGARS",
+        "name": "Added sugars (GB)",
+        "definition": "United Kingdom. No statement of its own. It decides the 'with sugar(s) and sweetener(s)' statement and whether a pack may claim to have no added sugars.",
         "parent_lookup": null,
         "parent_code": null
       },
       {
-        "code": "US-SUGARSPUTIN",
-        "name": "Sugars put in (US)",
+        "code": "US-ADDEDSUGARS",
+        "name": "Added sugars (US)",
         "parent_lookup": null,
         "parent_code": null,
         "definition": "United States. Sugars put into the food during making or packaged as such, shown on their own line of the nutrition label. It also decides whether a pack may claim to have none."
@@ -586,7 +586,7 @@
   {
     "id": "LKP003",
     "code": "ProductNutritionValuesNutrientTypes",
-    "definition": "The nutrients and energy that the nutrition declaration of the three markets must show. For the European Union and the United Kingdom: energy, fat, saturates, carbohydrate, sugars, protein and salt. For the United States: calories, total and saturated fat, trans fat, cholesterol, sodium, total carbohydrate, fibre, total sugars and the sugars put in during making, protein, vitamin D, calcium, iron and potassium. A nutrient outside these becomes a value of this list when a market requires it or the business chooses to show it.",
+    "definition": "The nutrients and energy that the nutrition declaration of the three markets must show. For the European Union and the United Kingdom: energy, fat, saturates, carbohydrate, sugars, protein and salt. For the United States: calories, total and saturated fat, trans fat, cholesterol, sodium, total carbohydrate, fibre, total sugars and added sugars, protein, vitamin D, calcium, iron and potassium. A nutrient outside these becomes a value of this list when a market requires it or the business chooses to show it.",
     "scope": "concept",
     "values": [
       {
@@ -646,7 +646,7 @@
       },
       {
         "code": "ADDEDSUGARS",
-        "name": "Sugars put in",
+        "name": "Added sugars",
         "definition": "The sugars put into the food during making, or packaged as such, within the total sugars, which the United States requires. Sugars naturally in the food, such as milk sugar, are not part of it."
       },
       {

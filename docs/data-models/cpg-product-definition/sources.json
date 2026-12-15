@@ -1207,8 +1207,8 @@
       "SCI011"
     ],
     "type": "regulatory",
-    "establishes": "A food may be described as having no sugars put in, without sugars put in or with no sugar put in only if no sugar, and no ingredient that contains sugar such as jam, jelly or concentrated fruit juice, is put in during processing or packaging, the process does not raise the food's sugar above what its ingredients hold, and the food it resembles normally contains sugars put in.",
-    "why_included": "The condition a claim of no sugars put in rests on in the United States.",
+    "establishes": "A food may be described as having no added sugars, without added sugars or no sugar added only if no sugar, and no ingredient that contains sugar such as jam, jelly or concentrated fruit juice, is put in during processing or packaging, the process does not raise the food's sugar above what its ingredients hold, and the food it resembles normally contains added sugars.",
+    "why_included": "The condition a claim of no added sugars rests on in the United States.",
     "status": "active",
     "withdrawn_reason": null,
     "applies": null
@@ -1223,8 +1223,8 @@
       "SCI004"
     ],
     "type": "regulatory",
-    "establishes": "A claim that a food has no sugars put in may be made only where the product contains no sweetening mono- or disaccharides and no other food used for its sweetening properties.",
-    "why_included": "The condition a claim of no sugars put in rests on in the European Union and the United Kingdom.",
+    "establishes": "A claim that a food has no added sugars may be made only where the product contains no sweetening mono- or disaccharides and no other food used for its sweetening properties.",
+    "why_included": "The condition a claim of no added sugars rests on in the European Union and the United Kingdom.",
     "status": "active",
     "withdrawn_reason": null,
     "applies": null

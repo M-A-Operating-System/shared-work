@@ -916,7 +916,7 @@
     "subject_id": "SBJ005",
     "relationship_id": null,
     "code": "ProductAllergensAndSubstancesIsFromIngredient",
-    "definition": "Whether the allergen or substance is carried into the product by one of its ingredients, worked out from what its ingredients carry. For example, a biscuit declares wheat as contained and milk as possibly present because of a shared production line. Its flour carries wheat, so wheat is from an ingredient; no ingredient carries milk, so milk is not. Sugars put in work the same way: a jam in the recipe brings them. This fact is kept in this one place for a product's allergen or substance. It is worked out and never typed in.",
+    "definition": "Whether the allergen or substance is carried into the product by one of its ingredients, worked out from what its ingredients carry. For example, a biscuit declares wheat as contained and milk as possibly present because of a shared production line. Its flour carries wheat, so wheat is from an ingredient; no ingredient carries milk, so milk is not. Added sugars work the same way: a jam in the recipe brings them. This fact is kept in this one place for a product's allergen or substance. It is worked out and never typed in.",
     "datatype": "BOOLEAN",
     "lookup_id": null,
     "nature": "derived",
@@ -3223,7 +3223,7 @@
     "classification": "PUBLIC",
     "dda_action": "create",
     "dda_id": null,
-    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact. The amount of sugars put in is a nutrition value and a different fact.",
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact. The amount of added sugars is a nutrition value and a different fact.",
     "data_requirement_ids": [
       "DRQ034"
     ],
@@ -3233,6 +3233,6 @@
       "SRC070"
     ],
     "status": "withdrawn",
-    "withdrawn_reason": "Sugars put in is held as a value in the list of allergens and substances, like an allergen, and not as a field of its own on the consumer goods definition."
+    "withdrawn_reason": "Added sugars are held as a value in the list of allergens and substances, like an allergen, and not as a field of its own on the consumer goods definition."
   }
 ]

@@ -780,7 +780,7 @@
     "satisfied_by": "model",
     "status": "active",
     "withdrawn_reason": null,
-    "statement": "The nutrients a nutrition declaration must show, and the quantity they are stated for, differ by market. The European Union and the United Kingdom require energy, fat, saturates, carbohydrate, sugars, protein and salt, per 100 g or 100 ml, and allow others. The United States requires calories, total and saturated fat, trans fat, cholesterol, sodium, total carbohydrate, fibre, total sugars and the sugars put in during making, protein, vitamin D, calcium, iron and potassium, per serving.",
+    "statement": "The nutrients a nutrition declaration must show, and the quantity they are stated for, differ by market. The European Union and the United Kingdom require energy, fat, saturates, carbohydrate, sugars, protein and salt, per 100 g or 100 ml, and allow others. The United States requires calories, total and saturated fat, trans fat, cholesterol, sodium, total carbohydrate, fibre, total sugars and added sugars, protein, vitamin D, calcium, iron and potassium, per serving.",
     "source_ids": [
       "SRC069",
       "SRC070",
@@ -809,7 +809,7 @@
     "satisfied_by": "model",
     "status": "active",
     "withdrawn_reason": null,
-    "statement": "In the United States the sugars a food declares as put in are those put in during processing or packaged as such, such as sugar, syrups, honey and juice concentrated beyond its own sugar. Sugars that are naturally in the food, such as milk sugar, are counted in the total sugars only. Some juice concentrate is not counted as sugars put in, according to how the finished product uses it. Where a food holds both natural and put-in sugars, the manufacturer keeps records to verify the amount declared.",
+    "statement": "In the United States the added sugars a food declares are the sugars put in during processing or packaged as such, such as sugar, syrups, honey and juice concentrated beyond its own sugar. Sugars that are naturally in the food, such as milk sugar, are counted in the total sugars only. Some juice concentrate is not counted as added sugars, according to how the finished product uses it. Where a food holds both natural and put-in sugars, the manufacturer keeps records to verify the amount declared.",
     "source_ids": [
       "SRC070"
     ]
@@ -836,7 +836,7 @@
     "satisfied_by": "model",
     "status": "active",
     "withdrawn_reason": null,
-    "statement": "A food may be described as having no sugars put in only where no sugar has been put into it during making or packing and none of its ingredients brings sugar in, such as jam, jelly or concentrated fruit juice. In the United States the food it resembles must normally contain sugars put in. In the European Union and the United Kingdom the test is that it contains no sweetening sugars and no other food used for its sweetening properties.",
+    "statement": "A food may be described as having no added sugars only where no sugar has been put into it during making or packing and none of its ingredients brings sugar in, such as jam, jelly or concentrated fruit juice. In the United States the food it resembles must normally contain added sugars. In the European Union and the United Kingdom the test is that it contains no sweetening sugars and no other food used for its sweetening properties.",
     "source_ids": [
       "SRC075",
       "SRC076",

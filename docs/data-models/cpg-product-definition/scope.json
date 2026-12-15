@@ -249,7 +249,7 @@
     },
     {
       "id": "SCA024",
-      "statement": "Whether the sugars an ingredient brings count as put in, for a given finished product, is judged by the regulatory lead from the United States rule. The same holds for whether a substance reaches the level that needs a statement, such as polyols above a tenth or caffeine above 150 mg/l. The design holds the judgement as an entry for the substance on each product and ingredient, and the declared amount and how it was arrived at, and does not work any of them out."
+      "statement": "Whether the sugars an ingredient brings count as added sugars, for a given finished product, is judged by the regulatory lead from the United States rule. The same holds for whether a substance reaches the level that needs a statement, such as polyols above a tenth or caffeine above 150 mg/l. The design holds the judgement as an entry for the substance on each product and ingredient, and the declared amount and how it was arrived at, and does not work any of them out."
     },
     {
       "id": "SCA025",
@@ -619,7 +619,7 @@
     },
     {
       "id": "TRM016",
-      "term": "Sugars put in",
+      "term": "Added sugars",
       "meaning": "In the United States, the sugars put into a food during making or packaged as such, within the total sugars. Sugars naturally in the food are not part of them. Whether a product or ingredient has any is held as a substance, like an allergen, and how much is a nutrition value.",
       "held_as": [
         "SBJ005",
@@ -772,7 +772,7 @@
     {
       "id": "TRM025",
       "term": "Flagged substance",
-      "meaning": "Something in a food, other than an allergen, whose presence a market asks the pack to flag, such as sugars put in, a sweetener, aspartame, polyols, liquorice, caffeine, plant sterols or a protective gas. A product contains it or only may have it present, and the statement the pack carries follows from it.",
+      "meaning": "Something in a food, other than an allergen, whose presence a market asks the pack to flag, such as added sugars, a sweetener, aspartame, polyols, liquorice, caffeine, plant sterols or a protective gas. A product contains it or only may have it present, and the statement the pack carries follows from it.",
       "held_as": [
         "SBJ005",
         "LKP001",
@@ -786,6 +786,20 @@
       "data_requirements": [
         "DRQ034"
       ]
+    }
+  ],
+  "terms_of_art": [
+    {
+      "term": "added sugars",
+      "reason": "The legal term for sugars put into a food during making, used on the United States nutrition label and in the claim no added sugars."
+    },
+    {
+      "term": "no sugar added",
+      "reason": "One of the claim wordings the United States allows for a food with no added sugars."
+    },
+    {
+      "term": "certification",
+      "reason": "Product certification, and the marks and documents that show it, is subject matter of this design, not a statement about its own approval."
     }
   ]
 }

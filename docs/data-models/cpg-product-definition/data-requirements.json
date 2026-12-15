@@ -222,13 +222,13 @@
     "must_record": [
       "Each nutrition value shown on pack, the amount and unit it is stated for, the unit the value itself is stated in, how it was arrived at, and how far it may vary",
       "For a calculated value, the allowance made for the edible part, for weight change in preparation and for nutrient loss",
-      "For a United States declaration, how much of the sugars were put in, for each product and ingredient",
+      "For a United States declaration, how much of the sugars are added sugars, for each product and ingredient",
       "The market a declaration is made for, where a value is stated for a market"
     ],
     "must_answer": [
       "What are this product's nutrition values, how was each arrived at, and how far may each vary?",
       "Which nutrients has this product declared for each market?",
-      "How much of this product's sugars were put in?"
+      "How much of this product's sugars are added sugars?"
     ],
     "temporality": "as-at",
     "must_prevent": [
@@ -871,17 +871,17 @@
       "REQ061"
     ],
     "must_record": [
-      "Each substance other than an allergen that a market asks to be flagged, such as sugars put in, a sweetener, aspartame, liquorice, caffeine or plant sterols, for each product and ingredient in each market, and whether it is contained or only may be present",
+      "Each substance other than an allergen that a market asks to be flagged, such as added sugars, a sweetener, aspartame, liquorice, caffeine or plant sterols, for each product and ingredient in each market, and whether it is contained or only may be present",
       "For each such substance in a market, the statement the market requires because of it"
     ],
     "must_answer": [
       "Which statements must this pack carry because of what is in it?",
-      "Does this product contain sugars put in, and which of its ingredients bring them?",
-      "May this pack claim that it has no sugars put in?"
+      "Does this product contain added sugars, and which of its ingredients bring them?",
+      "May this pack claim that it has no added sugars?"
     ],
     "temporality": "as-at",
     "must_prevent": [
-      "A claim of no sugars put in on a product that has an ingredient with sugars put in",
+      "A claim of no added sugars on a product that has an ingredient with added sugars",
       "A required statement that differs from one product to another for the same substance in the same market"
     ],
     "status": "active",
