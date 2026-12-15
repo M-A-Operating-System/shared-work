@@ -27,7 +27,7 @@ WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "sev
          18: "eighteen", 19: "nineteen", 20: "twenty", 21: "twenty-one", 22: "twenty-two", 23: "twenty-three", 24: "twenty-four"}
 CAT_ORDER = ["Product", "Identity", "Specification", "Declaration", "Shelf life", "Sourcing", "Governance"]
 LOOKUP_TITLE = {
-    "DocumentTypes": "Kinds of document", "ProductClaimsTypes": "Kinds of claim", "ProductFoodBevAllergens": "Allergens by market", "UniversalAllergens": "Universal allergens", "ProductAllergensPresenceTypes": "Whether an allergen is contained or may be present",
+    "DocumentTypes": "Kinds of document", "ProductClaimsTypes": "Kinds of claim", "ProductFoodBevAllergensAndSubstances": "Allergens and other substances by market", "UniversalAllergens": "Universal allergens", "ProductAllergensAndSubstancesPresenceTypes": "Whether an allergen or substance is contained or may be present",
     "ProductLabelItemsTypes": "Label items", "ProductNutritionValuesBasisTypes": "How a nutrition value was arrived at",
     "ProductNutritionValuesNutrientTypes": "Nutrients", "ProductShelfLivesDateMarkTypes": "Date marks",
     "ProductVariantsDifferenceTypes": "Ways variants differ", "MasterCrossRefTypes": "Identifier types",
@@ -35,7 +35,7 @@ LOOKUP_TITLE = {
     "UniversalLanguageCodes": "Languages", "ProductChannelsTypes": "Sales channels", "ProductImagesSides": "Sides of a product picture",
     "ProductImagesFileTypes": "Picture file types", "ProductCPGDefinitionCPGProductTypes": "Kinds of consumer goods product",
 }
-LOOKUP_ORDER = ["DocumentTypes", "ProductClaimsTypes", "UniversalAllergens", "ProductFoodBevAllergens", "ProductAllergensPresenceTypes", "ProductLabelItemsTypes", "ProductNutritionValuesBasisTypes",
+LOOKUP_ORDER = ["DocumentTypes", "ProductClaimsTypes", "UniversalAllergens", "ProductFoodBevAllergensAndSubstances", "ProductAllergensAndSubstancesPresenceTypes", "ProductLabelItemsTypes", "ProductNutritionValuesBasisTypes",
                 "ProductNutritionValuesNutrientTypes", "ProductShelfLivesDateMarkTypes", "ProductVariantsDifferenceTypes", "ProductCPGDefinitionCPGProductTypes", "MasterCrossRefTypes",
                 "UniversalCountryCodes", "UniversalRegions", "UniversalLanguageCodes", "ProductChannelsTypes", "ProductImagesSides",
                 "ProductImagesFileTypes", "UniversalUnitOfMeasureCodes"]
@@ -261,7 +261,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     for q in ("If a recipe is reformulated to cut sugar by 30%, which products and claims about sugar does that reach?",
               "Why was a change to a product treated as a different product, or as the same one?",
               "A supplier changes what is inside an ingredient. Which products use it, so that their labels can be checked?",
-              "Which allergens does each ingredient of this product carry, and does the declaration in each market include them?",
+              "Which allergens and other flagged substances does each ingredient of this product carry, does the declaration in each market include them, and which statements must the pack carry because of them?",
               "Which suppliers may supply this ingredient today, and which could on a past date?",
               "Which of this ingredient's stated properties did we check, and which did we take on the supplier's word?",
               "Where and through which channels is this product sold, and what must its pack say there?"):
@@ -309,7 +309,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("| [Product Formulation Versions](#sbj003) | Its own formulation: version 1, in force from 1 March 2027. |")
     w("| [Product Composition](#rel001) (relationship) | One line for each ingredient, such as wheat flour, with the quantity used and its unit, and the place of each food ingredient in the declared list. |")
     w("| [Product Nutrition Values](#sbj006) | The new declared sugars value, once for the United Kingdom stated per 100 g and once for the United States stated per 55 g serving, each with the market, how it was arrived at and how far it may vary. |")
-    w("| [Product Allergens](#sbj005) | In the United Kingdom, Cereals containing gluten (GB), which covers the oats and the wheat; in the United States, Wheat (US). |")
+    w("| [Product Allergens And Substances](#sbj005) | In the United Kingdom, Cereals containing gluten (GB), which covers the oats and the wheat; in the United States, Wheat (US). |")
     w("| [Product Markets](#sbj019) | The United Kingdom from 1 March 2027, and the United States from the same day. |")
     w("| [Product Label Items](#sbj007) | The date mark in the United Kingdom, which the market requires, with what the pack prints. In the United States the date mark is not required. |")
     w("| [Product Claims](#sbj008) | In the United Kingdom, a claim of reduced sugar that names sugars as its nutrient and compares the biscuit with the original, which is the product it is compared with. |")

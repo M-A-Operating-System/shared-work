@@ -226,7 +226,7 @@ What the business must keep, the questions it must be able to answer, and the mi
 
 ## 5 Data Model
 
-**How to read this section.** A *domain* is an area of the business the design keeps information about. A *concept* is a group of related facts kept about something in a domain. A *role* is the part something plays, such as an organisation while it supplies goods. A *relationship* links two roles with a verb that reads naturally in both directions. A *list of values* is a controlled set of allowed answers, and a value is put on a list through DDA's change process. An *ingredient* also covers a packaging item that goes into a product. Names follow DDA's naming rules, so a concept called ProductAllergens is the group of facts about a product's allergens.
+**How to read this section.** A *domain* is an area of the business the design keeps information about. A *concept* is a group of related facts kept about something in a domain. A *role* is the part something plays, such as an organisation while it supplies goods. A *relationship* links two roles with a verb that reads naturally in both directions. A *list of values* is a controlled set of allowed answers, and a value is put on a list through DDA's change process. An *ingredient* also covers a packaging item that goes into a product. Names follow DDA's naming rules, so a concept called ProductAllergensAndSubstances is the group of facts about a product's allergens and other flagged substances.
 
 ### 5.1 Diagrams
 

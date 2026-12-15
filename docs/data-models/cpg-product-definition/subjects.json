@@ -119,8 +119,8 @@
   },
   {
     "id": "SBJ005",
-    "code": "ProductAllergens",
-    "definition": "There is one of these for each allergen a product declares in a market, either because it contains the allergen or because the allergen may be present. The allergen is a value from the list for that market, so a product sold in two markets has an entry for each. You can rely on it to say which allergens are declared, whether each is contained or only may be present, how each came to be associated with the product, and whether it is known only because a supplier said so. An ingredient has its own entries, one for each market list it is used under. The business enters them. The design then lists, for any product, the allergens its ingredients carry, so an allergen the product's declaration leaves off can be seen. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model.",
+    "code": "ProductAllergensAndSubstances",
+    "definition": "There is one of these for each allergen, or other substance a market asks to be flagged, that a product declares in a market, either because it contains it or because it may be present. The allergen or substance is a value from the list for that market, so a product sold in two markets has an entry for each. Allergens are the first kind. The others are sugars put in, sweeteners, aspartame, polyols, liquorice, caffeine, plant sterols and the gas a pack is filled with. You can rely on it to say which are declared, whether each is contained or only may be present, how each came to be associated with the product, whether it is known only because a supplier said so, and which statement the market requires because of it, which is held with the value in the list. An ingredient has its own entries, one for each market list it is used under. The business enters them. The design then lists, for any product, what its ingredients carry, so one that the product's declaration leaves off can be seen. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -129,15 +129,16 @@
     "parent_cardinality": "ONE_TO_MANY_OPTIONAL",
     "singled_out_by": "type",
     "independence": null,
-    "distinct_need": "Holds the declared allergens of a product, whether each is contained or may be present, and where each comes from, which no other concept does.",
+    "distinct_need": "Holds the allergens and other flagged substances of a product, whether each is contained or may be present, and where each comes from, which no other concept does.",
     "used_here": null,
     "template_dda_id": null,
     "dda_action": "create",
     "dda_id": null,
-    "reuse_search": "Read every concept under Legal Entities and Documents in DDA, and the root concept of People, and found none that holds the allergens a product declares. No other concept in this model holds it.",
+    "reuse_search": "Read every concept under Legal Entities and Documents in DDA, and the root concept of People, and found none that holds the allergens or flagged substances a product declares. No other concept in this model holds it.",
     "data_requirement_ids": [
       "DRQ008",
-      "DRQ029"
+      "DRQ029",
+      "DRQ034"
     ],
     "evidence_source_ids": [
       "SRC008",
@@ -147,7 +148,10 @@
       "SRC029",
       "SRC043",
       "SRC044",
-      "SRC045"
+      "SRC045",
+      "SRC070",
+      "SRC077",
+      "SRC078"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -617,7 +621,7 @@
   {
     "id": "SBJ022",
     "code": "ProductCPGDefinition",
-    "definition": "There is one of these for each product that has a consumer goods fact to record, such as the name the law requires on its pack, how much its pack contains and whether sugars are put into it; a product of another industry has none. You can rely on it for those facts and for whether the product is a Logical or a Local product, which is recorded only for a product that groups variants or is one. It is not the product's own name and identity, which every industry shares, and it is not what the product is made from, its allergens or its labels, which are kept separately.",
+    "definition": "There is one of these for each product that has a consumer goods fact to record, such as the name the law requires on its pack, how much its pack contains; a product of another industry has none. You can rely on it for those facts and for whether the product is a Logical or a Local product, which is recorded only for a product that groups variants or is one. It is not the product's own name and identity, which every industry shares, and it is not what the product is made from, its allergens or its labels, which are kept separately.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -635,16 +639,13 @@
     "data_requirement_ids": [
       "DRQ032",
       "DRQ019",
-      "DRQ007",
-      "DRQ034"
+      "DRQ007"
     ],
     "evidence_source_ids": [
       "SRC030",
       "SRC001",
       "SRC002",
-      "SRC006",
-      "SRC075",
-      "SRC076"
+      "SRC006"
     ],
     "status": "active",
     "withdrawn_reason": null

@@ -842,5 +842,31 @@
       "SRC076",
       "SRC070"
     ]
+  },
+  {
+    "id": "REQ060",
+    "category": "Declaration",
+    "owner": "Regulatory lead",
+    "subgroup_id": null,
+    "satisfied_by": "model",
+    "status": "active",
+    "withdrawn_reason": null,
+    "statement": "In the European Union and the United Kingdom a food carries a statement because of what is in it: 'with sweetener(s)' beside its name where it holds a sweetener, and 'with sugar(s) and sweetener(s)' where sugars are put in as well; a statement that it is a source of phenylalanine where it holds aspartame; a warning of laxative effects where more than a tenth of it is polyols; 'contains liquorice', with a stronger warning at higher levels; a caffeine warning for drinks above 150 mg/l and for other food with caffeine put in for a physiological purpose; a statement, an amount and warnings where plant sterols or stanols are put in; and 'packaged in a protective atmosphere' where a packaging gas is used.",
+    "source_ids": [
+      "SRC077"
+    ]
+  },
+  {
+    "id": "REQ061",
+    "category": "Declaration",
+    "owner": "Regulatory lead",
+    "subgroup_id": null,
+    "satisfied_by": "model",
+    "status": "active",
+    "withdrawn_reason": null,
+    "statement": "In the United States a food that holds aspartame must carry the statement 'Phenylketonurics: contains phenylalanine', in bold type on a contrasting background, on the front of the pack or its information panel.",
+    "source_ids": [
+      "SRC078"
+    ]
   }
 ]

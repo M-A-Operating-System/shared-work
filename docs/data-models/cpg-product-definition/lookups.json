@@ -131,8 +131,8 @@
   },
   {
     "id": "LKP001",
-    "code": "ProductFoodBevAllergens",
-    "definition": "The food allergens a product must declare, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for the United Kingdom, Northern Ireland included, so the same food appears once for each market. Each value is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The United States list has nine allergens, the European Union list fourteen and the United Kingdom list fourteen.",
+    "code": "ProductFoodBevAllergensAndSubstances",
+    "definition": "The allergens a product must declare, and the other substances whose presence a market asks the pack to flag, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for the United Kingdom, Northern Ireland included, so the same one appears once for each market. Each allergen is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. A substance that is not an allergen carries in its definition the statement the market requires because it is present. The United States list has nine allergens and two substances, the European Union list fourteen allergens and eight substances, and the United Kingdom list fourteen allergens and eight substances.",
     "scope": "concept",
     "values": [
       {
@@ -393,16 +393,143 @@
         "definition": "United Kingdom. Declared when present at more than 10 mg/kg or 10 mg/L.",
         "parent_lookup": "LKP017",
         "parent_code": "SULPHITES"
+      },
+      {
+        "code": "EU-SWEETENER",
+        "name": "Sweetener (EU)",
+        "definition": "European Union. Food that holds a sweetener carries 'with sweetener(s)' next to its name, and 'with sugar(s) and sweetener(s)' where sugars are put in as well.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "EU-ASPARTAME",
+        "name": "Aspartame (EU)",
+        "definition": "European Union. Food that holds aspartame or an aspartame-acesulfame salt says 'contains aspartame (a source of phenylalanine)' where it is named only by its E number, or 'contains a source of phenylalanine' where it is named.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "EU-POLYOLS",
+        "name": "Polyols over a tenth (EU)",
+        "definition": "European Union. Food with more than 10% polyols put in says 'excessive consumption may produce laxative effects'.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "EU-LIQUORICE",
+        "name": "Liquorice (EU)",
+        "definition": "European Union. Confectionery or drinks holding glycyrrhizinic acid or its ammonium salt at 100 mg/kg or 10 mg/l or more say 'contains liquorice', and at higher levels add a warning for people with high blood pressure.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "EU-CAFFEINE",
+        "name": "Caffeine (EU)",
+        "definition": "European Union. Drinks above 150 mg/l say 'high caffeine content' and that they are not recommended for children or pregnant or breast-feeding women, with the caffeine in mg per 100 ml. Other food with caffeine put in for a physiological purpose says 'contains caffeine' with a similar warning and the amount.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "EU-PLANTSTEROL",
+        "name": "Plant sterols or stanols (EU)",
+        "definition": "European Union. Food with plant sterols, sterol esters, stanols or stanol esters put in says so next to its name, gives the amount in its list of ingredients, and carries warnings for people who do not need to control cholesterol, people on cholesterol-lowering medicine, pregnant or breast-feeding women and children under five, and a limit of 3 g a day.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "EU-PROTECTIVEGAS",
+        "name": "Protective gas (EU)",
+        "definition": "European Union. Food packaged in certain gases says 'packaged in a protective atmosphere'.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "EU-SUGARSPUTIN",
+        "name": "Sugars put in (EU)",
+        "definition": "European Union. No statement of its own. It decides the 'with sugar(s) and sweetener(s)' statement and whether a pack may claim to have no sugars put in.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "GB-SWEETENER",
+        "name": "Sweetener (GB)",
+        "definition": "United Kingdom. Food that holds a sweetener carries 'with sweetener(s)' next to its name, and 'with sugar(s) and sweetener(s)' where sugars are put in as well.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "GB-ASPARTAME",
+        "name": "Aspartame (GB)",
+        "definition": "United Kingdom. Food that holds aspartame or an aspartame-acesulfame salt says 'contains aspartame (a source of phenylalanine)' where it is named only by its E number, or 'contains a source of phenylalanine' where it is named.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "GB-POLYOLS",
+        "name": "Polyols over a tenth (GB)",
+        "definition": "United Kingdom. Food with more than 10% polyols put in says 'excessive consumption may produce laxative effects'.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "GB-LIQUORICE",
+        "name": "Liquorice (GB)",
+        "definition": "United Kingdom. Confectionery or drinks holding glycyrrhizinic acid or its ammonium salt at 100 mg/kg or 10 mg/l or more say 'contains liquorice', and at higher levels add a warning for people with high blood pressure.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "GB-CAFFEINE",
+        "name": "Caffeine (GB)",
+        "definition": "United Kingdom. Drinks above 150 mg/l say 'high caffeine content' and that they are not recommended for children or pregnant or breast-feeding women, with the caffeine in mg per 100 ml. Other food with caffeine put in for a physiological purpose says 'contains caffeine' with a similar warning and the amount.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "GB-PLANTSTEROL",
+        "name": "Plant sterols or stanols (GB)",
+        "definition": "United Kingdom. Food with plant sterols, sterol esters, stanols or stanol esters put in says so next to its name, gives the amount in its list of ingredients, and carries warnings for people who do not need to control cholesterol, people on cholesterol-lowering medicine, pregnant or breast-feeding women and children under five, and a limit of 3 g a day.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "GB-PROTECTIVEGAS",
+        "name": "Protective gas (GB)",
+        "definition": "United Kingdom. Food packaged in certain gases says 'packaged in a protective atmosphere'.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "GB-SUGARSPUTIN",
+        "name": "Sugars put in (GB)",
+        "definition": "United Kingdom. No statement of its own. It decides the 'with sugar(s) and sweetener(s)' statement and whether a pack may claim to have no sugars put in.",
+        "parent_lookup": null,
+        "parent_code": null
+      },
+      {
+        "code": "US-SUGARSPUTIN",
+        "name": "Sugars put in (US)",
+        "parent_lookup": null,
+        "parent_code": null,
+        "definition": "United States. Sugars put into the food during making or packaged as such, shown on their own line of the nutrition label. It also decides whether a pack may claim to have none."
+      },
+      {
+        "code": "US-ASPARTAME",
+        "name": "Aspartame (US)",
+        "parent_lookup": null,
+        "parent_code": null,
+        "definition": "United States. Food that holds aspartame says 'Phenylketonurics: contains phenylalanine', in bold type on a contrasting background, on the principal display panel or the information panel."
       }
     ],
     "dda_action": "create",
     "dda_id": null,
-    "reuse_search": "Read all 67 lookup types in DDA; none governs food allergens. No other list in this model does.",
+    "reuse_search": "Read all 67 lookup types in DDA; none governs food allergens or the substances a pack is asked to flag. No other list in this model does.",
     "used_here": null,
     "data_requirement_ids": [
       "DRQ008",
       "DRQ024",
-      "DRQ031"
+      "DRQ031",
+      "DRQ034"
     ],
     "evidence_source_ids": [
       "SRC008",
@@ -411,7 +538,12 @@
       "SRC028",
       "SRC029",
       "SRC039",
-      "SRC043"
+      "SRC043",
+      "SRC070",
+      "SRC075",
+      "SRC076",
+      "SRC077",
+      "SRC078"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -1123,20 +1255,20 @@
   },
   {
     "id": "LKP018",
-    "code": "ProductAllergensPresenceTypes",
-    "definition": "Whether a product contains an allergen, because the allergen is in what the product is made from, or only may be present through cross-contact. You can rely on it to separate an allergen the food is made with from an allergen that could be present without being an ingredient. It is not the reason, which is the explanation held with the allergen.",
+    "code": "ProductAllergensAndSubstancesPresenceTypes",
+    "definition": "Whether a product contains an allergen or substance, because it is in what the product is made from, or only may be present through cross-contact. You can rely on it to separate one the food is made with from one that could be present without being an ingredient. It is not the reason, which is the explanation held with the entry.",
     "scope": "concept",
     "values": [
       {
         "code": "CONTAINS",
         "name": "Contains",
-        "definition": "The allergen is in the product by design, as an ingredient or in an ingredient, and is declared by the food it comes from.",
+        "definition": "The allergen or substance is in the product by design, as an ingredient or in an ingredient, and is declared by what it is.",
         "parent_code": null
       },
       {
         "code": "MAY-CONTAIN",
         "name": "May contain",
-        "definition": "The allergen is not an ingredient but could be present through cross-contact that cannot be avoided. The explanation held with it says how.",
+        "definition": "The allergen or substance is not an ingredient but could be present through cross-contact that cannot be avoided. The explanation held with it says how.",
         "parent_code": null
       }
     ],

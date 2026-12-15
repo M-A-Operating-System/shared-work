@@ -1228,5 +1228,37 @@
     "status": "active",
     "withdrawn_reason": null,
     "applies": null
+  },
+  {
+    "id": "SRC077",
+    "title": "Regulation (EU) No 1169/2011, Annex III: foods that need further particulars on the label",
+    "organisation": "European Union and United Kingdom (retained law)",
+    "url": "https://www.legislation.gov.uk/eur/2011/1169/annex/III",
+    "retrieved": "2026-12-15",
+    "scope_ids": [
+      "SCI004"
+    ],
+    "type": "regulatory",
+    "establishes": "Six kinds of food need further particulars on the label: those packaged in certain gases; those with sweeteners, aspartame or more than 10% polyols; those with glycyrrhizinic acid (liquorice); drinks and foods with caffeine; those with plant sterols or stanols put in; and frozen meat and fish, which show the date of freezing. Each has a statement that depends on what is in the food.",
+    "why_included": "The statements a pack carries because of what is in the food, in the European Union and the United Kingdom.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": null
+  },
+  {
+    "id": "SRC078",
+    "title": "21 CFR 172.804: aspartame",
+    "organisation": "United States",
+    "url": "https://www.law.cornell.edu/cfr/text/21/172.804",
+    "retrieved": "2026-12-15",
+    "scope_ids": [
+      "SCI004"
+    ],
+    "type": "regulatory",
+    "establishes": "A food that holds aspartame must carry the statement 'Phenylketonurics: contains phenylalanine', prominently, in bold type on a contrasting background, on the principal display panel or the information panel.",
+    "why_included": "The statement a pack carries because of what is in the food, in the United States.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": null
   }
 ]
