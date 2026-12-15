@@ -107,7 +107,7 @@ for a in attrs:
                 if isinstance(v, str) and "The groupings and the versions" in v:
                     a[k] = v.replace("The groupings and the versions", "The groupings and the variants")
 TEMPLATE: dict[str, Any] = {k: v for k, v in a63.items() if k not in ("id", "code", "definition", "evidence_source_ids")}
-attrs.append({**TEMPLATE, "id": "ATR100", "code": "ProductIdentityChangesChangedDeclaredInformation",
+attrs.append({**TEMPLATE, "id": "ATR100", "code": "ProductIdentityChangesAlteredDeclaredInformation",
               "definition": "Whether the change altered what the law requires the pack to declare, such as the ingredients, the allergens or the nutrition. It is the first of the two tests for a recipe change and is not the decision itself, which is recorded separately. This fact is kept in this one place for a change to a product.",
               "evidence_source_ids": ["SRC065", "SRC066", "SRC001"], "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact."})
 attrs.append({**TEMPLATE, "id": "ATR101", "code": "ProductIdentityChangesCustomersExpectedToNotice",

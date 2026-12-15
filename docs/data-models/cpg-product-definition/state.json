@@ -115,18 +115,18 @@
     },
     {
       "id": "SCN007",
-      "question": "Is everything this market requires on this pack present, and what does each item say?",
+      "question": "What does each market require this pack to show, is everything it requires present, and what does each item say?",
       "data_requirement_ids": [
         "DRQ007"
       ],
       "kind": "designed",
       "as_at": "as-at",
       "path": [
-        "REL007",
+        "SBJ019",
         "SBJ007",
-        "SBJ022",
-        "ATR018",
-        "ATR019"
+        "ATR045",
+        "ATR105",
+        "ATR047"
       ],
       "result": "pass",
       "reason": ""
@@ -208,10 +208,9 @@
       "kind": "designed",
       "as_at": "as-at",
       "path": [
-        "ATR014",
+        "ATR102",
         "SBJ004",
         "SBJ017",
-        "REL008",
         "REL009",
         "ATR065"
       ],
@@ -361,7 +360,7 @@
         "REL005",
         "REL008",
         "SBJ017",
-        "ATR014"
+        "ATR102"
       ],
       "result": "accepted-limit",
       "reason": "The formulation stops at anything bought in finished. What it contains is what the supplier declares, recorded with who declared it and whether the organisation checked it."
@@ -696,6 +695,42 @@
         "ATR100",
         "ATR101",
         "ATR064"
+      ],
+      "result": "pass",
+      "reason": ""
+    },
+    {
+      "id": "SCN046",
+      "question": "Which nutrients must this market's declaration show, and what amount is each value stated for?",
+      "data_requirement_ids": [
+        "DRQ009"
+      ],
+      "kind": "designed",
+      "as_at": "as-at",
+      "path": [
+        "SBJ006",
+        "ATR037",
+        "ATR038",
+        "ATR103",
+        "ATR104"
+      ],
+      "result": "pass",
+      "reason": ""
+    },
+    {
+      "id": "SCN047",
+      "question": "Which claims say a product is free of something, and what does each rest on?",
+      "data_requirement_ids": [
+        "DRQ033"
+      ],
+      "kind": "designed",
+      "as_at": "as-at",
+      "path": [
+        "SBJ019",
+        "SBJ008",
+        "ATR048",
+        "ATR050",
+        "ATR051"
       ],
       "result": "pass",
       "reason": ""

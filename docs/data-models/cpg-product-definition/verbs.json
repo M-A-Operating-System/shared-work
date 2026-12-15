@@ -119,7 +119,7 @@
     ],
     "status": "active",
     "withdrawn_reason": null,
-    "definition": "A product is compared with another for as long as a claim on its pack rests on that comparison, such as lower in sugar than another. This is the comparison behind a claim. While it holds, the other product, or an average of leading brands, is the reference the claim is measured against. A product may be compared with several references and a reference may be used by several products. What the claim is compared against and the difference between the two belong to the comparison and are kept here. It does not hold the wording of the claim or the values it rests on, which belong to the product. To tell it apart from other arrangements between two products, ask whether the claim would stop being true if the other product changed."
+    "definition": "A product is compared with another for as long as a claim on its pack rests on that comparison, such as lower in sugar than another. This is the comparison behind a claim. While it holds, the other product is the reference the claim is measured against. A claim measured against a range of foods has no such link and says so in its basis. A product may be compared with several references and a reference may be used by several products. What the claim is compared against and the difference between the two belong to the comparison and are kept here. It does not hold the wording of the claim or the values it rests on, which belong to the product. To tell it apart from other arrangements between two products, ask whether the claim would stop being true if the other product changed."
   },
   {
     "id": "REL005",
@@ -237,7 +237,7 @@
     ],
     "status": "active",
     "withdrawn_reason": null,
-    "definition": "A document declares properties of a product when it states them, as a supplier's certificate of analysis does. This is how a statement from outside is tied to the thing it describes. While it holds, the properties the document states count as declared by someone else. A document may declare properties of several products and a product may be declared by several documents. Whether the organisation checked what the document states belongs to the arrangement and is kept here. It carries no start and end dates of its own. It does not say who issued the document, which is the issuing arrangement, and it does not hold the properties themselves. To tell it apart from other arrangements between a document and something else, ask whether the document says something about the product."
+    "definition": "A document declares properties of a product when it states them, as a supplier's certificate of analysis does. This is how a statement from outside is tied to the thing it describes. While it holds, the properties the document states count as declared by someone else. A document may declare properties of several products and a product may be declared by several documents. Whether the organisation checked each statement is kept with the statement. It carries no start and end dates of its own. It does not say who issued the document, which is the issuing arrangement, and it does not hold the properties themselves. To tell it apart from other arrangements between a document and something else, ask whether the document says something about the product."
   },
   {
     "id": "REL009",

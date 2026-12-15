@@ -247,7 +247,7 @@
   {
     "id": "REQ018",
     "category": "Declaration",
-    "statement": "A claim that compares a product with others requires a named comparator and a defined difference, and the comparison is made within the same category of foods, taking account of a range of foods of that category.",
+    "statement": "A claim that compares a product with others states the difference, and the comparison is made with foods of the same category, taking account of a range of foods of that category. The comparison may be with one named product or with a range of foods.",
     "owner": "Regulatory lead",
     "subgroup_id": null,
     "satisfied_by": "model",
@@ -429,7 +429,7 @@
   {
     "id": "REQ031",
     "category": "Sourcing",
-    "statement": "A supplier states what it has supplied, and the organisation may or may not check that statement.",
+    "statement": "A supplier states properties of what it has supplied, and the organisation may or may not check each statement.",
     "owner": "Quality manager",
     "subgroup_id": null,
     "satisfied_by": "model",
@@ -672,13 +672,15 @@
   {
     "id": "REQ048",
     "category": "Declaration",
-    "statement": "In law a claim is one of three kinds: about the nutrition of the food, about a relationship between the food and health, or about reducing the risk of a disease. A comparison with another food is a nutrition claim that must name what it is compared with, so the design keeps it as a kind of its own. The kind decides what the claim must meet.",
+    "statement": "In law a claim is one of three kinds: about the nutrition of the food, about a relationship between the food and health, or about reducing the risk of a disease. Two more kinds are kept apart because each has conditions of its own: a comparison with another food, which must state the difference, and a statement that the food is free of a substance, which must meet a stated limit. The kind decides what the claim must meet.",
     "owner": "Regulatory lead",
     "subgroup_id": null,
     "satisfied_by": "model",
     "source_ids": [
       "SRC050",
-      "SRC053"
+      "SRC053",
+      "SRC073",
+      "SRC074"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -752,6 +754,50 @@
     "source_ids": [
       "SRC065",
       "SRC068"
+    ]
+  },
+  {
+    "id": "REQ054",
+    "category": "Declaration",
+    "owner": "Regulatory lead",
+    "subgroup_id": null,
+    "satisfied_by": "model",
+    "status": "active",
+    "withdrawn_reason": null,
+    "statement": "The items a pre-packed food must show on its pack are set for each market and are not the same in each. The European Union names twelve, including a date mark, storage conditions and a nutrition declaration. The United States names, among others, the identity of the food, its ingredients, the business, the net quantity and the nutrition facts, and requires a date mark only for infant formula.",
+    "source_ids": [
+      "SRC046",
+      "SRC071",
+      "SRC072"
+    ]
+  },
+  {
+    "id": "REQ055",
+    "category": "Declaration",
+    "owner": "Regulatory lead",
+    "subgroup_id": null,
+    "satisfied_by": "model",
+    "status": "active",
+    "withdrawn_reason": null,
+    "statement": "The nutrients a nutrition declaration must show, and the quantity they are stated for, differ by market. The European Union and the United Kingdom require energy, fat, saturates, carbohydrate, sugars, protein and salt, per 100 g or 100 ml, and allow others. The United States requires calories, total and saturated fat, trans fat, cholesterol, sodium, total carbohydrate, fibre, total sugars and the sugars put in during making, protein, vitamin D, calcium, iron and potassium, per serving.",
+    "source_ids": [
+      "SRC069",
+      "SRC070",
+      "SRC005"
+    ]
+  },
+  {
+    "id": "REQ056",
+    "category": "Declaration",
+    "owner": "Regulatory lead",
+    "subgroup_id": null,
+    "satisfied_by": "model",
+    "status": "active",
+    "withdrawn_reason": null,
+    "statement": "A claim that a food is free of a substance may be made only where the food meets the limit the market sets. For gluten the limit is no more than 20 mg/kg of gluten in the European Union, the United Kingdom and the United States.",
+    "source_ids": [
+      "SRC073",
+      "SRC074"
     ]
   }
 ]

@@ -237,7 +237,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     head = head.replace("what goes into it, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The full",
                         "what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The full")
     head = re.sub(r"- \[Appendix B[^\n]*\n", "", head)
-    head = head.replace("  - [5.6 Lookups and Values](#56-lookups-and-values)\n", "  - [5.6 Lookups and Values](#56-lookups-and-values)\n  - [5.7 Attributes](#57-attributes)\n")
+    head = head.replace("  - [5.6 Lists of Values](#56-lists-of-values)\n", "  - [5.6 Lists of Values](#56-lists-of-values)\n  - [5.7 Attributes](#57-attributes)\n")
     head = re.sub(r"  - \[Where the principles and the requirements could not be reconciled\][^\n]*\n", "", head)
     w(head.rstrip("\n"))
     w("")
@@ -284,6 +284,33 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
 
     # ---- 2 scope
+    # ---- 1.4 worked example
+    w("### 1.4 A worked example")
+    w("")
+    w("The example follows one question from the business, through the requirements and data requirement behind it, to the facts the design keeps. The product and the values are an illustration, and are not data held by the design.")
+    w("")
+    sc_id = next(s for s in state["scenarios"] if s["question"].startswith("Why was this change treated"))
+    drq6 = next(d for d in drqs if d["id"] == "DRQ006")
+    w(f"**The question.** {sc_id['question']} A company reduces the sugar in its oat biscuit by 30%.")
+    w("")
+    w("**The requirements behind it.** " + " ".join(f"{req_by[i]['statement']} ({link(i)})" for i in ("REQ009", "REQ052", "REQ053") if i in req_by))
+    w("")
+    w(f"**The data requirement.** {link('DRQ006')} says the design must keep, for each change to a product, whether it altered what the pack must declare, whether customers were expected to notice, and the reason.")
+    w("")
+    w("**What the design then holds for the oat biscuit, a 200 g pack sold in the United Kingdom and the United States.**")
+    w("")
+    w("| Concept | What is kept for the example |")
+    w("|---|---|")
+    w(f"| [Product]({'#sbj001'}) | The oat biscuit, 200 g pack, a variant of the logical product Oat Biscuit. |")
+    w("| [Product Composition](#rel001) | One line for each ingredient, such as wheat flour, with the quantity used and its unit, and the place of each food ingredient in the declared list. |")
+    w("| [Product Formulation Versions](#sbj003) | The recipe in force from 1 March 2027. |")
+    w("| [Product Allergens](#sbj005) | Wheat, which the product contains, named in the United Kingdom list and in the United States list. |")
+    w("| [Product Markets](#sbj019) | The United Kingdom from 1 March 2027, and the United States from the same day. |")
+    w("| [Product Label Items](#sbj007) | The date mark in the United Kingdom, which the market requires, with what the pack prints. In the United States the date mark is not required. |")
+    w("| [Product Claims](#sbj008) | In the United Kingdom, a claim that the biscuit is a source of fibre, with the condition it rests on. |")
+    w("| [Product Identity Changes](#sbj012) | The sugar reduction. It altered the declared nutrition and customers were expected to notice, so it made a different product, and the reason is recorded. A small change to the salt that altered neither would instead be a new version of the same product's formulation. |")
+    w("")
+
     w("## 2 Scope")
     w("")
     w("### 2.1 The business")
@@ -322,13 +349,13 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     for i in scope["assumptions"]:
         w(f"| {i['id']} | {i['statement']} |")
     w("")
-    w("### 2.6 Open questions")
+    w("### 2.6 What we need you to confirm")
     w("")
     if scope["questions_unanswered"]:
-        w("| ID | Question |")
-        w("|---|---|")
+        w("| ID | What we need you to confirm | Who confirms |")
+        w("|---|---|---|")
         for i in scope["questions_unanswered"]:
-            w(f"| {i['id']} | {i['note']} |")
+            w(f"| {i['id']} | {i['note']} | {i['owner']} |")
     else:
         w("None.")
     w("")
@@ -337,6 +364,15 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("## 3 Business Requirements")
     w("")
     w("These are the requirements the business is subject to, and the owner named beside each is asked to confirm that it applies. Each can be checked against the source beside it. Which rules apply to a product depends on the market it is sold in (assumption SCA008).")
+    w("")
+    by_owner: dict[str, dict[str, int]] = {}
+    for q in reqs:
+        by_owner.setdefault(q["owner"], {})
+        by_owner[q["owner"]][q["category"]] = by_owner[q["owner"]].get(q["category"], 0) + 1
+    w("| Who confirms | Requirements | Of which |")
+    w("|---|---|---|")
+    for o in sorted(by_owner):
+        w(f"| {o} | {sum(by_owner[o].values())} | " + ", ".join(f"{c} {n}" for c, n in sorted(by_owner[o].items(), key=lambda x: (CAT_ORDER.index(x[0]) if x[0] in CAT_ORDER else 99))) + " |")
     w("")
     w("| ID | Category | Business requirement | Proposed owner | Sources |")
     w("|---|---|---|---|---|")
@@ -376,24 +412,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("The diagrams come first, as a map of the model. The tables that follow give every area, role, relationship and concept in full: areas in 5.2, roles in 5.3, relationships in 5.4, concepts in 5.5, lists of values in 5.6 and attributes in 5.7.")
     w("")
-    w("#### 5.1.1 Domains Data Model")
-    w("")
-    w("One box for each area of the business. Each arrow is one relationship, labelled with the role at each end and the verb between them. An arrow that returns to its own box is a relationship between two things of the same kind.")
-    w("")
-    w("```mermaid")
-    w("flowchart LR")
-    order = [d for d in doms]
-    for d in order:
-        anc = sb_by[d["anchor_subject_id"]]
-        w(f'  {d["id"]}("{plain(anc["code"])}<br>{dname(d["id"]).upper()}")')
-    for r in verbs:
-        w(f'  {r["source_domain_id"]} -->|"{role_by[r["source_role_id"]]["name"]} → {r["forward_verb"]} → {role_by[r["target_role_id"]]["name"]}"| {r["destination_domain_id"]}')
-    w("  classDef indda fill:#1f3a5f,stroke:#0d1f33,stroke-width:2px,color:#fff")
-    w("  classDef prop fill:#3d2b56,stroke:#241733,stroke-width:2px,color:#fff,stroke-dasharray:5 3")
-    w("  class " + ",".join(d["id"] for d in order) + " indda")
-    w("```")
-    w("")
-    w("#### 5.1.2 Roles Data Model")
+    w("#### 5.1.1 Roles Data Model")
     w("")
     w("One diagram of every role. Each box is an area of the business, and holds the roles that area plays. An arrow joins the two roles of a relationship, labelled with its verb, and runs between boxes wherever the two roles belong to different areas. The same product can play several roles at once, which is why its roles share a box.")
     w("")
@@ -411,9 +430,9 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
         w(f'  {r["source_role_id"]} -->|{r["forward_verb"]}| {r["target_role_id"]}')
     w("```")
     w("")
-    w("#### 5.1.3 Concept Models by Domain")
+    w("#### 5.1.2 Concept Models by Domain")
     w("")
-    w("One diagram per area: its main concept and the concepts beneath it, each arrow saying how many of the lower concept the upper one may have. Only the concepts this design uses are shown.")
+    w("One diagram per area: its main concept and the concepts beneath it. An arrow means the upper concept may have many of the lower one, or none, unless the arrow says otherwise. Only the concepts this design uses are shown.")
     w("")
     for d in doms:
         ss = [s for s in subjects if s["domain_id"] == d["id"]]
@@ -424,17 +443,20 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
         w("```mermaid")
         w("flowchart LR")
         for s in ss:
-            w(f'  {s["id"]}("{plain(s["code"])}<br>{dname(d["id"]).upper()}")')
+            w(f'  {s["id"]}("{plain(s["code"])}")')
         for s in ss:
             if s["parent_id"]:
-                w(f'  {s["parent_id"]} -->|"{CARD[s["parent_cardinality"]]}"| {s["id"]}')
+                lab = "" if s["parent_cardinality"] == "ONE_TO_MANY_OPTIONAL" else f'|"{CARD[s["parent_cardinality"]]}"|'
+                w(f'  {s["parent_id"]} -->{lab} {s["id"]}')
         w("```")
         w("")
 
     # 5.2 domains
-    w("### 5.2 Subject Domains")
+    w("### 5.2 Areas")
     w("")
-    w("| Domain | In DDA | Main concept | What it covers | Roles | Concepts |")
+    w("An area is what DDA calls a domain: a group of things the business keeps facts about.")
+    w("")
+    w("| Area | In DDA | Main concept | What it covers | Roles | Concepts |")
     w("|---|---|---|---|---|---|")
     for d in doms:
         nr = len([r for r in roles if d["id"] in r["played_by_domain_ids"]])
@@ -445,7 +467,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # 5.3 roles
     w("### 5.3 Canonical Roles")
     w("")
-    w("A role describes what something is while it is in a relationship. The same product can play several roles at once. Where a definition says a role is not another role, it means the two are different things, not that one product cannot play both. Each definition ends by saying when the role stops; what a product or organisation was remains on record.")
+    w("A role describes what something is while it is in a relationship. The same product can play several roles at once, so where a definition says a role is separate from another, the two are different things and one product can be both. Something takes on a role when the relationship behind it starts and stops playing it when the relationship ends, and what it did while it played the role remains on record.")
     w("")
     w("| Area | Role | What it means | Requirements |")
     w("|---|---|---|---|")
@@ -457,7 +479,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # 5.4 relationships
     w("### 5.4 Role–Verb–Role Relationships")
     w("")
-    w("Each relationship reads as two sentences, one in each direction. *How many* says how many on one side can link to the other. *Dates kept* says whether each link records when it starts and stops; those dates belong to the link and are not listed among its attributes in 5.7.")
+    w("Each relationship reads as two sentences, one in each direction. *How many* says how many on one side can link to the other. *Dates kept* says whether each link records when it starts and stops; those dates belong to the link and are not listed among its attributes in 5.7. The name under each ID is the link's own name, used in 5.6 and 5.7 where a link holds a list or facts.")
     w("")
     w("| ID | How it reads | How many | Dates kept | Why it is needed | In DDA |")
     w("|---|---|---|---|---|---|")
@@ -476,7 +498,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
         a2 = article(t["name"]).capitalize()
         inv_obj = rl(s, True) if inv_obj_plural else f"{article(s['name'])} {rl(s, False)}"
         read = f"{a1} {rl(s, False)} {r['forward_verb']} {fwd_obj}.<br>{a2} {rl(t, False)} {r['inverse_verb']} {inv_obj}."
-        w(f"| {anchor(r['id'])}{r['id']} | {read} | {REL_CARD[card]} | {'Yes' if r['dates'] else 'No'} | {' · '.join(link(i) for i in r['data_requirement_ids'])} | {dda_link('relationships', r['dda_id'])} |")
+        w(f"| {anchor(r['id'])}{r['id']}<br>**{plain(r['code'])}** | {read} | {REL_CARD[card]} | {'Yes' if r['dates'] else 'No'} | {' · '.join(link(i) for i in r['data_requirement_ids'])} | {dda_link('relationships', r['dda_id'])} |")
     w("")
 
     # 5.5 concepts
@@ -503,9 +525,9 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
 
     # 5.6 lookups
-    w("### 5.6 Lookups and Values")
+    w("### 5.6 Lists of Values")
     w("")
-    w("Each list is a fixed set of allowed answers, so the same thing is always described the same way. Where a list is used by a relationship rather than a concept, the name beside it is that relationship's own group of facts, such as Product Composition for the lines of a formulation.")
+    w("Each list is a fixed set of allowed answers, so the same thing is always described the same way. Where a list is used by a relationship rather than a concept, the name beside it is the name of that relationship in 5.4, such as Product Composition for the lines of a formulation.")
     w("")
     lk_by = {l["code"]: l for l in lookups}
     rel_by = {r["id"]: r for r in verbs}
@@ -608,21 +630,6 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
             defn = re.sub(r" This fact is kept in this one place for [^.]*\.", "", a['definition'])
             w(f"| <a id=\"{a['id'].lower()}\"></a>{a['id']}<br>**{plain(short)}**<br>{a['code']} | {defn} | {kind} | {'Yes' if a['mandatory'] else 'No'} | {' · '.join(link(i) for i in a['data_requirement_ids'])} |")
         w("")
-
-    # 6 decisions
-    w("## 6 Outstanding Decisions")
-    w("")
-    open_decisions = [d for d in state["decisions"] if d["status"] == "open"]
-    if open_decisions:
-        w("Design choices that remain open.")
-        w("")
-        w("| ID | Decision | Options |")
-        w("|---|---|---|")
-        for d in open_decisions:
-            w(f"| {d['id']} | {d['question']} | {' · '.join(d['options'])} |")
-    else:
-        w("No design choice remains open.")
-    w("")
 
     # Appendix A
     w("## Appendix A — Sources")

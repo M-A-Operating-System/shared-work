@@ -55,7 +55,7 @@
     },
     {
       "id": "SCI013",
-      "statement": "The kinds of claim a pack can make, nutrition content, comparison, health and reduction of disease risk, and the authorisation a health claim relies on"
+      "statement": "The kinds of claim a pack can make, nutrition content, comparison, health, reduction of disease risk and absence of a substance, and the authorisation a health claim relies on"
     }
   ],
   "out_of_scope": [
@@ -200,7 +200,7 @@
     },
     {
       "id": "SCA017",
-      "statement": "Whether a claim still meets its condition is judged by the person responsible for the claim, from the nutrition values the claim names. The condition is held as wording, and the design does not evaluate it."
+      "statement": "Whether a claim still meets its condition is judged by the person responsible for the claim, from the nutrition values the claim names. The condition is held as wording, and the design does not evaluate it. The same holds for a claim that a food is free of a substance, which is judged against the allergens and ingredients of the product."
     },
     {
       "id": "SCA018",
@@ -220,10 +220,35 @@
     },
     {
       "id": "SCA022",
-      "statement": "The quantities of what goes into a product are held here and only here. A batch made by the manufacturing model refers to a product, and the formulation it was made to is the version of that product's formulation in force on the date the batch was made. What a batch actually used is held by the manufacturing model, not here. Where a product's formulation differs by market, the batch does not say which market's version it was made to."
+      "statement": "The quantities of what goes into a product are held here and only here. A batch made by the manufacturing model refers to a product, and the formulation it was made to is the version of that product's formulation in force on the date the batch was made. What a batch actually used is held by the manufacturing model, not here. Where a recipe differs by market, each recipe belongs to its own product, so the product a batch refers to settles which recipe it was made to."
+    },
+    {
+      "id": "SCA023",
+      "statement": "Which items a market requires on the pack of a product is stated by the person responsible from the published rules, and the design records that answer for each product and market. It does not evaluate the rules or judge whether what a pack prints is correct."
     }
   ],
-  "questions_unanswered": [],
+  "questions_unanswered": [
+    {
+      "id": "SCQ002",
+      "note": "Whether this design is recorded in DDA as the governed definition of a consumer goods product. DDA's own review decides the change, and this is the business's agreement that it should be proposed.",
+      "owner": "Data steward"
+    },
+    {
+      "id": "SCQ003",
+      "note": "Whether the commercial and digital marketing models named in section 2.3 exist, and whether they own what this design leaves out (assumption SCA006).",
+      "owner": "Data steward"
+    },
+    {
+      "id": "SCQ004",
+      "note": "Which register authorises a health claim in Northern Ireland. The reference is held whichever register it is (assumption SCA019).",
+      "owner": "Regulatory lead"
+    },
+    {
+      "id": "SCQ005",
+      "note": "Whether a pack rule that differs for Northern Ireland alone needs an entry of its own, now that Northern Ireland is held within the United Kingdom (assumption SCA014).",
+      "owner": "Regulatory lead"
+    }
+  ],
   "candidate_dda_domains": [
     "DMD000000012",
     "DMD000000016"

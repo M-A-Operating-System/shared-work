@@ -1092,5 +1092,101 @@
     "status": "active",
     "withdrawn_reason": null,
     "applies": "Global GS1 rules"
+  },
+  {
+    "id": "SRC069",
+    "title": "Regulation (EU) No 1169/2011, Articles 30 to 33: the nutrition declaration",
+    "organisation": "European Union and United Kingdom (retained law)",
+    "url": "https://www.legislation.gov.uk/eur/2011/1169/chapter/IV/section/3/data.html",
+    "retrieved": "2026-12-15",
+    "scope_ids": [
+      "SCI011"
+    ],
+    "type": "regulatory",
+    "establishes": "The nutrition declaration must show the energy value and the amounts of fat, saturates, carbohydrate, sugars, protein and salt. It may be supplemented with mono-unsaturates, polyunsaturates, polyols, starch, fibre and certain vitamins and minerals. Values are expressed per 100 g or per 100 ml, and may also be given per portion.",
+    "why_included": "The nutrients and the quantity they are stated for in the European Union and the United Kingdom.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": null
+  },
+  {
+    "id": "SRC070",
+    "title": "21 CFR 101.9: nutrition labeling of food",
+    "organisation": "United States",
+    "url": "https://www.law.cornell.edu/cfr/text/21/101.9",
+    "retrieved": "2026-12-15",
+    "scope_ids": [
+      "SCI011"
+    ],
+    "type": "regulatory",
+    "establishes": "The Nutrition Facts label must show calories, total fat, saturated fat, trans fat, cholesterol, sodium, total carbohydrate, dietary fibre, total sugars, added sugars, protein, vitamin D, calcium, iron and potassium, per serving. Other nutrients are voluntary, and per 100 g or 100 ml is an optional extra column.",
+    "why_included": "The nutrients and the quantity they are stated for in the United States.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": null
+  },
+  {
+    "id": "SRC071",
+    "title": "21 CFR Part 101, Subpart A: general provisions of food labeling",
+    "organisation": "United States",
+    "url": "https://www.law.cornell.edu/cfr/text/21/part-101/subpart-A",
+    "retrieved": "2026-12-15",
+    "scope_ids": [
+      "SCI011"
+    ],
+    "type": "regulatory",
+    "establishes": "Names the label statements the United States requires on a packaged food: identity of the food (101.3), designation of ingredients (101.4), name and place of business (101.5), net quantity of contents (101.7) and nutrition labeling (101.9).",
+    "why_included": "The items a pack must show in the United States.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": null
+  },
+  {
+    "id": "SRC072",
+    "title": "Working with the food industry to reduce confusion over date labels",
+    "organisation": "United States Food and Drug Administration",
+    "url": "https://www.fda.gov/news-events/fda-voices-perspectives-fda-leadership-and-experts/working-food-industry-reduce-confusion-over-date-labels/",
+    "retrieved": "2026-12-15",
+    "scope_ids": [
+      "SCI011"
+    ],
+    "type": "regulatory",
+    "establishes": "Date labels are not required by federal regulations, with one exception: infant formula must carry a use-by date.",
+    "why_included": "That a date mark is not among the items the United States requires on a pack, so the items differ by market.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": null
+  },
+  {
+    "id": "SRC073",
+    "title": "Commission Implementing Regulation (EU) No 828/2014: requirements for the provision of information on the absence or reduced presence of gluten in food",
+    "organisation": "European Union and United Kingdom (retained law)",
+    "url": "https://www.legislation.gov.uk/eur/2014/828/data.html",
+    "retrieved": "2026-12-15",
+    "scope_ids": [
+      "SCI011"
+    ],
+    "type": "regulatory",
+    "establishes": "A food may be described as gluten-free only if it contains no more than 20 mg/kg of gluten as sold to the final consumer, and as very low gluten at no more than 100 mg/kg.",
+    "why_included": "The condition an absence claim rests on in the European Union and the United Kingdom.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": null
+  },
+  {
+    "id": "SRC074",
+    "title": "Questions and answers: gluten-free food labeling final rule",
+    "organisation": "United States Food and Drug Administration",
+    "url": "https://www.fda.gov/food/allergens/questions-and-answers-gluten-free-food-labeling-final-rule",
+    "retrieved": "2026-12-15",
+    "scope_ids": [
+      "SCI011"
+    ],
+    "type": "regulatory",
+    "establishes": "A gluten-free claim must meet 21 CFR 101.91: the food contains no gluten-containing grain, or nothing derived from one that has not been processed to remove gluten, and any unavoidable gluten is under 20 ppm. The claim is voluntary.",
+    "why_included": "The condition an absence claim rests on in the United States.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": null
   }
 ]

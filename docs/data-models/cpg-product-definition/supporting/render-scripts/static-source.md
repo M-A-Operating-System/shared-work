@@ -8,11 +8,11 @@ This **Data Model Design Document** by **M&A Operating System** provides a singl
 |---|---|
 | Domain | CPG - Product Definition |
 | Document date | 17 November 2026 |
-| Method version | 31.5 |
+| Prepared by | M&A Operating System |
 
-**In brief.** This version is built from published sources alone: the owner named beside each requirement is proposed, and has not yet confirmed it. The questions the design answers and the counts are in section 1.3. In this document, DDA means the Data Design Authority, the central register where the company's data model is kept.
+**In brief.** This version is built from published sources alone: the owner named beside each requirement is proposed, and has not yet confirmed it. The questions the design answers and the counts are in section 1.3. In this document, DDA means the Data Design Authority, the central register where the company's data model is kept. This is the lite edition. The full edition adds the source validation, the findings on what DDA already holds, the conformance of the design to DDA's standards, the exceptions and the data dictionary, and is available on request.
 
-**Identifiers.** REQ is a business requirement, DRQ a data requirement, SCI, SCO, SCS, SCA and SCQ an item in scope, out of scope, shared, an assumption and an open question, DOM an area (domain), ROL a role, REL a relationship, SBJ a concept, LKP a list of values, ATR an attribute and SRC a source. Identifiers are not reused, so a gap in a sequence is an item the design does not hold.
+**Identifiers.** REQ is a business requirement, DRQ a data requirement, SCI, SCO, SCS, SCA and SCQ an item in scope, out of scope, shared, an assumption and an open question, DOM an area (domain), ROL a role, REL a relationship, SBJ a concept (DDA's prefix, from "subject"), LKP a list of values, ATR an attribute and SRC a source. Identifiers are not reused, so a gap in a sequence is an item the design does not hold.
 
 ## Table of Contents
 
@@ -20,26 +20,25 @@ This **Data Model Design Document** by **M&A Operating System** provides a singl
   - [1.1 About M&A Operating System](#11-about-ma-operating-system)
   - [1.2 About the MAOS Practical Data Modelling Approach](#12-about-the-maos-practical-data-modelling-approach)
   - [1.3 Summary of Findings](#13-summary-of-findings)
+  - [1.4 A worked example](#14-a-worked-example)
 - [2 Scope](#2-scope)
   - [2.1 The business](#21-the-business)
   - [2.2 In scope](#22-in-scope)
   - [2.3 Out of scope](#23-out-of-scope)
   - [2.4 Shared with other models](#24-shared-with-other-models)
   - [2.5 Assumptions](#25-assumptions)
-  - [2.6 Open questions](#26-open-questions)
+  - [2.6 What we need you to confirm](#26-what-we-need-you-to-confirm)
 - [3 Business Requirements](#3-business-requirements)
 - [4 Data Requirements](#4-data-requirements)
 - [5 Data Model](#5-data-model)
   - [5.1 Diagrams](#51-diagrams)
-    - [5.1.1 Domains Data Model](#511-domains-data-model)
-    - [5.1.2 Roles Data Model](#512-roles-data-model)
-    - [5.1.3 Concept Models by Domain](#513-concept-models-by-domain)
-  - [5.2 Subject Domains](#52-subject-domains)
+    - [5.1.1 Roles Data Model](#511-roles-data-model)
+    - [5.1.2 Concept Models by Domain](#512-concept-models-by-domain)
+  - [5.2 Areas](#52-areas)
   - [5.3 Canonical Roles](#53-canonical-roles)
   - [5.4 Role–Verb–Role Relationships](#54-roleverbrole-relationships)
   - [5.5 Concepts](#55-concepts)
-  - [5.6 Lookups and Values](#56-lookups-and-values)
-- [6 Outstanding Decisions](#6-outstanding-decisions)
+  - [5.6 Lists of Values](#56-lists-of-values)
 - [Appendix A — Sources](#appendix-a--sources)
 - [Appendix B — Data Modelling Principles](#appendix-b--data-modelling-principles)
   - [Where the principles and the requirements could not be reconciled](#where-the-principles-and-the-requirements-could-not-be-reconciled)
@@ -48,75 +47,21 @@ This **Data Model Design Document** by **M&A Operating System** provides a singl
 
 ### 1.1 About M&A Operating System
 
-#### M&A Operating System — AI & Data Advisory Practice
-
-**M&A Operating System (MAOS) helps organizations turn data into measurable business outcomes.**
-
-Our **AI & Data Advisory Practice** works with senior business, data, analytics, and technology leaders to improve how their organizations use information to grow revenue, understand customers, make better decisions, reduce operating cost, manage risk, and enable analytics and AI.
-
-Most organizations do not lack data. They struggle to turn the data they already have into information the business can consistently trust and use. Customer information is fragmented, reports disagree, data is repeatedly copied and transformed, and business definitions vary across teams. Analytics and AI initiatives then inherit the same problems.
-
-We start with the business outcome and work backwards to the information, architecture, governance, operating model, and technology changes required to achieve it. That may mean improving customer identity to support segmentation and personalization, creating more reliable management information, simplifying complex data flows, or establishing the trusted business context required for AI.
-
-Our work typically includes:
-
-- Improving customer identity, segmentation, personalization, and revenue-growth capabilities
-- Solving complex data management and data content design issues for Legal Entity, Beneficial Owner, People, Securities, Product Definition and transactional data
-- Creating more consistent, timely, and trusted information for reporting, analytics, forecasting, and decision-making
-- Designing and maintaining business-aligned data models for operational, analytical, and AI needs
-- Resolving data quality, reliability, and performance issues caused by complex data flows, fragmented connectivity, duplication, and uncontrolled data propagation
-- Establishing trusted views of customers, legal entities, products, accounts, agreements, and other critical business subjects
-- Simplifying data architectures and reducing unnecessary movement, duplication, and technology complexity
-- Establishing practical data governance, ownership, and AI readiness aligned to business priorities
-
-Our goal is not simply to modernize data technology. It is to make information work better for the business.
-
-**The value of a data program should ultimately be measured by what the business can do better because of it.**
-
-#### Find Out More
-
-To learn more about how M&A Operating System can help your organization turn data into measurable business outcomes, visit [maoperatingsystem.com](https://www.maoperatingsystem.com).
-
-For a direct conversation about your data, analytics, or AI priorities, contact [cdao-advisory@maoperatingsystem.com](mailto:cdao-advisory@maoperatingsystem.com).
+M&A Operating System (MAOS) is a data advisory practice that helps organisations turn data into measurable business outcomes. It designs business-aligned data models and the governance around them. To learn more, visit [maoperatingsystem.com](https://www.maoperatingsystem.com) or write to [cdao-advisory@maoperatingsystem.com](mailto:cdao-advisory@maoperatingsystem.com).
 
 ### 1.2 About the MAOS Practical Data Modelling Approach
 
-#### About the M&A Operating System Practical Data Modelling Approach
+The approach turns business requirements into data requirements and then into a logical data model, in plain English, so that each part of the design can be followed back to the requirement that made it necessary and the source behind that requirement. It has five parts. The table says where each appears in this document.
 
-The **M&A Operating System Practical Data Modelling Approach** is our proprietary, business-led methodology for translating business outcomes and challenges into data requirements and approved logical data models.
+| Part | What it does | Where in this document |
+|---|---|---|
+| Business requirements | States what the business needs. In this version they are drawn from published sources, and the owner named beside each requirement is proposed. | Section 3 and Appendix A |
+| Areas and roles | Groups what the business keeps facts about into areas, and names the part each plays in a relationship. | 5.2 and 5.3 |
+| Relationships | Expresses how they relate, as business verbs. | 5.4 |
+| Lifecycle | Says when a role is taken on or ends, and keeps what varies over time with dates. There is no separate lifecycle model. | The note at the head of 5.3, the dates kept in 5.4 and assumption SCA005 |
+| Logical data model | Sets out the concepts, the lists of values and the attributes. | 5.5, 5.6 and 5.7 |
 
-We engage business stakeholders and data-consuming groups to understand what they expect data services to make possible. Their needs are captured as plain-English business requirements, then translated through a controlled, traceable sequence of analysis and design activities. The methodology deliberately avoids overly technical terminology and modelling techniques, presenting the information in a business-readable, plain-English form. The resulting data modelling document follows the same sequence, allowing business stakeholders and data practitioners to understand, challenge, and approve the design.
-
-#### The Five-Step Process
-
-##### Step 1 — Gather and Approve Business Requirements
-
-We identify the outcomes stakeholders expect, the challenges they need to solve, and the business activities that data services must support. These are documented as plain-English requirements and approved as the scope and source of knowledge for the design.
-
-##### Step 2 — Identify Actors, Objects, and Roles
-
-Using **Subject-Based Data Modelling**, we identify the actors, roles, and objects in the business lifecycle and map them to domains representing the immutable subjects of the data. Domains describe the enduring people, organizations, things, places, and other subjects the business needs to understand—not the specific reason they appear in a single process.
-
-Actors and objects are aligned to their underlying mastered subjects. Roles describe the capacity in which a subject participates in a relationship, process, or context. The same subject can perform several roles without being modelled repeatedly.
-
-##### Step 3 — Identify Relationships
-
-We identify the relationships between actors and objects and express them as clear business verbs—such as owns, manages, supplies, purchases, or is party to. This makes their meaning understandable and reviewable by business and data stakeholders.
-
-##### Step 4 — Identify Lifecycle Events
-
-We identify the events that actors, roles, and objects pass through as they live their natural lives and interact within business processes. These events include when an object is created, changed, activated, transferred, or retired; a subject assumes or ceases a role; or a relationship is established, modified, or ended. This determines what data must be captured at each stage.
-
-##### Step 5 — Design Logical Data Models
-
-The approved requirements, subjects, roles, relationships, and lifecycle events form the logical data model, documented through four connected components:
-
-- **Data Domains** — governed groupings representing the immutable subjects of the data
-- **Data Concepts** — the unique logical elements that make up the data known and recorded about each subject
-- **Data Relationships** — the business connections between concepts, including the roles they perform
-- **Data Attributes** — the individual data elements that describe each concept or relationship
-
-Each component remains traceable to the requirement that established its need. The completed document provides the shared record business stakeholders and data practitioners use to review and approve the data requirements and model design.
+Because the requirements here come from published sources and not from the business's own stakeholders, the owners named in section 3 are asked to confirm that each applies.
 
 ### 1.3 Summary of Findings
 

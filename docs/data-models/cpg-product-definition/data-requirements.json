@@ -152,14 +152,15 @@
       "REQ012",
       "REQ020",
       "REQ041",
-      "REQ042"
+      "REQ042",
+      "REQ054"
     ],
     "must_record": [
-      "Every item that must appear on pack for a product in a market, and what it says",
+      "Every item that a market requires, or a product carries, on the pack for a product in that market, whether the market requires it, the provision it comes from, and what the pack says",
       "The business named on the pack as answerable for the product"
     ],
     "must_answer": [
-      "Is everything this market requires on this pack present, and what does each item say?"
+      "What does each market require this pack to show, is everything it requires present, and what does each item say?"
     ],
     "temporality": "as-at",
     "must_prevent": [
@@ -211,14 +212,16 @@
     "business_requirement_ids": [
       "REQ014",
       "REQ015",
-      "REQ016"
+      "REQ016",
+      "REQ055"
     ],
     "must_record": [
-      "Each nutrition value shown on pack, how it was arrived at, and how far it may vary",
+      "Each nutrition value shown on pack, the amount and unit it is stated for, how it was arrived at, and how far it may vary",
       "For a calculated value, the allowance made for the edible part, for weight change in preparation and for nutrient loss"
     ],
     "must_answer": [
-      "What are this product's nutrition values, how was each arrived at, and how far may each vary?"
+      "What are this product's nutrition values, how was each arrived at, and how far may each vary?",
+      "Which nutrients must this market's declaration show?"
     ],
     "temporality": "as-at",
     "must_prevent": [
@@ -242,7 +245,8 @@
     "business_requirement_ids": [
       "REQ017",
       "REQ018",
-      "REQ019"
+      "REQ019",
+      "REQ056"
     ],
     "must_record": [
       "Each claim made, the market it is made in, the nutrient and condition it rests on, and the product it is compared with where it compares"
@@ -293,7 +297,7 @@
       "REQ032"
     ],
     "must_record": [
-      "What a supplier's document says about what it supplied, who issued it and when, and whether the organisation checked it"
+      "What a supplier's document says about what it supplied, who issued it and when, and for each statement whether the organisation checked it"
     ],
     "must_answer": [
       "Which of this ingredient's stated properties did we check, and which did we take on the supplier's word?",
@@ -306,13 +310,13 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Every supplier statement must say whether the organisation checked it."
+      "Every statement a supplier makes must say whether the organisation checked it."
     ],
     "prevent_resolution": [
       {
         "must_prevent_index": 0,
         "expressed_by": "mandatory-attribute",
-        "artefact_id": "ATR014"
+        "artefact_id": "ATR102"
       }
     ]
   },
@@ -834,10 +838,11 @@
       "REQ048",
       "REQ049",
       "REQ050",
-      "REQ051"
+      "REQ051",
+      "REQ056"
     ],
     "must_record": [
-      "The kind of each claim: nutrition content, comparison, health or reduction of disease risk",
+      "The kind of each claim: nutrition content, comparison, health, reduction of disease risk or absence of a substance",
       "For a health claim, the authorisation it relies on and the statements that must accompany it"
     ],
     "must_answer": [

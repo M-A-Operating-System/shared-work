@@ -4,7 +4,7 @@
     "subject_id": null,
     "relationship_id": "REL001",
     "code": "ProductCompositionQuantityUsed",
-    "definition": "How much of the ingredient is used to make one of the product, by weight, as weighed at the time of use. This fact is kept in this one place for a formulation line.",
+    "definition": "How much of the ingredient or packaging item is used to make one of the product, in the unit given beside it, as measured at the time of use. This fact is kept in this one place for a formulation line.",
     "datatype": "FLOAT",
     "lookup_id": null,
     "nature": "observed",
@@ -85,16 +85,14 @@
     "subject_id": null,
     "relationship_id": "REL001",
     "code": "ProductCompositionDeclarationOrder",
-    "definition": "Where the ingredient falls in the declared list for the product, worked out from the quantities used, heaviest first. This fact is kept in this one place for a formulation line. It is worked out from the facts it names and is never typed in.",
+    "definition": "Where a food ingredient falls in the declared list for the product, heaviest first. A packaging item has no place in the list. This fact is kept in this one place for a formulation line. It is worked out from the quantities used where they are weights, and stated by the organisation where they are not.",
     "datatype": "INTEGER",
     "lookup_id": null,
-    "nature": "derived",
-    "derived_from": [
-      "ATR001"
-    ],
+    "nature": "observed",
+    "derived_from": [],
     "temporality": "as-at",
-    "mandatory": true,
-    "critical": true,
+    "mandatory": false,
+    "critical": false,
     "classification": "PUBLIC",
     "dda_action": "create",
     "dda_id": null,
@@ -192,7 +190,7 @@
     "subject_id": null,
     "relationship_id": "REL004",
     "code": "ProductClaimComparatorsBasis",
-    "definition": "What the claim is compared against: a named product, the average of leading brands, or a food composition database. The basis also says the category of foods the comparison is made within and the range of foods taken into account. This fact is kept in this one place for a comparison.",
+    "definition": "What the claim is compared against: the named product, or the range of foods taken into account, such as the average of leading brands. The basis also says the category of foods the comparison is made within. This fact is kept in this one place for a comparison.",
     "datatype": "TEXT",
     "lookup_id": null,
     "nature": "observed",
@@ -373,8 +371,8 @@
       "SRC026",
       "SRC019"
     ],
-    "status": "active",
-    "withdrawn_reason": null
+    "status": "withdrawn",
+    "withdrawn_reason": "Whether the organisation checked a statement is a fact about each statement, not about the document as a whole, so it is held on the statement as ATR102."
   },
   {
     "id": "ATR015",
@@ -988,7 +986,9 @@
       "DRQ009"
     ],
     "evidence_source_ids": [
-      "SRC005"
+      "SRC005",
+      "SRC069",
+      "SRC070"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -998,7 +998,7 @@
     "subject_id": "SBJ006",
     "relationship_id": null,
     "code": "ProductNutritionValuesValue",
-    "definition": "The declared value, per the reference quantity stated on the pack, in the unit for that nutrient. This fact is kept in this one place for a nutrition value.",
+    "definition": "The declared value, for the amount and unit stated beside it, in the unit for that nutrient. This fact is kept in this one place for a nutrition value.",
     "datatype": "FLOAT",
     "lookup_id": null,
     "nature": "observed",
@@ -1015,7 +1015,9 @@
       "DRQ010"
     ],
     "evidence_source_ids": [
-      "SRC005"
+      "SRC005",
+      "SRC069",
+      "SRC070"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -1235,13 +1237,13 @@
     "subject_id": "SBJ007",
     "relationship_id": null,
     "code": "ProductLabelItemsText",
-    "definition": "What the pack prints for this item, exactly as printed. This fact is kept in this one place for a label item.",
+    "definition": "What the pack prints for this item, exactly as printed. It is empty where the market requires the item and the pack does not yet print it. This fact is kept in this one place for a label item.",
     "datatype": "LONGTEXT",
     "lookup_id": null,
     "nature": "observed",
     "derived_from": [],
     "temporality": "as-at",
-    "mandatory": true,
+    "mandatory": false,
     "critical": true,
     "classification": "PUBLIC",
     "dda_action": "create",
@@ -1261,7 +1263,7 @@
     "subject_id": "SBJ008",
     "relationship_id": null,
     "code": "ProductClaimsType",
-    "definition": "What kind of claim this is: a content claim, a comparison, a health claim or a reduction of disease risk claim. This fact is kept in this one place for a claim.",
+    "definition": "What kind of claim this is: a content claim, a comparison, a health claim, a reduction of disease risk claim or an absence claim. This fact is kept in this one place for a claim.",
     "datatype": "LOOKUP",
     "lookup_id": "LKP006",
     "nature": "observed",
@@ -1281,7 +1283,9 @@
       "SRC057",
       "SRC059",
       "SRC050",
-      "SRC053"
+      "SRC053",
+      "SRC073",
+      "SRC074"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -2674,7 +2678,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "id": "ATR100",
-    "code": "ProductIdentityChangesChangedDeclaredInformation",
+    "code": "ProductIdentityChangesAlteredDeclaredInformation",
     "definition": "Whether the change altered what the law requires the pack to declare, such as the ingredients, the allergens or the nutrition. It is the first of the two tests for a recipe change and is not the decision itself, which is recorded separately. This fact is kept in this one place for a change to a product.",
     "evidence_source_ids": [
       "SRC065",
@@ -2709,5 +2713,143 @@
       "SRC068",
       "SRC001"
     ]
+  },
+  {
+    "id": "ATR102",
+    "subject_id": "SBJ017",
+    "relationship_id": null,
+    "code": "DocumentDeclarationsVerified",
+    "definition": "Whether the organisation checked this statement, or took it on the supplier's word. This fact is kept in this one place for a document's statement.",
+    "datatype": "BOOLEAN",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": true,
+    "critical": true,
+    "classification": "INTERNAL",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ012"
+    ],
+    "evidence_source_ids": [
+      "SRC026",
+      "SRC019",
+      "SRC063"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "ATR103",
+    "subject_id": "SBJ006",
+    "relationship_id": null,
+    "code": "ProductNutritionValuesReferenceAmount",
+    "definition": "The amount of food the value is stated for, such as 100 or 55. This fact is kept in this one place for a nutrition value.",
+    "datatype": "FLOAT",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": true,
+    "critical": true,
+    "classification": "PUBLIC",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ009"
+    ],
+    "evidence_source_ids": [
+      "SRC069",
+      "SRC070"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "ATR104",
+    "subject_id": "SBJ006",
+    "relationship_id": null,
+    "code": "ProductNutritionValuesReferenceUnit",
+    "definition": "The unit the reference amount is measured in, such as grams or millilitres. This fact is kept in this one place for a nutrition value.",
+    "datatype": "LOOKUP",
+    "lookup_id": "LKP009",
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": true,
+    "critical": false,
+    "classification": "PUBLIC",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ009"
+    ],
+    "evidence_source_ids": [
+      "SRC069",
+      "SRC070"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "ATR105",
+    "subject_id": "SBJ007",
+    "relationship_id": null,
+    "code": "ProductLabelItemsRequired",
+    "definition": "Whether the market requires this item on the pack of this product, as the person responsible reads the market's published rules. This fact is kept in this one place for a label item.",
+    "datatype": "BOOLEAN",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": true,
+    "critical": true,
+    "classification": "PUBLIC",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ007"
+    ],
+    "evidence_source_ids": [
+      "SRC046",
+      "SRC071",
+      "SRC072"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "ATR106",
+    "subject_id": "SBJ007",
+    "relationship_id": null,
+    "code": "ProductLabelItemsProvision",
+    "definition": "The article or section of the market's law that requires the item, where it is required. This fact is kept in this one place for a label item.",
+    "datatype": "TEXT",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": false,
+    "critical": false,
+    "classification": "PUBLIC",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ007"
+    ],
+    "evidence_source_ids": [
+      "SRC046",
+      "SRC071",
+      "SRC072"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
   }
 ]

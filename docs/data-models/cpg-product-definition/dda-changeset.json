@@ -502,12 +502,12 @@
       "fields": {
         "lookup_type_code": "ProductNutritionValuesNutrientTypes",
         "lookup_type_name": "ProductNutritionValuesNutrientTypes",
-        "lookup_type_description": "The nutrients and energy that a nutrition declaration must show: energy, fat, saturates, carbohydrate, sugars, protein and salt. Others may be shown as well.",
+        "lookup_type_description": "The nutrients and energy that the nutrition declaration of the three markets must show. For the European Union and the United Kingdom: energy, fat, saturates, carbohydrate, sugars, protein and salt. For the United States: calories, total and saturated fat, trans fat, cholesterol, sodium, total carbohydrate, fibre, total sugars and the sugars put in during making, protein, vitamin D, calcium, iron and potassium. A nutrient outside these becomes a value of this list when a market requires it or the business chooses to show it.",
         "lookups": [
           {
             "lookup_code": "ENERGY",
             "lookup_name": "Energy",
-            "lookup_description": "The energy value of the food."
+            "lookup_description": "The energy value of the food, shown as calories in the United States."
           },
           {
             "lookup_code": "FAT",
@@ -527,7 +527,7 @@
           {
             "lookup_code": "SUGARS",
             "lookup_name": "Sugars",
-            "lookup_description": "Sugars within the carbohydrate."
+            "lookup_description": "Sugars within the carbohydrate, shown as total sugars in the United States."
           },
           {
             "lookup_code": "PROTEIN",
@@ -537,7 +537,52 @@
           {
             "lookup_code": "SALT",
             "lookup_name": "Salt",
-            "lookup_description": "Salt, or the sodium it is worked out from."
+            "lookup_description": "Salt, which the European Union and the United Kingdom declare in place of sodium."
+          },
+          {
+            "lookup_code": "TRANSFAT",
+            "lookup_name": "Trans fat",
+            "lookup_description": "Trans fatty acids within the fat, which the United States requires."
+          },
+          {
+            "lookup_code": "CHOLESTEROL",
+            "lookup_name": "Cholesterol",
+            "lookup_description": "Cholesterol, which the United States requires."
+          },
+          {
+            "lookup_code": "SODIUM",
+            "lookup_name": "Sodium",
+            "lookup_description": "Sodium, which the United States declares in place of salt."
+          },
+          {
+            "lookup_code": "FIBRE",
+            "lookup_name": "Fibre",
+            "lookup_description": "Dietary fibre within the carbohydrate, which the United States requires and the European Union allows."
+          },
+          {
+            "lookup_code": "ADDEDSUGARS",
+            "lookup_name": "Sugars put in",
+            "lookup_description": "The sugars put into the food during making, within the total sugars, which the United States requires."
+          },
+          {
+            "lookup_code": "VITAMIND",
+            "lookup_name": "Vitamin D",
+            "lookup_description": "Vitamin D, which the United States requires."
+          },
+          {
+            "lookup_code": "CALCIUM",
+            "lookup_name": "Calcium",
+            "lookup_description": "Calcium, which the United States requires."
+          },
+          {
+            "lookup_code": "IRON",
+            "lookup_name": "Iron",
+            "lookup_description": "Iron, which the United States requires."
+          },
+          {
+            "lookup_code": "POTASSIUM",
+            "lookup_name": "Potassium",
+            "lookup_description": "Potassium, which the United States requires."
           }
         ]
       },
@@ -582,12 +627,12 @@
           {
             "lookup_code": "DATEMARK",
             "lookup_name": "Date mark",
-            "lookup_description": "The use-by or best-before date."
+            "lookup_description": "The use-by or best-before date. The European Union and the United Kingdom require it, and the United States requires it only for infant formula."
           },
           {
             "lookup_code": "STORAGE",
             "lookup_name": "Storage and use conditions",
-            "lookup_description": "How to store and use the food."
+            "lookup_description": "How to store and use the food, which the European Union requires where the food needs special conditions."
           },
           {
             "lookup_code": "OPERATOR",
@@ -597,17 +642,17 @@
           {
             "lookup_code": "ORIGIN",
             "lookup_name": "Country of origin",
-            "lookup_description": "Where the food, or its main ingredient, comes from."
+            "lookup_description": "Where the food, or its main ingredient, comes from, where the market requires it."
           },
           {
             "lookup_code": "NUTRITION",
             "lookup_name": "Nutrition declaration",
-            "lookup_description": "Energy and the main nutrients."
+            "lookup_description": "Energy and the main nutrients, in the form each market sets."
           },
           {
             "lookup_code": "BATCH",
             "lookup_name": "Batch number",
-            "lookup_description": "Required in some markets only."
+            "lookup_description": "The batch or lot the food was made in, which some markets require."
           }
         ]
       },
@@ -647,7 +692,7 @@
       "fields": {
         "lookup_type_code": "ProductClaimsTypes",
         "lookup_type_name": "ProductClaimsTypes",
-        "lookup_type_description": "The four kinds of claim a pack can make, which decide the conditions it must meet: a claim about what the food contains, a claim that compares it with another product, a claim of a relationship to health, and a claim of a lower risk of disease. The names differ between markets: the European Union and the United Kingdom call the second and third kinds a health claim and a reduction of disease risk claim, and the United States calls them a structure/function claim and a health claim. You can rely on it to say which kind a claim is. It is not the nutrient a claim is about or the authorisation it relies on, which the claim holds separately.",
+        "lookup_type_description": "The five kinds of claim a pack can make, which decide the conditions it must meet: a claim about what the food contains, a claim that compares it with other foods, a claim of a relationship to health, a claim of a lower risk of disease, and a claim that the food is free of a substance. The names differ between markets: the European Union and the United Kingdom call the second and third kinds a health claim and a reduction of disease risk claim, and the United States calls them a structure/function claim and a health claim. You can rely on it to say which kind a claim is. It is not the nutrient a claim is about or the authorisation it relies on, which the claim holds separately.",
         "lookups": [
           {
             "lookup_code": "CONTENT",
@@ -657,7 +702,7 @@
           {
             "lookup_code": "COMPARATIVE",
             "lookup_name": "Comparative claim",
-            "lookup_description": "Rests on a stated difference against a named comparator."
+            "lookup_description": "Rests on a stated difference against one named product or a range of foods of the same category."
           },
           {
             "lookup_code": "HEALTH",
@@ -668,6 +713,11 @@
             "lookup_code": "RISK_REDUCTION",
             "lookup_name": "Reduction of disease risk claim",
             "lookup_description": "Says a food, or something in it, reduces the risk of a disease. It rests on its own authorisation and must say that the disease has several risk factors. The United States calls this a health claim."
+          },
+          {
+            "lookup_code": "ABSENCE",
+            "lookup_name": "Absence claim",
+            "lookup_description": "Says the food is free of a substance, or has less than a stated limit of it, such as gluten free. It rests on the limit the market sets, which is 20 mg/kg of gluten for a gluten-free claim."
           }
         ]
       },
@@ -1059,7 +1109,7 @@
       "fields": {
         "concept_code": "ProductFormulationVersions",
         "concept_name": "ProductFormulationVersions",
-        "concept_description": "There is one of these for each version of a product's formulation, with the date it applies from and the market it applies in. You can rely on it to say which version of what goes into a product is in force, so that every ingredient line belongs to exactly one version. It is not the ingredient lines themselves, which are the relationship between a product and what it is made from.",
+        "concept_description": "There is one of these for each version of a product's formulation, with the date it applies from. You can rely on it to say which version of what goes into a product is in force, so that every ingredient line belongs to exactly one version. A recipe that differs from one market to another is not held as a version that applies in one market: the business decides whether each is a different product, and a different product has its own formulation. It is not the ingredient lines themselves, which are the relationship between a product and what it is made from.",
         "concept_parent": "SBJ001",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -1195,7 +1245,7 @@
       "fields": {
         "concept_code": "DocumentDeclarations",
         "concept_name": "DocumentDeclarations",
-        "concept_description": "There is one of these for each property a document states about a product or ingredient. You can rely on it for what the document says, one property at a time. It is not who issued the document or which product it is about, which come from the document's relationships, and it is not whether the organisation checked the statement, which is kept with the link to the product.",
+        "concept_description": "There is one of these for each property a document states about a product or ingredient. You can rely on it for what the document says, one property at a time, and for whether the organisation checked that statement or took it on the supplier's word. It is not who issued the document or which product it is about, which come from the document's relationships.",
         "concept_parent": "DMC000000142",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -1278,7 +1328,7 @@
       "fields": {
         "concept_code": "ProductLabelItems",
         "concept_name": "ProductLabelItems",
-        "concept_description": "There is one of these for each item a pack must print in a market, such as the name of the food or the storage instructions. You can rely on it for what the pack actually prints and the language it prints it in, which can differ from what the formulation says it should print, so a pack that is out of step can be seen. It is not the allergen or nutrition facts, which are kept in their own concepts.",
+        "concept_description": "There is one of these for each item a pack prints, or must print, in a market, with whether the market requires it, such as the name of the food or the storage instructions. You can rely on it for what the pack actually prints and the language it prints it in, which can differ from what the formulation says it should print, so a pack that is out of step can be seen. It is not the allergen or nutrition facts, which are kept in their own concepts.",
         "concept_parent": "SBJ019",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -1312,7 +1362,7 @@
       "fields": {
         "role_code": "CPGMadeProduct",
         "role_name": "Made Product",
-        "role_description": "A product is a Made Product while the organisation makes it. This is how the parts of a finished product are found. It is not a Variant, which is only another size or pack of the same product. A product the organisation stops making stops being a Made Product, and its earlier formulation remains on record.",
+        "role_description": "A product is a Made Product while the organisation makes it. This is how the parts of a finished product are found. It is separate from a Variant, which is only another size or pack of the same product. A product can be both.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1328,7 +1378,7 @@
       "fields": {
         "role_code": "CPGIngredient",
         "role_name": "Ingredient",
-        "role_description": "A product is an Ingredient while it goes into another product, or may go into one. This is how every product an ingredient ends up in is found, which ingredients may be replaced by which, which outside organisations may supply them, and which documents declare their properties. Packaging that goes into a product counts as an Ingredient here, though it has no place in the declared list of ingredients. It is not a Made Product, which is defined by what goes into it. A product that goes into no other product and is cleared for none stops being an Ingredient, and its earlier uses remain on record.",
+        "role_description": "A product is an Ingredient while it goes into another product, or may go into one. This is how every product an ingredient ends up in is found, which ingredients may be replaced by which, which outside organisations may supply them, and which documents declare their properties. Packaging that goes into a product counts as an Ingredient here, though it has no place in the declared list of ingredients. It is separate from a Made Product, which is defined by what goes into it. A product can be both.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1344,7 +1394,7 @@
       "fields": {
         "role_code": "CPGVariant",
         "role_name": "Variant",
-        "role_description": "A product is a Variant while it belongs to a Logical Product that groups related sizes and packs, such as the 200g pack of a biscuit. It is sold and counted on its own. It is not a Made Product, which is defined by what goes into it and not by the group it belongs to. A product that leaves its group stops being a Variant, and its earlier membership remains on record.",
+        "role_description": "A product is a Variant while it belongs to a Logical Product that groups related sizes and packs, such as the 200g pack of a biscuit. It is sold and counted on its own. It is separate from a Made Product, which is defined by what goes into it and not by the group it belongs to. A product can be both.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1360,7 +1410,7 @@
       "fields": {
         "role_code": "CPGLogicalProduct",
         "role_name": "Logical Product",
-        "role_description": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what its variants share and is never itself made, bought or sold. It is not an Ingredient, which is defined by where a product goes and not by what it groups. A logical product with no sizes or packs left stops being a Logical Product, and its history remains on record.",
+        "role_description": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what its variants share and is never itself made, bought or sold. It is separate from an Ingredient, which is defined by where a product goes and not by what it groups. A product can be both.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1376,7 +1426,7 @@
       "fields": {
         "role_code": "CPGClaimingProduct",
         "role_name": "Claiming Product",
-        "role_description": "A product is a Claiming Product while it is compared with another product in a claim on its pack, such as lower in sugar than another. It is not a Labelled Product, which is defined by naming a responsible business and not by making a comparison. A product that stops making the claim stops being a Claiming Product, and the earlier comparison remains on record.",
+        "role_description": "A product is a Claiming Product while it is compared with another product in a claim on its pack, such as lower in sugar than another. It is separate from a Labelled Product, which is defined by naming a responsible business and not by making a comparison. A product can be both.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1392,7 +1442,7 @@
       "fields": {
         "role_code": "CPGComparator",
         "role_name": "Comparator",
-        "role_description": "A product is a Comparator while it is used to compare another product in a claim on that product's pack. It is the reference the claim is measured against, whether a named product or an average of leading brands. It is not an Ingredient, which goes into another product and is not measured against. A product that ceases to be used as a reference stops being a Comparator, and the earlier comparison remains on record.",
+        "role_description": "A product is a Comparator while it is named as the reference in a comparison on another product's pack. It is the product the claim is measured against. Where the claim is measured against a range of foods, such as an average of leading brands, no product is the Comparator and the comparison describes the range. It is separate from an Ingredient, which goes into another product and is not measured against. A product can be both.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1408,7 +1458,7 @@
       "fields": {
         "role_code": "CPGAuthorisedSupplier",
         "role_name": "Authorised Supplier",
-        "role_description": "An organisation is an Authorised Supplier while it may supply a product, for a stated period. It is cleared to supply a particular ingredient or packaging item. It is not a Certifying Body, which grants certifications and does not supply anything. An organisation whose clearance ends stops being an Authorised Supplier, and its earlier clearance remains on record.",
+        "role_description": "An organisation is an Authorised Supplier while it may supply a product, for a stated period. It is cleared to supply a particular ingredient or packaging item. It is separate from a Certifying Body, which grants certifications and does not supply anything. An organisation can be both.",
         "role_domains": [
           "DMD000000012"
         ]
@@ -1424,7 +1474,7 @@
       "fields": {
         "role_code": "CPGCertificationHolder",
         "role_name": "Certification Holder",
-        "role_description": "A product is a Certification Holder while it holds a certification from another party. The certification can be revoked. It is not a Labelled Product, which is about who is named as answerable on the pack and not about a certification held. A product whose certification is revoked or lapses stops being a Certification Holder for it, and the earlier certification remains on record.",
+        "role_description": "A product is a Certification Holder while it holds a certification from another party. The certification can be revoked. It is separate from a Labelled Product, which is about who is named as answerable on the pack and not about a certification held. A product can be both.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1440,7 +1490,7 @@
       "fields": {
         "role_code": "CPGCertifyingBody",
         "role_name": "Certifying Body",
-        "role_description": "An organisation is a Certifying Body while it grants a certification to another party, for a stated period. It stands behind that certification. It is not an Authorised Supplier, which supplies goods and does not grant anything. A body whose certification ends stops being a Certifying Body for it, and the earlier certification remains on record.",
+        "role_description": "An organisation is a Certifying Body while it grants a certification to another party, for a stated period. It stands behind that certification. It is separate from an Authorised Supplier, which supplies goods and does not grant anything. An organisation can be both.",
         "role_domains": [
           "DMD000000012"
         ]
@@ -1456,7 +1506,7 @@
       "fields": {
         "role_code": "CPGLabelledProduct",
         "role_name": "Labelled Product",
-        "role_description": "A product is a Labelled Product while it is marketed by another party named on its pack. The pack names who is answerable for it. It is not a Certification Holder, which holds a certification and does not name a party. A product that stops carrying another party's name on its pack stops being a Labelled Product for that party, and the earlier naming remains on record.",
+        "role_description": "A product is a Labelled Product while it is marketed by another party named on its pack. The pack names who is answerable for it. It is separate from a Certification Holder, which holds a certification and does not name a party. A product can be both.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1472,7 +1522,7 @@
       "fields": {
         "role_code": "CPGResponsibleBusiness",
         "role_name": "Responsible Business",
-        "role_description": "An organisation is a Responsible Business while the pack names it as answerable for the product: the business the product is marketed under or, where that business is not established in the market, the importer. It is not an Authorised Supplier, which supplies an ingredient to a manufacturer and does not answer for a finished pack. A business that the pack stops naming stops being its Responsible Business, and its earlier responsibility remains on record.",
+        "role_description": "An organisation is a Responsible Business while the pack names it as answerable for the product: the business the product is marketed under or, where that business is not established in the market, the importer. It is separate from an Authorised Supplier, which supplies an ingredient to a manufacturer and does not answer for a finished pack. An organisation can be both.",
         "role_domains": [
           "DMD000000012"
         ]
@@ -1488,7 +1538,7 @@
       "fields": {
         "role_code": "CPGDeclaringDocument",
         "role_name": "Declaring Document",
-        "role_description": "A document is a Declaring Document while it declares properties of something else. It is the evidence for what a supplier says it supplied. It is not an Issued Document, which is about who produced a document and not about what it states. A document that is replaced stops being relied on as a Declaring Document, and it remains on record.",
+        "role_description": "A document is a Declaring Document while it declares properties of something else. It is the evidence for what a supplier says it supplied. It is separate from an Issued Document, which is about who produced a document and not about what it states. A document can be both.",
         "role_domains": [
           "DMD000000016"
         ]
@@ -1504,7 +1554,7 @@
       "fields": {
         "role_code": "CPGIssuedDocument",
         "role_name": "Issued Document",
-        "role_description": "A document is an Issued Document while it is issued by another party. It lets a statement be traced to whoever made it. It is not a Declaring Document, which is about what a document states about a product. A document stays an Issued Document for good, because who issued it does not change.",
+        "role_description": "A document is an Issued Document while it is issued by another party. It lets a statement be traced to whoever made it. It is separate from a Declaring Document, which is about what a document states about a product. A document can be both.",
         "role_domains": [
           "DMD000000016"
         ]
@@ -1520,7 +1570,7 @@
       "fields": {
         "role_code": "CPGIssuingOrganisation",
         "role_name": "Issuing Organisation",
-        "role_description": "An organisation is an Issuing Organisation while it issues something to another party. It stands behind the statements in what it issues. It is not a Responsible Business, which answers for a finished pack and not for a document. An organisation that issues nothing further stops being an Issuing Organisation, and what it issued remains on record.",
+        "role_description": "An organisation is an Issuing Organisation while it issues something to another party. It stands behind the statements in what it issues. It is separate from a Responsible Business, which answers for a finished pack and not for a document. An organisation can be both.",
         "role_domains": [
           "DMD000000012"
         ]
@@ -1616,7 +1666,7 @@
       "fields": {
         "relationship_code": "ProductClaimComparators",
         "relationship_name": "ProductClaimComparators",
-        "relationship_description": "A product is compared with another for as long as a claim on its pack rests on that comparison, such as lower in sugar than another. This is the comparison behind a claim. While it holds, the other product, or an average of leading brands, is the reference the claim is measured against. A product may be compared with several references and a reference may be used by several products. What the claim is compared against and the difference between the two belong to the comparison and are kept here. It does not hold the wording of the claim or the values it rests on, which belong to the product. To tell it apart from other arrangements between two products, ask whether the claim would stop being true if the other product changed.",
+        "relationship_description": "A product is compared with another for as long as a claim on its pack rests on that comparison, such as lower in sugar than another. This is the comparison behind a claim. While it holds, the other product is the reference the claim is measured against. A claim measured against a range of foods has no such link and says so in its basis. A product may be compared with several references and a reference may be used by several products. What the claim is compared against and the difference between the two belong to the comparison and are kept here. It does not hold the wording of the claim or the values it rests on, which belong to the product. To tell it apart from other arrangements between two products, ask whether the claim would stop being true if the other product changed.",
         "relationship_domain": "DMD000000032",
         "relationship_destination_domain": "DMD000000032",
         "relationship_forward_verb": "Is Compared With",
@@ -1724,7 +1774,7 @@
       "fields": {
         "relationship_code": "DocumentProductDeclarations",
         "relationship_name": "DocumentProductDeclarations",
-        "relationship_description": "A document declares properties of a product when it states them, as a supplier's certificate of analysis does. This is how a statement from outside is tied to the thing it describes. While it holds, the properties the document states count as declared by someone else. A document may declare properties of several products and a product may be declared by several documents. Whether the organisation checked what the document states belongs to the arrangement and is kept here. It carries no start and end dates of its own. It does not say who issued the document, which is the issuing arrangement, and it does not hold the properties themselves. To tell it apart from other arrangements between a document and something else, ask whether the document says something about the product.",
+        "relationship_description": "A document declares properties of a product when it states them, as a supplier's certificate of analysis does. This is how a statement from outside is tied to the thing it describes. While it holds, the properties the document states count as declared by someone else. A document may declare properties of several products and a product may be declared by several documents. Whether the organisation checked each statement is kept with the statement. It carries no start and end dates of its own. It does not say who issued the document, which is the issuing arrangement, and it does not hold the properties themselves. To tell it apart from other arrangements between a document and something else, ask whether the document says something about the product.",
         "relationship_domain": "DMD000000016",
         "relationship_destination_domain": "DMD000000032",
         "relationship_forward_verb": "Declares Properties Of",
@@ -1812,7 +1862,7 @@
         "attribute_code": "ProductCompositionQuantityUsed",
         "attribute_name": "ProductCompositionQuantityUsed",
         "attribute_fqn_name": "ProductCompositionQuantityUsed",
-        "attribute_description": "How much of the ingredient is used to make one of the product, by weight, as weighed at the time of use. This fact is kept in this one place for a formulation line.",
+        "attribute_description": "How much of the ingredient or packaging item is used to make one of the product, in the unit given beside it, as measured at the time of use. This fact is kept in this one place for a formulation line.",
         "attribute_type": "FLOAT",
         "attribute_relationship": "REL001"
       },
@@ -1868,7 +1918,7 @@
         "attribute_code": "ProductCompositionDeclarationOrder",
         "attribute_name": "ProductCompositionDeclarationOrder",
         "attribute_fqn_name": "ProductCompositionDeclarationOrder",
-        "attribute_description": "Where the ingredient falls in the declared list for the product, worked out from the quantities used, heaviest first. This fact is kept in this one place for a formulation line. It is worked out from the facts it names and is never typed in.",
+        "attribute_description": "Where a food ingredient falls in the declared list for the product, heaviest first. A packaging item has no place in the list. This fact is kept in this one place for a formulation line. It is worked out from the quantities used where they are weights, and stated by the organisation where they are not.",
         "attribute_type": "INTEGER",
         "attribute_class": "PUBLIC",
         "attribute_relationship": "REL001"
@@ -1943,7 +1993,7 @@
         "attribute_code": "ProductClaimComparatorsBasis",
         "attribute_name": "ProductClaimComparatorsBasis",
         "attribute_fqn_name": "ProductClaimComparatorsBasis",
-        "attribute_description": "What the claim is compared against: a named product, the average of leading brands, or a food composition database. The basis also says the category of foods the comparison is made within and the range of foods taken into account. This fact is kept in this one place for a comparison.",
+        "attribute_description": "What the claim is compared against: the named product, or the range of foods taken into account, such as the average of leading brands. The basis also says the category of foods the comparison is made within. This fact is kept in this one place for a comparison.",
         "attribute_type": "TEXT",
         "attribute_class": "PUBLIC",
         "attribute_relationship": "REL004"
@@ -2051,25 +2101,6 @@
       "seq": 72,
       "op": "create",
       "entity": "attributes",
-      "local_id": "ATR014",
-      "dda_id": null,
-      "fields": {
-        "attribute_code": "DocumentProductDeclarationsVerified",
-        "attribute_name": "DocumentProductDeclarationsVerified",
-        "attribute_fqn_name": "DocumentProductDeclarationsVerified",
-        "attribute_description": "Whether the organisation checked what the document states about the product. This fact is kept in this one place for a document's statement about a product.",
-        "attribute_type": "BOOLEAN",
-        "attribute_class": "INTERNAL",
-        "attribute_relationship": "REL008"
-      },
-      "depends_on": [
-        56
-      ]
-    },
-    {
-      "seq": 73,
-      "op": "create",
-      "entity": "attributes",
       "local_id": "ATR015",
       "dda_id": null,
       "fields": {
@@ -2087,7 +2118,7 @@
       ]
     },
     {
-      "seq": 74,
+      "seq": 73,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR016",
@@ -2105,7 +2136,7 @@
       ]
     },
     {
-      "seq": 75,
+      "seq": 74,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR017",
@@ -2123,7 +2154,7 @@
       ]
     },
     {
-      "seq": 76,
+      "seq": 75,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR018",
@@ -2142,7 +2173,7 @@
       ]
     },
     {
-      "seq": 77,
+      "seq": 76,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR019",
@@ -2161,7 +2192,7 @@
       ]
     },
     {
-      "seq": 78,
+      "seq": 77,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR020",
@@ -2182,7 +2213,7 @@
       ]
     },
     {
-      "seq": 79,
+      "seq": 78,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR021",
@@ -2202,7 +2233,7 @@
       ]
     },
     {
-      "seq": 80,
+      "seq": 79,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR022",
@@ -2220,7 +2251,7 @@
       ]
     },
     {
-      "seq": 81,
+      "seq": 80,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR023",
@@ -2238,7 +2269,7 @@
       ]
     },
     {
-      "seq": 82,
+      "seq": 81,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR024",
@@ -2256,7 +2287,7 @@
       ]
     },
     {
-      "seq": 83,
+      "seq": 82,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR025",
@@ -2274,7 +2305,7 @@
       ]
     },
     {
-      "seq": 84,
+      "seq": 83,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR026",
@@ -2292,7 +2323,7 @@
       ]
     },
     {
-      "seq": 85,
+      "seq": 84,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR027",
@@ -2310,7 +2341,7 @@
       ]
     },
     {
-      "seq": 86,
+      "seq": 85,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR028",
@@ -2328,7 +2359,7 @@
       ]
     },
     {
-      "seq": 87,
+      "seq": 86,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR030",
@@ -2346,7 +2377,7 @@
       ]
     },
     {
-      "seq": 88,
+      "seq": 87,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR031",
@@ -2364,7 +2395,7 @@
       ]
     },
     {
-      "seq": 89,
+      "seq": 88,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR032",
@@ -2382,7 +2413,7 @@
       ]
     },
     {
-      "seq": 90,
+      "seq": 89,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR033",
@@ -2400,7 +2431,7 @@
       ]
     },
     {
-      "seq": 91,
+      "seq": 90,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR034",
@@ -2421,7 +2452,7 @@
       ]
     },
     {
-      "seq": 92,
+      "seq": 91,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR035",
@@ -2440,7 +2471,7 @@
       ]
     },
     {
-      "seq": 93,
+      "seq": 92,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR036",
@@ -2459,7 +2490,7 @@
       ]
     },
     {
-      "seq": 94,
+      "seq": 93,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR037",
@@ -2480,7 +2511,7 @@
       ]
     },
     {
-      "seq": 95,
+      "seq": 94,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR038",
@@ -2489,7 +2520,7 @@
         "attribute_code": "ProductNutritionValuesValue",
         "attribute_name": "ProductNutritionValuesValue",
         "attribute_fqn_name": "ProductNutritionValuesValue",
-        "attribute_description": "The declared value, per the reference quantity stated on the pack, in the unit for that nutrient. This fact is kept in this one place for a nutrition value.",
+        "attribute_description": "The declared value, for the amount and unit stated beside it, in the unit for that nutrient. This fact is kept in this one place for a nutrition value.",
         "attribute_type": "FLOAT",
         "attribute_class": "PUBLIC",
         "attribute_concept": "SBJ006"
@@ -2499,7 +2530,7 @@
       ]
     },
     {
-      "seq": 96,
+      "seq": 95,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR039",
@@ -2520,7 +2551,7 @@
       ]
     },
     {
-      "seq": 97,
+      "seq": 96,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR040",
@@ -2539,7 +2570,7 @@
       ]
     },
     {
-      "seq": 98,
+      "seq": 97,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR041",
@@ -2557,7 +2588,7 @@
       ]
     },
     {
-      "seq": 99,
+      "seq": 98,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR042",
@@ -2575,7 +2606,7 @@
       ]
     },
     {
-      "seq": 100,
+      "seq": 99,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR043",
@@ -2593,7 +2624,7 @@
       ]
     },
     {
-      "seq": 101,
+      "seq": 100,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR044",
@@ -2612,7 +2643,7 @@
       ]
     },
     {
-      "seq": 102,
+      "seq": 101,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR045",
@@ -2633,7 +2664,7 @@
       ]
     },
     {
-      "seq": 103,
+      "seq": 102,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR047",
@@ -2642,7 +2673,7 @@
         "attribute_code": "ProductLabelItemsText",
         "attribute_name": "ProductLabelItemsText",
         "attribute_fqn_name": "ProductLabelItemsText",
-        "attribute_description": "What the pack prints for this item, exactly as printed. This fact is kept in this one place for a label item.",
+        "attribute_description": "What the pack prints for this item, exactly as printed. It is empty where the market requires the item and the pack does not yet print it. This fact is kept in this one place for a label item.",
         "attribute_type": "LONGTEXT",
         "attribute_class": "PUBLIC",
         "attribute_concept": "SBJ007"
@@ -2652,7 +2683,7 @@
       ]
     },
     {
-      "seq": 104,
+      "seq": 103,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR048",
@@ -2661,7 +2692,7 @@
         "attribute_code": "ProductClaimsType",
         "attribute_name": "ProductClaimsType",
         "attribute_fqn_name": "ProductClaimsType",
-        "attribute_description": "What kind of claim this is: a content claim, a comparison, a health claim or a reduction of disease risk claim. This fact is kept in this one place for a claim.",
+        "attribute_description": "What kind of claim this is: a content claim, a comparison, a health claim, a reduction of disease risk claim or an absence claim. This fact is kept in this one place for a claim.",
         "attribute_type": "LOOKUP",
         "attribute_lookup_type": "LKP006",
         "attribute_class": "PUBLIC",
@@ -2673,7 +2704,7 @@
       ]
     },
     {
-      "seq": 105,
+      "seq": 104,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR050",
@@ -2692,7 +2723,7 @@
       ]
     },
     {
-      "seq": 106,
+      "seq": 105,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR051",
@@ -2711,7 +2742,7 @@
       ]
     },
     {
-      "seq": 107,
+      "seq": 106,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR053",
@@ -2729,7 +2760,7 @@
       ]
     },
     {
-      "seq": 108,
+      "seq": 107,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR054",
@@ -2747,7 +2778,7 @@
       ]
     },
     {
-      "seq": 109,
+      "seq": 108,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR055",
@@ -2768,7 +2799,7 @@
       ]
     },
     {
-      "seq": 110,
+      "seq": 109,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR056",
@@ -2788,7 +2819,7 @@
       ]
     },
     {
-      "seq": 111,
+      "seq": 110,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR057",
@@ -2806,7 +2837,7 @@
       ]
     },
     {
-      "seq": 112,
+      "seq": 111,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR058",
@@ -2825,7 +2856,7 @@
       ]
     },
     {
-      "seq": 113,
+      "seq": 112,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR059",
@@ -2844,7 +2875,7 @@
       ]
     },
     {
-      "seq": 114,
+      "seq": 113,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR060",
@@ -2863,7 +2894,7 @@
       ]
     },
     {
-      "seq": 115,
+      "seq": 114,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR061",
@@ -2882,7 +2913,7 @@
       ]
     },
     {
-      "seq": 116,
+      "seq": 115,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR062",
@@ -2900,7 +2931,7 @@
       ]
     },
     {
-      "seq": 117,
+      "seq": 116,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR063",
@@ -2918,7 +2949,7 @@
       ]
     },
     {
-      "seq": 118,
+      "seq": 117,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR064",
@@ -2936,7 +2967,7 @@
       ]
     },
     {
-      "seq": 119,
+      "seq": 118,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR065",
@@ -2952,7 +2983,7 @@
       "depends_on": []
     },
     {
-      "seq": 120,
+      "seq": 119,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR066",
@@ -2971,7 +3002,7 @@
       ]
     },
     {
-      "seq": 121,
+      "seq": 120,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR067",
@@ -2987,7 +3018,7 @@
       "depends_on": []
     },
     {
-      "seq": 122,
+      "seq": 121,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR068",
@@ -3005,7 +3036,7 @@
       ]
     },
     {
-      "seq": 123,
+      "seq": 122,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR069",
@@ -3023,7 +3054,7 @@
       ]
     },
     {
-      "seq": 124,
+      "seq": 123,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR079",
@@ -3044,7 +3075,7 @@
       ]
     },
     {
-      "seq": 125,
+      "seq": 124,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR080",
@@ -3064,7 +3095,7 @@
       ]
     },
     {
-      "seq": 126,
+      "seq": 125,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR081",
@@ -3083,7 +3114,7 @@
       ]
     },
     {
-      "seq": 127,
+      "seq": 126,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR082",
@@ -3102,7 +3133,7 @@
       ]
     },
     {
-      "seq": 128,
+      "seq": 127,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR083",
@@ -3123,7 +3154,7 @@
       ]
     },
     {
-      "seq": 129,
+      "seq": 128,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR084",
@@ -3142,7 +3173,7 @@
       ]
     },
     {
-      "seq": 130,
+      "seq": 129,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR085",
@@ -3161,7 +3192,7 @@
       ]
     },
     {
-      "seq": 131,
+      "seq": 130,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR086",
@@ -3182,7 +3213,7 @@
       ]
     },
     {
-      "seq": 132,
+      "seq": 131,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR087",
@@ -3201,7 +3232,7 @@
       ]
     },
     {
-      "seq": 133,
+      "seq": 132,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR088",
@@ -3222,7 +3253,7 @@
       ]
     },
     {
-      "seq": 134,
+      "seq": 133,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR089",
@@ -3241,7 +3272,7 @@
       ]
     },
     {
-      "seq": 135,
+      "seq": 134,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR090",
@@ -3261,7 +3292,7 @@
       ]
     },
     {
-      "seq": 136,
+      "seq": 135,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR091",
@@ -3282,7 +3313,7 @@
       ]
     },
     {
-      "seq": 137,
+      "seq": 136,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR092",
@@ -3302,7 +3333,7 @@
       ]
     },
     {
-      "seq": 138,
+      "seq": 137,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR093",
@@ -3323,7 +3354,7 @@
       ]
     },
     {
-      "seq": 139,
+      "seq": 138,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR094",
@@ -3342,7 +3373,7 @@
       ]
     },
     {
-      "seq": 140,
+      "seq": 139,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR095",
@@ -3361,7 +3392,7 @@
       ]
     },
     {
-      "seq": 141,
+      "seq": 140,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR096",
@@ -3380,7 +3411,7 @@
       ]
     },
     {
-      "seq": 142,
+      "seq": 141,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR097",
@@ -3401,7 +3432,7 @@
       ]
     },
     {
-      "seq": 143,
+      "seq": 142,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR098",
@@ -3422,7 +3453,7 @@
       ]
     },
     {
-      "seq": 144,
+      "seq": 143,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR099",
@@ -3441,15 +3472,15 @@
       ]
     },
     {
-      "seq": 145,
+      "seq": 144,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR100",
       "dda_id": null,
       "fields": {
-        "attribute_code": "ProductIdentityChangesChangedDeclaredInformation",
-        "attribute_name": "ProductIdentityChangesChangedDeclaredInformation",
-        "attribute_fqn_name": "ProductIdentityChangesChangedDeclaredInformation",
+        "attribute_code": "ProductIdentityChangesAlteredDeclaredInformation",
+        "attribute_name": "ProductIdentityChangesAlteredDeclaredInformation",
+        "attribute_fqn_name": "ProductIdentityChangesAlteredDeclaredInformation",
         "attribute_description": "Whether the change altered what the law requires the pack to declare, such as the ingredients, the allergens or the nutrition. It is the first of the two tests for a recipe change and is not the decision itself, which is recorded separately. This fact is kept in this one place for a change to a product.",
         "attribute_type": "BOOLEAN",
         "attribute_concept": "SBJ012"
@@ -3459,7 +3490,7 @@
       ]
     },
     {
-      "seq": 146,
+      "seq": 145,
       "op": "create",
       "entity": "attributes",
       "local_id": "ATR101",
@@ -3474,6 +3505,103 @@
       },
       "depends_on": [
         27
+      ]
+    },
+    {
+      "seq": 146,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR102",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "DocumentDeclarationsVerified",
+        "attribute_name": "DocumentDeclarationsVerified",
+        "attribute_fqn_name": "DocumentDeclarationsVerified",
+        "attribute_description": "Whether the organisation checked this statement, or took it on the supplier's word. This fact is kept in this one place for a document's statement.",
+        "attribute_type": "BOOLEAN",
+        "attribute_class": "INTERNAL",
+        "attribute_concept": "SBJ017"
+      },
+      "depends_on": [
+        28
+      ]
+    },
+    {
+      "seq": 147,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR103",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductNutritionValuesReferenceAmount",
+        "attribute_name": "ProductNutritionValuesReferenceAmount",
+        "attribute_fqn_name": "ProductNutritionValuesReferenceAmount",
+        "attribute_description": "The amount of food the value is stated for, such as 100 or 55. This fact is kept in this one place for a nutrition value.",
+        "attribute_type": "FLOAT",
+        "attribute_class": "PUBLIC",
+        "attribute_concept": "SBJ006"
+      },
+      "depends_on": [
+        23
+      ]
+    },
+    {
+      "seq": 148,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR104",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductNutritionValuesReferenceUnit",
+        "attribute_name": "ProductNutritionValuesReferenceUnit",
+        "attribute_fqn_name": "ProductNutritionValuesReferenceUnit",
+        "attribute_description": "The unit the reference amount is measured in, such as grams or millilitres. This fact is kept in this one place for a nutrition value.",
+        "attribute_type": "LOOKUP",
+        "attribute_lookup_type": "DLT000000156",
+        "attribute_class": "PUBLIC",
+        "attribute_concept": "SBJ006"
+      },
+      "depends_on": [
+        23,
+        10
+      ]
+    },
+    {
+      "seq": 149,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR105",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductLabelItemsRequired",
+        "attribute_name": "ProductLabelItemsRequired",
+        "attribute_fqn_name": "ProductLabelItemsRequired",
+        "attribute_description": "Whether the market requires this item on the pack of this product, as the person responsible reads the market's published rules. This fact is kept in this one place for a label item.",
+        "attribute_type": "BOOLEAN",
+        "attribute_class": "PUBLIC",
+        "attribute_concept": "SBJ007"
+      },
+      "depends_on": [
+        33
+      ]
+    },
+    {
+      "seq": 150,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR106",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductLabelItemsProvision",
+        "attribute_name": "ProductLabelItemsProvision",
+        "attribute_fqn_name": "ProductLabelItemsProvision",
+        "attribute_description": "The article or section of the market's law that requires the item, where it is required. This fact is kept in this one place for a label item.",
+        "attribute_type": "TEXT",
+        "attribute_class": "PUBLIC",
+        "attribute_concept": "SBJ007"
+      },
+      "depends_on": [
+        33
       ]
     }
   ]

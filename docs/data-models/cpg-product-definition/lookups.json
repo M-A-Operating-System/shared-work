@@ -454,13 +454,13 @@
   {
     "id": "LKP003",
     "code": "ProductNutritionValuesNutrientTypes",
-    "definition": "The nutrients and energy that a nutrition declaration must show: energy, fat, saturates, carbohydrate, sugars, protein and salt. Others may be shown as well.",
+    "definition": "The nutrients and energy that the nutrition declaration of the three markets must show. For the European Union and the United Kingdom: energy, fat, saturates, carbohydrate, sugars, protein and salt. For the United States: calories, total and saturated fat, trans fat, cholesterol, sodium, total carbohydrate, fibre, total sugars and the sugars put in during making, protein, vitamin D, calcium, iron and potassium. A nutrient outside these becomes a value of this list when a market requires it or the business chooses to show it.",
     "scope": "concept",
     "values": [
       {
         "code": "ENERGY",
         "name": "Energy",
-        "definition": "The energy value of the food."
+        "definition": "The energy value of the food, shown as calories in the United States."
       },
       {
         "code": "FAT",
@@ -480,7 +480,7 @@
       {
         "code": "SUGARS",
         "name": "Sugars",
-        "definition": "Sugars within the carbohydrate."
+        "definition": "Sugars within the carbohydrate, shown as total sugars in the United States."
       },
       {
         "code": "PROTEIN",
@@ -490,7 +490,52 @@
       {
         "code": "SALT",
         "name": "Salt",
-        "definition": "Salt, or the sodium it is worked out from."
+        "definition": "Salt, which the European Union and the United Kingdom declare in place of sodium."
+      },
+      {
+        "code": "TRANSFAT",
+        "name": "Trans fat",
+        "definition": "Trans fatty acids within the fat, which the United States requires."
+      },
+      {
+        "code": "CHOLESTEROL",
+        "name": "Cholesterol",
+        "definition": "Cholesterol, which the United States requires."
+      },
+      {
+        "code": "SODIUM",
+        "name": "Sodium",
+        "definition": "Sodium, which the United States declares in place of salt."
+      },
+      {
+        "code": "FIBRE",
+        "name": "Fibre",
+        "definition": "Dietary fibre within the carbohydrate, which the United States requires and the European Union allows."
+      },
+      {
+        "code": "ADDEDSUGARS",
+        "name": "Sugars put in",
+        "definition": "The sugars put into the food during making, within the total sugars, which the United States requires."
+      },
+      {
+        "code": "VITAMIND",
+        "name": "Vitamin D",
+        "definition": "Vitamin D, which the United States requires."
+      },
+      {
+        "code": "CALCIUM",
+        "name": "Calcium",
+        "definition": "Calcium, which the United States requires."
+      },
+      {
+        "code": "IRON",
+        "name": "Iron",
+        "definition": "Iron, which the United States requires."
+      },
+      {
+        "code": "POTASSIUM",
+        "name": "Potassium",
+        "definition": "Potassium, which the United States requires."
       }
     ],
     "dda_action": "create",
@@ -502,7 +547,9 @@
       "DRQ010"
     ],
     "evidence_source_ids": [
-      "SRC005"
+      "SRC005",
+      "SRC069",
+      "SRC070"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -541,12 +588,12 @@
       {
         "code": "DATEMARK",
         "name": "Date mark",
-        "definition": "The use-by or best-before date."
+        "definition": "The use-by or best-before date. The European Union and the United Kingdom require it, and the United States requires it only for infant formula."
       },
       {
         "code": "STORAGE",
         "name": "Storage and use conditions",
-        "definition": "How to store and use the food."
+        "definition": "How to store and use the food, which the European Union requires where the food needs special conditions."
       },
       {
         "code": "OPERATOR",
@@ -556,17 +603,17 @@
       {
         "code": "ORIGIN",
         "name": "Country of origin",
-        "definition": "Where the food, or its main ingredient, comes from."
+        "definition": "Where the food, or its main ingredient, comes from, where the market requires it."
       },
       {
         "code": "NUTRITION",
         "name": "Nutrition declaration",
-        "definition": "Energy and the main nutrients."
+        "definition": "Energy and the main nutrients, in the form each market sets."
       },
       {
         "code": "BATCH",
         "name": "Batch number",
-        "definition": "Required in some markets only."
+        "definition": "The batch or lot the food was made in, which some markets require."
       }
     ],
     "dda_action": "create",
@@ -578,7 +625,9 @@
     ],
     "evidence_source_ids": [
       "SRC006",
-      "SRC007"
+      "SRC007",
+      "SRC046",
+      "SRC071"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -616,7 +665,7 @@
   {
     "id": "LKP006",
     "code": "ProductClaimsTypes",
-    "definition": "The four kinds of claim a pack can make, which decide the conditions it must meet: a claim about what the food contains, a claim that compares it with another product, a claim of a relationship to health, and a claim of a lower risk of disease. The names differ between markets: the European Union and the United Kingdom call the second and third kinds a health claim and a reduction of disease risk claim, and the United States calls them a structure/function claim and a health claim. You can rely on it to say which kind a claim is. It is not the nutrient a claim is about or the authorisation it relies on, which the claim holds separately.",
+    "definition": "The five kinds of claim a pack can make, which decide the conditions it must meet: a claim about what the food contains, a claim that compares it with other foods, a claim of a relationship to health, a claim of a lower risk of disease, and a claim that the food is free of a substance. The names differ between markets: the European Union and the United Kingdom call the second and third kinds a health claim and a reduction of disease risk claim, and the United States calls them a structure/function claim and a health claim. You can rely on it to say which kind a claim is. It is not the nutrient a claim is about or the authorisation it relies on, which the claim holds separately.",
     "scope": "concept",
     "values": [
       {
@@ -627,7 +676,7 @@
       {
         "code": "COMPARATIVE",
         "name": "Comparative claim",
-        "definition": "Rests on a stated difference against a named comparator."
+        "definition": "Rests on a stated difference against one named product or a range of foods of the same category."
       },
       {
         "code": "HEALTH",
@@ -638,6 +687,11 @@
         "code": "RISK_REDUCTION",
         "name": "Reduction of disease risk claim",
         "definition": "Says a food, or something in it, reduces the risk of a disease. It rests on its own authorisation and must say that the disease has several risk factors. The United States calls this a health claim."
+      },
+      {
+        "code": "ABSENCE",
+        "name": "Absence claim",
+        "definition": "Says the food is free of a substance, or has less than a stated limit of it, such as gluten free. It rests on the limit the market sets, which is 20 mg/kg of gluten for a gluten-free claim."
       }
     ],
     "dda_action": "create",
@@ -653,7 +707,9 @@
       "SRC059",
       "SRC050",
       "SRC051",
-      "SRC053"
+      "SRC053",
+      "SRC073",
+      "SRC074"
     ],
     "status": "active",
     "withdrawn_reason": null
