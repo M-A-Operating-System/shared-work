@@ -822,7 +822,7 @@
     "satisfied_by": "model",
     "status": "active",
     "withdrawn_reason": null,
-    "statement": "Where the recipes a product has in two markets differ, they are different products whether or not the two tests in REQ009 are met, because each market's pack declares its own recipe and identifiers distinguish products whose declared information differs.",
+    "statement": "Where the recipes a product has in two markets differ, they are different products whether or not the two tests in REQ009 are met, because each market's pack declares its own recipe and identifiers distinguish products whose declared information differs. This is the design's own reading of the identity rules, and confirmation is asked in SCQ006.",
     "source_ids": [
       "SRC065",
       "SRC066"

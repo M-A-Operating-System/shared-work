@@ -122,7 +122,7 @@
     },
     {
       "id": "SCO011",
-      "statement": "A named successor: which product takes over from another when it is discontinued. This is a general capability for any record and not product information. It is held on the general Master record as a Successor field, which must be given when a record has been merged into another or replaced by one.",
+      "statement": "A named successor: which product takes over from another when it is discontinued. This is a general capability for any record and not product information. It is held on DDA's general record for any item, the Master record, as a Successor field, which must be given when a record has been merged into another or replaced by one.",
       "owned_by": "Master data (general)"
     },
     {
@@ -134,6 +134,11 @@
       "id": "SCO013",
       "statement": "Every market other than the United States, the European Union and the United Kingdom, and the labelling rules of those markets. The design holds a country or a wider region as a value in its lists, so it extends to another market without a change of structure, but none is included in this design.",
       "owned_by": "Not owned by another model. Left for a later extension"
+    },
+    {
+      "id": "SCO014",
+      "statement": "Certification held by a supplier's site, and notice that it has been lost. This design holds the certifications of products only.",
+      "owned_by": "CPG Manufacturing and Supply Chain model"
     }
   ],
   "shared_objects": [
@@ -156,7 +161,7 @@
   "assumptions": [
     {
       "id": "SCA001",
-      "statement": "Material held by a supplier is the supplier's. This design is about definitions and declarations, not stock."
+      "statement": "Stock held at a supplier is not recorded here. This design is about definitions and declarations."
     },
     {
       "id": "SCA002",
@@ -232,11 +237,11 @@
     },
     {
       "id": "SCA021",
-      "statement": "The general Master record holds one successor for a record. A product that is split into two would need a general link between records, which is held neither here nor on that record."
+      "statement": "A product that is replaced by two products cannot be recorded with a single successor, because the Successor field on the Master record takes one product."
     },
     {
       "id": "SCA022",
-      "statement": "The quantities of what goes into a product are held here and only here. A batch made by the manufacturing model refers to a product, and the formulation it was made to is the version of that product's formulation in force on the date the batch was made. What a batch actually used is held by the manufacturing model, not here. Where a recipe differs by market, each recipe belongs to its own product (requirement REQ009), so the product a batch refers to settles which recipe it was made to."
+      "statement": "The quantities of what goes into a product are held here and only here. A batch made by the manufacturing model refers to a product, and the formulation it was made to is the version of that product's formulation in force on the date the batch was made. What a batch actually used is held by the manufacturing model, not here. Where a recipe differs by market, each recipe belongs to its own product (requirement REQ058), so the product a batch refers to settles which recipe it was made to."
     },
     {
       "id": "SCA023",
@@ -249,6 +254,10 @@
     {
       "id": "SCA025",
       "statement": "That a recipe which differs between two markets makes two products (requirement REQ058) is this design's own reading of the identity rules, which distinguish products whose declared information differs. The regulatory lead is asked to confirm it (SCQ006)."
+    },
+    {
+      "id": "SCA026",
+      "statement": "Whether the wording on a pack misleads is judged by the regulatory lead. The design holds the wording and the claims and does not judge them."
     }
   ],
   "questions_unanswered": [
@@ -354,9 +363,407 @@
     {
       "id": "SCQ005",
       "question_no": 12,
-      "note": "Is a single Successor field on the general Master record enough, or should a record be able to name several successors, for example when one product is split into two? The field holds one successor, and a general link between records would be needed for more.",
+      "note": "Is a single Successor field on the Master record enough, or should a record be able to name several successors, for example when one product is split into two? The field holds one successor, and a general link between records would be needed for more.",
       "status": "withdrawn",
-      "withdrawn_reason": "Stated as a limit in SCA021: the general Master record holds one successor."
+      "withdrawn_reason": "Stated as a limit in SCA021: the Master record holds one successor."
+    }
+  ],
+  "terms": [
+    {
+      "id": "TRM001",
+      "term": "Product",
+      "meaning": "Anything the organisation sells, or buys in order to make something it sells. A product can be a finished good, an ingredient or a packaging item.",
+      "held_as": [
+        "DOM001",
+        "SBJ001"
+      ],
+      "defined_by": [
+        "REQ001"
+      ],
+      "data_requirements": [
+        "DRQ001"
+      ]
+    },
+    {
+      "id": "TRM002",
+      "term": "Formulation, also called the recipe",
+      "meaning": "The list of what goes into a product and how much of each. It is not the steps of making the product.",
+      "held_as": [
+        "REL001",
+        "SBJ003"
+      ],
+      "defined_by": [
+        "REQ002"
+      ],
+      "data_requirements": [
+        "DRQ001",
+        "DRQ003"
+      ]
+    },
+    {
+      "id": "TRM003",
+      "term": "Formulation version",
+      "meaning": "One version of a product's formulation, with the date it applies from. A change to a recipe that does not make a different product is a new version.",
+      "held_as": [
+        "SBJ003",
+        "ATR003"
+      ],
+      "defined_by": [
+        "REQ009"
+      ],
+      "data_requirements": [
+        "DRQ001",
+        "DRQ006"
+      ]
+    },
+    {
+      "id": "TRM004",
+      "term": "Ingredient",
+      "meaning": "A product while it goes into another product, or may go into one. A packaging item that goes into a product counts as an ingredient.",
+      "held_as": [
+        "ROL002",
+        "REL001"
+      ],
+      "defined_by": [
+        "REQ001",
+        "REQ005"
+      ],
+      "data_requirements": [
+        "DRQ001",
+        "DRQ002"
+      ]
+    },
+    {
+      "id": "TRM005",
+      "term": "Made product",
+      "meaning": "A product while the organisation makes it from other products.",
+      "held_as": [
+        "ROL001",
+        "REL001"
+      ],
+      "defined_by": [
+        "REQ001"
+      ],
+      "data_requirements": [
+        "DRQ001"
+      ]
+    },
+    {
+      "id": "TRM006",
+      "term": "Variant",
+      "meaning": "A product that is one size, format or pack count of a logical product. A variant is sold and counted on its own.",
+      "held_as": [
+        "ROL003",
+        "REL002"
+      ],
+      "defined_by": [
+        "REQ035"
+      ],
+      "data_requirements": [
+        "DRQ006",
+        "DRQ019"
+      ]
+    },
+    {
+      "id": "TRM007",
+      "term": "Logical product",
+      "meaning": "A product that stands for a group of variants and holds what they share. It is never made, bought or sold itself, and it exists only where there are variants to group.",
+      "held_as": [
+        "ROL004",
+        "REL002"
+      ],
+      "defined_by": [
+        "REQ035"
+      ],
+      "data_requirements": [
+        "DRQ006",
+        "DRQ019"
+      ]
+    },
+    {
+      "id": "TRM008",
+      "term": "Logical and Local kind",
+      "meaning": "The kind recorded for a product that groups variants or is one: Logical for the grouping, Local for a variant that can be sold. A product with no variants has no kind.",
+      "held_as": [
+        "SBJ022",
+        "ATR098",
+        "LKP019"
+      ],
+      "defined_by": [
+        "REQ035"
+      ],
+      "data_requirements": [
+        "DRQ032"
+      ]
+    },
+    {
+      "id": "TRM009",
+      "term": "A different product",
+      "meaning": "A product whose identity differs from another's, so that it needs its own identifier and formulation. A change of net content, size, pack count or a certification mark that matters to the buyer, a recipe that differs between markets, or a recipe change that passes both tests, makes one.",
+      "held_as": [
+        "SBJ012",
+        "ATR063",
+        "ATR100",
+        "ATR101",
+        "SBJ002"
+      ],
+      "defined_by": [
+        "REQ009",
+        "REQ052",
+        "REQ053",
+        "REQ058"
+      ],
+      "data_requirements": [
+        "DRQ006"
+      ]
+    },
+    {
+      "id": "TRM010",
+      "term": "Tolerance",
+      "meaning": "How far a declared value is allowed to differ from the true value and still be correct.",
+      "held_as": [
+        "ATR040"
+      ],
+      "defined_by": [
+        "REQ016"
+      ],
+      "data_requirements": [
+        "DRQ009"
+      ]
+    },
+    {
+      "id": "TRM011",
+      "term": "Market",
+      "meaning": "A country, or a wider region of the world, in which a product is intended to be sold, with the dates it is sold there.",
+      "held_as": [
+        "SBJ019",
+        "LKP010",
+        "LKP012"
+      ],
+      "defined_by": [
+        "REQ039"
+      ],
+      "data_requirements": [
+        "DRQ023"
+      ]
+    },
+    {
+      "id": "TRM012",
+      "term": "Sales channel",
+      "meaning": "The kind of trade a product is sold through in a market, such as grocery, food service or online. It is not a named customer.",
+      "held_as": [
+        "SBJ020",
+        "LKP013"
+      ],
+      "defined_by": [
+        "REQ039"
+      ],
+      "data_requirements": [
+        "DRQ023"
+      ]
+    },
+    {
+      "id": "TRM013",
+      "term": "Label item",
+      "meaning": "Something a pack prints or must print in a market, such as the name of the food or the date mark, with whether the market requires it.",
+      "held_as": [
+        "SBJ007",
+        "LKP004",
+        "ATR105"
+      ],
+      "defined_by": [
+        "REQ054"
+      ],
+      "data_requirements": [
+        "DRQ007",
+        "DRQ025"
+      ]
+    },
+    {
+      "id": "TRM014",
+      "term": "Allergen",
+      "meaning": "A food that causes allergies, as each market's list names it. A product contains it or only may have it present.",
+      "held_as": [
+        "SBJ005",
+        "LKP001",
+        "LKP017",
+        "LKP018"
+      ],
+      "defined_by": [
+        "REQ040",
+        "REQ045",
+        "REQ047"
+      ],
+      "data_requirements": [
+        "DRQ008",
+        "DRQ029",
+        "DRQ031"
+      ]
+    },
+    {
+      "id": "TRM015",
+      "term": "Nutrition value",
+      "meaning": "The amount of a nutrient or of energy that a pack declares, for a stated amount of food, with how the value was arrived at.",
+      "held_as": [
+        "SBJ006",
+        "LKP003",
+        "LKP002"
+      ],
+      "defined_by": [
+        "REQ014",
+        "REQ055"
+      ],
+      "data_requirements": [
+        "DRQ009"
+      ]
+    },
+    {
+      "id": "TRM016",
+      "term": "Sugars put in",
+      "meaning": "In the United States, the sugars put into a food during making or packaged as such, within the total sugars. Sugars naturally in the food are not part of them.",
+      "held_as": [
+        "LKP003",
+        "SBJ006"
+      ],
+      "defined_by": [
+        "REQ057"
+      ],
+      "data_requirements": [
+        "DRQ009"
+      ]
+    },
+    {
+      "id": "TRM017",
+      "term": "Claim and its kind",
+      "meaning": "A statement on a pack about the food, of one of five kinds: about what it contains, a comparison, a relationship to health, a lower risk of disease, or the absence of a substance.",
+      "held_as": [
+        "SBJ008",
+        "LKP006"
+      ],
+      "defined_by": [
+        "REQ017",
+        "REQ018",
+        "REQ048",
+        "REQ056"
+      ],
+      "data_requirements": [
+        "DRQ010",
+        "DRQ033"
+      ]
+    },
+    {
+      "id": "TRM018",
+      "term": "Claiming product and comparator",
+      "meaning": "The product whose pack makes a comparison claim, and the product the claim is measured against.",
+      "held_as": [
+        "ROL007",
+        "ROL008",
+        "REL004"
+      ],
+      "defined_by": [
+        "REQ018"
+      ],
+      "data_requirements": [
+        "DRQ010"
+      ]
+    },
+    {
+      "id": "TRM019",
+      "term": "Authorised supplier",
+      "meaning": "An organisation cleared to supply a particular ingredient or packaging item, for a stated period.",
+      "held_as": [
+        "ROL010",
+        "REL005"
+      ],
+      "defined_by": [
+        "REQ027",
+        "REQ028"
+      ],
+      "data_requirements": [
+        "DRQ014"
+      ]
+    },
+    {
+      "id": "TRM020",
+      "term": "Certification",
+      "meaning": "A certification a product holds from another party, for a stated period. It can be revoked.",
+      "held_as": [
+        "ROL011",
+        "ROL012",
+        "REL006"
+      ],
+      "defined_by": [
+        "REQ033"
+      ],
+      "data_requirements": [
+        "DRQ016"
+      ]
+    },
+    {
+      "id": "TRM021",
+      "term": "Responsible business",
+      "meaning": "The business a pack names as answerable for the product in a market: the business it is marketed under or, where that is not established in the market, the importer.",
+      "held_as": [
+        "ROL013",
+        "ROL014",
+        "REL007"
+      ],
+      "defined_by": [
+        "REQ042"
+      ],
+      "data_requirements": [
+        "DRQ026"
+      ]
+    },
+    {
+      "id": "TRM022",
+      "term": "Declared properties",
+      "meaning": "What a supplier's document states about what it supplied, with who issued it and whether the organisation checked each statement.",
+      "held_as": [
+        "ROL016",
+        "ROL017",
+        "ROL018",
+        "SBJ017",
+        "REL008",
+        "REL009"
+      ],
+      "defined_by": [
+        "REQ023",
+        "REQ031"
+      ],
+      "data_requirements": [
+        "DRQ012"
+      ]
+    },
+    {
+      "id": "TRM023",
+      "term": "Shelf life and date mark",
+      "meaning": "How long a product lasts under a storage condition, and the kind of date the pack shows for it, a use-by or a best-before date.",
+      "held_as": [
+        "SBJ009",
+        "LKP005"
+      ],
+      "defined_by": [
+        "REQ024",
+        "REQ026"
+      ],
+      "data_requirements": [
+        "DRQ013"
+      ]
+    },
+    {
+      "id": "TRM024",
+      "term": "Net quantity",
+      "meaning": "How much food is in the pack, as the pack states it.",
+      "held_as": [
+        "ATR019"
+      ],
+      "defined_by": [
+        "REQ052"
+      ],
+      "data_requirements": [
+        "DRQ007"
+      ]
     }
   ]
 }

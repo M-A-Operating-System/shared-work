@@ -120,7 +120,7 @@
   {
     "id": "SBJ005",
     "code": "ProductAllergens",
-    "definition": "There is one of these for each allergen a product declares in a market, either because it contains the allergen or because the allergen may be present. The allergen is a value from the list for that market, so a product sold in two markets has an entry for each. You can rely on it to say which allergens are declared, whether each is contained or only may be present, how each came to be associated with the product, and whether it is known only because a supplier said so. The entries are made by the business; the allergens each ingredient carries can be listed from the formulation, so an allergen left off can be seen. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model.",
+    "definition": "There is one of these for each allergen a product declares in a market, either because it contains the allergen or because the allergen may be present. The allergen is a value from the list for that market, so a product sold in two markets has an entry for each. You can rely on it to say which allergens are declared, whether each is contained or only may be present, how each came to be associated with the product, and whether it is known only because a supplier said so. For an ingredient, the entries state which allergens it carries, using the market list that applies to the product it goes into. The entries are made by the business; the allergens each ingredient carries can be listed from the formulation, so an allergen left off can be seen. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -155,7 +155,7 @@
   {
     "id": "SBJ006",
     "code": "ProductNutritionValues",
-    "definition": "There is one of these for each nutrient value shown on a pack, for each way it was arrived at. It belongs to the product itself, whether the product is playing the part of an ingredient, a variant or a finished product. You can rely on it for the value, how it was arrived at and how far it may vary. It is not the ingredient lines a calculated value rests on, which are the product's formulation, and it is not the claims made from a value, which are kept as claims.",
+    "definition": "There is one of these for each nutrient value shown on a pack, for each way it was arrived at. It belongs to the product itself, whether the product is playing the part of an ingredient, a variant or a finished product. You can rely on it for the value, how it was arrived at and how far it may vary. It is not the ingredient lines a calculated value rests on, which are the product's formulation, and it is not the claims made from a value, which are kept as claims. Where a value is declared for a market, it names the market and the amount it is stated for, so the same nutrient can be held once per market.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",

@@ -682,7 +682,7 @@
           {
             "lookup_code": "USEBY",
             "lookup_name": "Use by",
-            "lookup_description": "For foods that could soon become unsafe. After the date the food cannot be sold."
+            "lookup_description": "For foods that could soon become unsafe."
           },
           {
             "lookup_code": "BESTBEFORE",
@@ -1153,7 +1153,7 @@
       "fields": {
         "concept_code": "ProductAllergens",
         "concept_name": "ProductAllergens",
-        "concept_description": "There is one of these for each allergen a product declares in a market, either because it contains the allergen or because the allergen may be present. The allergen is a value from the list for that market, so a product sold in two markets has an entry for each. You can rely on it to say which allergens are declared, whether each is contained or only may be present, how each came to be associated with the product, and whether it is known only because a supplier said so. The entries are made by the business; the allergens each ingredient carries can be listed from the formulation, so an allergen left off can be seen. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model.",
+        "concept_description": "There is one of these for each allergen a product declares in a market, either because it contains the allergen or because the allergen may be present. The allergen is a value from the list for that market, so a product sold in two markets has an entry for each. You can rely on it to say which allergens are declared, whether each is contained or only may be present, how each came to be associated with the product, and whether it is known only because a supplier said so. For an ingredient, the entries state which allergens it carries, using the market list that applies to the product it goes into. The entries are made by the business; the allergens each ingredient carries can be listed from the formulation, so an allergen left off can be seen. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model.",
         "concept_parent": "SBJ001",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -1170,7 +1170,7 @@
       "fields": {
         "concept_code": "ProductNutritionValues",
         "concept_name": "ProductNutritionValues",
-        "concept_description": "There is one of these for each nutrient value shown on a pack, for each way it was arrived at. It belongs to the product itself, whether the product is playing the part of an ingredient, a variant or a finished product. You can rely on it for the value, how it was arrived at and how far it may vary. It is not the ingredient lines a calculated value rests on, which are the product's formulation, and it is not the claims made from a value, which are kept as claims.",
+        "concept_description": "There is one of these for each nutrient value shown on a pack, for each way it was arrived at. It belongs to the product itself, whether the product is playing the part of an ingredient, a variant or a finished product. You can rely on it for the value, how it was arrived at and how far it may vary. It is not the ingredient lines a calculated value rests on, which are the product's formulation, and it is not the claims made from a value, which are kept as claims. Where a value is declared for a market, it names the market and the amount it is stated for, so the same nutrient can be held once per market.",
         "concept_parent": "SBJ001",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -1872,7 +1872,7 @@
         "attribute_code": "ProductCompositionQuantityUsed",
         "attribute_name": "ProductCompositionQuantityUsed",
         "attribute_fqn_name": "ProductCompositionQuantityUsed",
-        "attribute_description": "How much of the ingredient or packaging item is used to make one of the product, such as one pack or one kilogram, as the formulation states it, in the unit given beside it, as measured at the time of use. This fact is kept in this one place for a formulation line.",
+        "attribute_description": "How much of the ingredient or packaging item goes into one unit of the product, such as one pack or one kilogram, in the unit shown beside it. This fact is kept in this one place for a formulation line.",
         "attribute_type": "FLOAT",
         "attribute_relationship": "REL001"
       },
@@ -2452,7 +2452,7 @@
         "attribute_code": "ProductAllergensIsFromIngredient",
         "attribute_name": "ProductAllergensIsFromIngredient",
         "attribute_fqn_name": "ProductAllergensIsFromIngredient",
-        "attribute_description": "Whether the allergen is carried into the product by one of its ingredients, worked out from the allergens its ingredients carry. For example, a biscuit declares wheat and milk and its flour carries wheat, so wheat is from an ingredient; milk, which no ingredient carries, is not, and can be checked. An allergen that an ingredient carries and the declaration leaves off is found by comparing the product's declaration with the allergens its ingredients carry. This fact is kept in this one place for a product's allergen. It is worked out from the facts it names and is never typed in.",
+        "attribute_description": "Whether the allergen is carried into the product by one of its ingredients, worked out from the allergens its ingredients carry. For example, a biscuit declares wheat and milk and its flour carries wheat, so wheat is from an ingredient; milk, which no ingredient carries, is not. This fact is kept in this one place for a product's allergen. It is worked out and never typed in.",
         "attribute_type": "BOOLEAN",
         "attribute_class": "PUBLIC",
         "attribute_concept": "SBJ005"
@@ -3624,7 +3624,178 @@
         "attribute_code": "ProductNutritionValuesValueUnit",
         "attribute_name": "ProductNutritionValuesValueUnit",
         "attribute_fqn_name": "ProductNutritionValuesValueUnit",
-        "attribute_description": "The unit the declared value itself is stated in, such as kilojoules, kilocalories, grams, milligrams or micrograms, according to the nutrient and the market. It is text because the shared list of units holds no kilojoules, milligrams or micrograms. This fact is kept in this one place for a nutrition value.",
+        "attribute_description": "The unit the declared value itself is stated in, such as kilojoules, kilocalories, grams, milligrams or micrograms, according to the nutrient and the market. This fact is kept in this one place for a nutrition value.",
+        "attribute_type": "TEXT",
+        "attribute_class": "PUBLIC",
+        "attribute_concept": "SBJ006"
+      },
+      "depends_on": [
+        23
+      ]
+    },
+    {
+      "seq": 152,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR109",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductAllergensAppliesFrom",
+        "attribute_name": "ProductAllergensAppliesFrom",
+        "attribute_fqn_name": "ProductAllergensAppliesFrom",
+        "attribute_description": "The first day this allergen entry applies, so that the allergen entry in force on a past date can be read. This fact is kept in this one place for a allergen entry.",
+        "attribute_type": "DATE",
+        "attribute_class": "PUBLIC",
+        "attribute_concept": "SBJ005"
+      },
+      "depends_on": [
+        22
+      ]
+    },
+    {
+      "seq": 153,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR110",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductAllergensAppliesUntil",
+        "attribute_name": "ProductAllergensAppliesUntil",
+        "attribute_fqn_name": "ProductAllergensAppliesUntil",
+        "attribute_description": "The last day this allergen entry applies. It is empty while the allergen entry is still in force. This fact is kept in this one place for a allergen entry.",
+        "attribute_type": "DATE",
+        "attribute_class": "PUBLIC",
+        "attribute_concept": "SBJ005"
+      },
+      "depends_on": [
+        22
+      ]
+    },
+    {
+      "seq": 154,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR111",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductNutritionValuesAppliesFrom",
+        "attribute_name": "ProductNutritionValuesAppliesFrom",
+        "attribute_fqn_name": "ProductNutritionValuesAppliesFrom",
+        "attribute_description": "The first day this nutrition value applies, so that the nutrition value in force on a past date can be read. This fact is kept in this one place for a nutrition value.",
+        "attribute_type": "DATE",
+        "attribute_class": "PUBLIC",
+        "attribute_concept": "SBJ006"
+      },
+      "depends_on": [
+        23
+      ]
+    },
+    {
+      "seq": 155,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR112",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductNutritionValuesAppliesUntil",
+        "attribute_name": "ProductNutritionValuesAppliesUntil",
+        "attribute_fqn_name": "ProductNutritionValuesAppliesUntil",
+        "attribute_description": "The last day this nutrition value applies. It is empty while the nutrition value is still in force. This fact is kept in this one place for a nutrition value.",
+        "attribute_type": "DATE",
+        "attribute_class": "PUBLIC",
+        "attribute_concept": "SBJ006"
+      },
+      "depends_on": [
+        23
+      ]
+    },
+    {
+      "seq": 156,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR113",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductShelfLivesAppliesFrom",
+        "attribute_name": "ProductShelfLivesAppliesFrom",
+        "attribute_fqn_name": "ProductShelfLivesAppliesFrom",
+        "attribute_description": "The first day this shelf life applies, so that the shelf life in force on a past date can be read. This fact is kept in this one place for a shelf life.",
+        "attribute_type": "DATE",
+        "attribute_class": "PUBLIC",
+        "attribute_concept": "SBJ009"
+      },
+      "depends_on": [
+        24
+      ]
+    },
+    {
+      "seq": 157,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR114",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductShelfLivesAppliesUntil",
+        "attribute_name": "ProductShelfLivesAppliesUntil",
+        "attribute_fqn_name": "ProductShelfLivesAppliesUntil",
+        "attribute_description": "The last day this shelf life applies. It is empty while the shelf life is still in force. This fact is kept in this one place for a shelf life.",
+        "attribute_type": "DATE",
+        "attribute_class": "PUBLIC",
+        "attribute_concept": "SBJ009"
+      },
+      "depends_on": [
+        24
+      ]
+    },
+    {
+      "seq": 158,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR115",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductOriginsAppliesFrom",
+        "attribute_name": "ProductOriginsAppliesFrom",
+        "attribute_fqn_name": "ProductOriginsAppliesFrom",
+        "attribute_description": "The first day this origin applies, so that the origin in force on a past date can be read. This fact is kept in this one place for a origin.",
+        "attribute_type": "DATE",
+        "attribute_class": "PUBLIC",
+        "attribute_concept": "SBJ010"
+      },
+      "depends_on": [
+        25
+      ]
+    },
+    {
+      "seq": 159,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR116",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductOriginsAppliesUntil",
+        "attribute_name": "ProductOriginsAppliesUntil",
+        "attribute_fqn_name": "ProductOriginsAppliesUntil",
+        "attribute_description": "The last day this origin applies. It is empty while the origin is still in force. This fact is kept in this one place for a origin.",
+        "attribute_type": "DATE",
+        "attribute_class": "PUBLIC",
+        "attribute_concept": "SBJ010"
+      },
+      "depends_on": [
+        25
+      ]
+    },
+    {
+      "seq": 160,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR117",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductNutritionValuesMarket",
+        "attribute_name": "ProductNutritionValuesMarket",
+        "attribute_fqn_name": "ProductNutritionValuesMarket",
+        "attribute_description": "The market the value is declared for, where it is for a declaration. It is empty for a value used only in working out another. This fact is kept in this one place for a nutrition value.",
         "attribute_type": "TEXT",
         "attribute_class": "PUBLIC",
         "attribute_concept": "SBJ006"

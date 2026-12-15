@@ -1,6 +1,6 @@
 # CPG - Product Definition Data Model Design Document
 
-This **Data Model Design Document** by **M&A Operating System** provides a single traceable review of one scoped area of a business: the business requirements that area works to, how those requirements translate into data requirements, and how those data requirements translate into a data model design. Every part of the design traces back to the requirement that made it necessary and to the source that evidences it, so that each statement can be followed in either direction. It is written in plain English for the business audience accountable for the area — the people best placed to say whether what it describes is true of their business, and who decide whether this design is recorded in a centralised Data Design Authority as the governed definition the organisation builds and reports on.
+This **Data Model Design Document** by **M&A Operating System** sets out the design for one area of a business: what the business needs, the data that needs, and the data model that holds it. Every part of the design traces back to the requirement that made it necessary and to the source that evidences it, so that each statement can be followed in either direction. It is written in plain English for the business audience accountable for the area — the people best placed to say whether what it describes is true of their business, and who decide whether this design is recorded in a centralised Data Design Authority as the governed definition the organisation builds and reports on.
 
 ## Document details
 
@@ -10,9 +10,9 @@ This **Data Model Design Document** by **M&A Operating System** provides a singl
 | Document date | 17 November 2026 |
 | Prepared by | M&A Operating System |
 
-**In brief.** This edition is built from published sources alone: the owner named beside each requirement is proposed, and has not yet confirmed it. The questions the design answers and the counts are in section 1.3. In this document, DDA means the Data Design Authority, the central register where the company's data model is kept, and CPG means consumer packaged goods. This is the lite edition; the full edition, which adds the source validation, the findings on what DDA already holds and the conformance of the design to DDA's standards, is available on request.
+**In brief.** This edition is built from published sources alone: the owner named beside each requirement is proposed, and has not yet confirmed it. The questions the design answers and the counts are in section 1.3. In this document, DDA means the Data Design Authority, the central register where the company's data model is kept, and CPG means consumer packaged goods. A full edition is available on request.
 
-**Identifiers.** REQ is a business requirement, DRQ a data requirement, SCI, SCO, SCS, SCA and SCQ an item in scope, out of scope, shared, an assumption and an open question, DOM an area (domain), ROL a role, REL a relationship, SBJ a concept (DDA's prefix, from "subject"), LKP a list of values, ATR an attribute and SRC a source. Identifiers are not reused.
+**Identifiers.** REQ is a business requirement, DRQ a data requirement, SCI, SCO, SCS, SCA and SCQ an item in scope, out of scope, shared, an assumption and an open question, DOM an area (domain), ROL a role, REL a relationship, SBJ a concept (DDA's prefix, from "subject"), LKP a list of values, ATR an attribute and SRC a source. Identifiers are never reissued, so a gap in a sequence is normal and does not mean text is missing.
 
 ## Table of Contents
 
@@ -30,6 +30,8 @@ This **Data Model Design Document** by **M&A Operating System** provides a singl
   - [2.6 What we need you to confirm](#26-what-we-need-you-to-confirm)
 - [3 Business Requirements](#3-business-requirements)
 - [4 Data Requirements](#4-data-requirements)
+  - [4.1 Terms](#41-terms)
+  - [4.2 Data requirements](#42-data-requirements)
 - [5 Data Model](#5-data-model)
   - [5.1 Diagrams](#51-diagrams)
     - [5.1.1 Roles Data Model](#511-roles-data-model)

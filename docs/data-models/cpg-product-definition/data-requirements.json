@@ -221,7 +221,8 @@
     "must_record": [
       "Each nutrition value shown on pack, the amount and unit it is stated for, the unit the value itself is stated in, how it was arrived at, and how far it may vary",
       "For a calculated value, the allowance made for the edible part, for weight change in preparation and for nutrient loss",
-      "For a United States declaration, how much of the sugars were put in, for each product and ingredient"
+      "For a United States declaration, how much of the sugars were put in, for each product and ingredient",
+      "The market a declaration is made for, where a value is stated for a market"
     ],
     "must_answer": [
       "What are this product's nutrition values, how was each arrived at, and how far may each vary?",
@@ -830,7 +831,7 @@
     "must_answer": [
       "Which of the products that have variants are the groupings, and which are the variants?"
     ],
-    "temporality": "as-at",
+    "temporality": "current",
     "must_prevent": [],
     "status": "active",
     "withdrawn_reason": null,

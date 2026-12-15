@@ -410,7 +410,7 @@
     ],
     "type": "practitioner",
     "establishes": "Both the safe life and the quality life of a food are considered, and its shelf life is limited by whichever is shorter.",
-    "why_included": "States what limits a shelf life. It does not say that an ingredient's own life limits the product's, and the design does not assume it does.",
+    "why_included": "States what limits a shelf life.",
     "status": "active",
     "withdrawn_reason": null,
     "applies": "United Kingdom"

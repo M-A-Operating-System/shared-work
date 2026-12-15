@@ -4,7 +4,7 @@
     "subject_id": null,
     "relationship_id": "REL001",
     "code": "ProductCompositionQuantityUsed",
-    "definition": "How much of the ingredient or packaging item is used to make one of the product, such as one pack or one kilogram, as the formulation states it, in the unit given beside it, as measured at the time of use. This fact is kept in this one place for a formulation line.",
+    "definition": "How much of the ingredient or packaging item goes into one unit of the product, such as one pack or one kilogram, in the unit shown beside it. This fact is kept in this one place for a formulation line.",
     "datatype": "FLOAT",
     "lookup_id": null,
     "nature": "observed",
@@ -913,7 +913,7 @@
     "subject_id": "SBJ005",
     "relationship_id": null,
     "code": "ProductAllergensIsFromIngredient",
-    "definition": "Whether the allergen is carried into the product by one of its ingredients, worked out from the allergens its ingredients carry. For example, a biscuit declares wheat and milk and its flour carries wheat, so wheat is from an ingredient; milk, which no ingredient carries, is not, and can be checked. An allergen that an ingredient carries and the declaration leaves off is found by comparing the product's declaration with the allergens its ingredients carry. This fact is kept in this one place for a product's allergen. It is worked out from the facts it names and is never typed in.",
+    "definition": "Whether the allergen is carried into the product by one of its ingredients, worked out from the allergens its ingredients carry. For example, a biscuit declares wheat and milk and its flour carries wheat, so wheat is from an ingredient; milk, which no ingredient carries, is not. This fact is kept in this one place for a product's allergen. It is worked out and never typed in.",
     "datatype": "BOOLEAN",
     "lookup_id": null,
     "nature": "derived",
@@ -2884,7 +2884,7 @@
     "subject_id": "SBJ006",
     "relationship_id": null,
     "code": "ProductNutritionValuesValueUnit",
-    "definition": "The unit the declared value itself is stated in, such as kilojoules, kilocalories, grams, milligrams or micrograms, according to the nutrient and the market. It is text because the shared list of units holds no kilojoules, milligrams or micrograms. This fact is kept in this one place for a nutrition value.",
+    "definition": "The unit the declared value itself is stated in, such as kilojoules, kilocalories, grams, milligrams or micrograms, according to the nutrient and the market. This fact is kept in this one place for a nutrition value.",
     "datatype": "TEXT",
     "lookup_id": null,
     "nature": "observed",
@@ -2902,6 +2902,244 @@
     "evidence_source_ids": [
       "SRC069",
       "SRC070"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "ATR109",
+    "subject_id": "SBJ005",
+    "relationship_id": null,
+    "code": "ProductAllergensAppliesFrom",
+    "definition": "The first day this allergen entry applies, so that the allergen entry in force on a past date can be read. This fact is kept in this one place for a allergen entry.",
+    "datatype": "DATE",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": true,
+    "critical": false,
+    "classification": "PUBLIC",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ008"
+    ],
+    "evidence_source_ids": [
+      "SRC028",
+      "SRC043",
+      "SRC044"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "ATR110",
+    "subject_id": "SBJ005",
+    "relationship_id": null,
+    "code": "ProductAllergensAppliesUntil",
+    "definition": "The last day this allergen entry applies. It is empty while the allergen entry is still in force. This fact is kept in this one place for a allergen entry.",
+    "datatype": "DATE",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": false,
+    "critical": false,
+    "classification": "PUBLIC",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ008"
+    ],
+    "evidence_source_ids": [
+      "SRC028",
+      "SRC043",
+      "SRC044"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "ATR111",
+    "subject_id": "SBJ006",
+    "relationship_id": null,
+    "code": "ProductNutritionValuesAppliesFrom",
+    "definition": "The first day this nutrition value applies, so that the nutrition value in force on a past date can be read. This fact is kept in this one place for a nutrition value.",
+    "datatype": "DATE",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": true,
+    "critical": false,
+    "classification": "PUBLIC",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ009"
+    ],
+    "evidence_source_ids": [
+      "SRC011"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "ATR112",
+    "subject_id": "SBJ006",
+    "relationship_id": null,
+    "code": "ProductNutritionValuesAppliesUntil",
+    "definition": "The last day this nutrition value applies. It is empty while the nutrition value is still in force. This fact is kept in this one place for a nutrition value.",
+    "datatype": "DATE",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": false,
+    "critical": false,
+    "classification": "PUBLIC",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ009"
+    ],
+    "evidence_source_ids": [
+      "SRC011"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "ATR113",
+    "subject_id": "SBJ009",
+    "relationship_id": null,
+    "code": "ProductShelfLivesAppliesFrom",
+    "definition": "The first day this shelf life applies, so that the shelf life in force on a past date can be read. This fact is kept in this one place for a shelf life.",
+    "datatype": "DATE",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": true,
+    "critical": false,
+    "classification": "PUBLIC",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ013"
+    ],
+    "evidence_source_ids": [
+      "SRC022"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "ATR114",
+    "subject_id": "SBJ009",
+    "relationship_id": null,
+    "code": "ProductShelfLivesAppliesUntil",
+    "definition": "The last day this shelf life applies. It is empty while the shelf life is still in force. This fact is kept in this one place for a shelf life.",
+    "datatype": "DATE",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": false,
+    "critical": false,
+    "classification": "PUBLIC",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ013"
+    ],
+    "evidence_source_ids": [
+      "SRC022"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "ATR115",
+    "subject_id": "SBJ010",
+    "relationship_id": null,
+    "code": "ProductOriginsAppliesFrom",
+    "definition": "The first day this origin applies, so that the origin in force on a past date can be read. This fact is kept in this one place for a origin.",
+    "datatype": "DATE",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": true,
+    "critical": false,
+    "classification": "PUBLIC",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ018"
+    ],
+    "evidence_source_ids": [
+      "SRC006"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "ATR116",
+    "subject_id": "SBJ010",
+    "relationship_id": null,
+    "code": "ProductOriginsAppliesUntil",
+    "definition": "The last day this origin applies. It is empty while the origin is still in force. This fact is kept in this one place for a origin.",
+    "datatype": "DATE",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": false,
+    "critical": false,
+    "classification": "PUBLIC",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ018"
+    ],
+    "evidence_source_ids": [
+      "SRC006"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "ATR117",
+    "subject_id": "SBJ006",
+    "relationship_id": null,
+    "code": "ProductNutritionValuesMarket",
+    "definition": "The market the value is declared for, where it is for a declaration. It is empty for a value used only in working out another. This fact is kept in this one place for a nutrition value.",
+    "datatype": "TEXT",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": false,
+    "critical": false,
+    "classification": "PUBLIC",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ009"
+    ],
+    "evidence_source_ids": [
+      "SRC011"
     ],
     "status": "active",
     "withdrawn_reason": null

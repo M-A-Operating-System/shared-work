@@ -664,7 +664,7 @@
       {
         "code": "USEBY",
         "name": "Use by",
-        "definition": "For foods that could soon become unsafe. After the date the food cannot be sold."
+        "definition": "For foods that could soon become unsafe."
       },
       {
         "code": "BESTBEFORE",

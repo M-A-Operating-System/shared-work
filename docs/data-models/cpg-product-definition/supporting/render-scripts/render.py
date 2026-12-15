@@ -223,7 +223,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
         return "New" if not i else f"[{i}]({BASE}/{kind}/{i})"
 
     def req_links(ids: list[str]) -> str:
-        return " · ".join(link(i) for i in ids if i in req_by)
+        return " · ".join(link(i) for i in ids if i in req_by or i.startswith("DRQ"))
 
     out: list[str] = []
     w = out.append
@@ -304,15 +304,15 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("| Kept in | What is kept |")
     w("|---|---|")
-    w("| [Product](#sbj001) | The reduced-sugar biscuit as a product of its own. It is not grouped with the original under the logical product, because it differs in recipe and not only in size, format or pack count; the original's successor is recorded on its general record. |")
+    w("| [Product](#sbj001) | The reduced-sugar biscuit as a product of its own. It is not grouped with the original under the logical product, because it differs in recipe and not only in size, format or pack count; the original's successor is recorded on its Master record (SCO011). |")
     w("| [Product Identifiers](#sbj002) | Its own trade item number, because it is a different product. |")
     w("| [Product Formulation Versions](#sbj003) | Its own formulation: version 1, in force from 1 March 2027. |")
     w("| [Product Composition](#rel001) (relationship) | One line for each ingredient, such as wheat flour, with the quantity used and its unit, and the place of each food ingredient in the declared list. |")
-    w("| [Product Nutrition Values](#sbj006) | The new declared sugars value, per 100 g for the United Kingdom and per serving for the United States, with how it was arrived at and how far it may vary. |")
+    w("| [Product Nutrition Values](#sbj006) | The new declared sugars value, once for the United Kingdom stated per 100 g and once for the United States stated per 55 g serving, each with the market, how it was arrived at and how far it may vary. |")
     w("| [Product Allergens](#sbj005) | In the United Kingdom, Cereals containing gluten (GB), which covers the oats and the wheat; in the United States, Wheat (US). |")
     w("| [Product Markets](#sbj019) | The United Kingdom from 1 March 2027, and the United States from the same day. |")
     w("| [Product Label Items](#sbj007) | The date mark in the United Kingdom, which the market requires, with what the pack prints. In the United States the date mark is not required. |")
-    w("| [Product Claims](#sbj008) | In the United Kingdom, a claim of reduced sugar that compares the biscuit with the original, with the difference worked out from the two declared sugars values. |")
+    w("| [Product Claims](#sbj008) | In the United Kingdom, a claim of reduced sugar that names sugars as its nutrient and compares the biscuit with the original, which is the product it is compared with. |")
     w("| [Product Identity Changes](#sbj012) | The sugar reduction, recorded against the original product: it moved a declared nutrition value beyond the tolerance and customers were expected to notice, so it made a different product, and the reason is recorded. |")
     w("")
 
@@ -340,7 +340,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("### 2.4 Shared with other models")
     w("")
-    w("Legal Entities and Documents are held in DDA already and are used by this design. This design adds to Documents a list of kinds of document and two relationships, one to the organisation that issues a document and one to the products it declares properties of. Products is held in DDA as an area but has no concepts yet, and this design adds them.")
+    w("Legal Entities and Documents are held in DDA already and are used by this design. This design adds to Documents a list of kinds of document, a concept for what a document declares and two relationships, one to the organisation that issues a document and one to the products it declares properties of. Products is held in DDA as an area but has no concepts yet, and this design adds them.")
     w("")
     w("| ID | Shared area | In DDA |")
     w("|---|---|---|")
@@ -349,7 +349,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("### 2.5 Assumptions and design rules")
     w("")
-    w("Some of these are assumptions that may prove untrue and others are rules the design follows. The owner of the matter is asked to confirm both.")
+    w("Some of these are assumptions that may prove untrue and others are rules the design follows. The owner of the matter each concerns is asked to confirm both, in the same way as a requirement.")
     w("")
     w("| ID | Assumption or rule |")
     w("|---|---|")
@@ -396,11 +396,37 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # ---- 4 data requirements
     w("## 4 Data Requirements")
     w("")
-    w("What the business must keep, the questions it must be able to answer, and the mistakes the design guards against. *When* says whether the answer is needed for today only, for any past date, or both. Some of the rules in the column headed Rule the design keeps are built into the structure: how many of a concept may sit under another (5.5), the dates kept on a relationship (5.4) and the rules stated beside a fact (5.7). The rest, such as one picture for each side of a product in a period, are rules that the people who keep the data uphold. Where an answer is needed for a past date, the facts behind it are held with the dates they apply from and to. Each row links back to the requirements it serves.")
+    w("### 4.1 Terms")
     w("")
-    w("| ID | The business must keep | It must be able to answer | When | Mistakes it must prevent | Rule the design keeps | Requirements |")
+    w("The requirements use these terms. Each is given its meaning once here, with the requirements and data requirements that rest on it and how the design holds it: as an area, a role, a relationship, a concept, an attribute or a value in a list.")
+    w("")
+    w("| ID | Term | What it means | Defined by | Data requirements | Held in the design as |")
+    w("|---|---|---|---|---|---|")
+    held_name: dict[str, str] = {}
+    held_kind: dict[str, str] = {}
+    for d_ in doms:
+        held_name[d_["id"]] = dname(d_["id"]); held_kind[d_["id"]] = "area"
+    for x_ in roles:
+        held_name[x_["id"]] = x_["name"]; held_kind[x_["id"]] = "role"
+    for x_ in verbs:
+        held_name[x_["id"]] = plain(x_["code"]); held_kind[x_["id"]] = "relationship"
+    for x_ in subjects:
+        held_name[x_["id"]] = plain(x_["code"]); held_kind[x_["id"]] = "concept"
+    for x_ in lookups:
+        held_name[x_["id"]] = LOOKUP_TITLE.get(x_["code"], plain(x_["code"])); held_kind[x_["id"]] = "list of values"
+    for x_ in attrs:
+        held_name[x_["id"]] = plain(x_["code"]); held_kind[x_["id"]] = "attribute"
+    for t_ in scope["terms"]:
+        held = "<br>".join(f"{held_kind[h]}: [{held_name[h]}](#{h.lower()})" for h in t_["held_as"])
+        w(f"| {t_['id']} | **{t_['term']}** | {t_['meaning']} | {req_links(t_['defined_by'])} | {req_links(t_['data_requirements'])} | {held} |")
+    w("")
+    w("### 4.2 Data requirements")
+    w("")
+    w("What the business must keep, the questions it must be able to answer, and the mistakes the design guards against. *When* says whether the answer is needed for today only, or as at any date including today. Some of the rules in the column headed Rule the design keeps are built into the structure: how many of a concept may sit under another (5.5), the dates kept on a relationship (5.4) and the rules stated beside a fact (5.7). The rest, such as one picture for each side of a product in a period, are rules that the people who keep the data uphold. Where an answer is needed for a past date, the facts behind it are held with the dates they apply from and to. Each row links back to the requirements it serves.")
+    w("")
+    w("| ID | The business must keep | It must be able to answer | When | Mistakes it guards against | Rule the design keeps | Requirements |")
     w("|---|---|---|---|---|---|---|")
-    when = {"current": "Today", "as-at": "On any past date", "both": "Today and on any past date"}
+    when = {"current": "Today only", "as-at": "As at any date, including today", "both": "Today and as at any past date"}
 
     def cell(items: list[str]) -> str:
         return "<br>".join(items) if items else "—"
@@ -416,7 +442,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w(sect5)
     w("")
     mdl = load(pkg / "scope.json")["model"]
-    w(f"**The model.** DDA already holds a model for this field, **{mdl['name']}** ({mdl['dda_id']}), with nothing yet in it. The design gathers the {words(len(verbs))} relationships in 5.4 into it, and the {words(len(roles))} roles in 5.3 are reached through them. Its description reads:")
+    w(f"**The model.** DDA already holds a model for this field, **{mdl['name']}** ({mdl['dda_id']}), with nothing yet in it. The design gathers the {words(len(verbs))} relationships in 5.4 into it, and the {words(len(roles))} roles in 5.3 are reached through them. The description proposed for it reads:")
     w("")
     w(f"> {mdl['description']}")
     w("")
@@ -553,7 +579,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
             if code == "MasterCrossRefTypes":
                 w("Adds three identifier types for products, the trade item number, the organisation's own material number and a supplier's part number, to the existing list of identifier types, which already covers identifiers of legal entities.")
             else:
-                w(l["definition"] + " DDA already holds this list, created without values. This design adds these six values. The proposed manufacturing model is expected to add one more, for cases.")
+                w(l["definition"] + " DDA already holds this list, created without values. This design adds these six values.")
         elif l["dda_action"] == "reuse":
             w(l.get("used_here") or "")
         else:
