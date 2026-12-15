@@ -260,7 +260,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     for q in ("If a recipe is reformulated to cut sugar by 30%, which products and claims about sugar does that reach?",
               "Why was a change to a product treated as a different product, or as the same one?",
-              "A supplier changes what is inside an ingredient. Which of our labels does that reach?",
+              "A supplier changes what is inside an ingredient. Which products use it, so that their labels can be checked?",
               "Which allergens does each ingredient of this product carry, and does the declaration in each market include them?",
               "Which suppliers may supply this ingredient today, and which could on a past date?",
               "Which of this ingredient's stated properties did we check, and which did we take on the supplier's word?",
@@ -270,7 +270,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     tail = (f"names the region each of the {len(countries)} countries in the existing country list sits in, and reuses " if countries else "and reuses ")
     lists_word = "list" if n_lk_re == 1 else "lists"
     w(f"This design creates {words(n_concept_new)} concepts, {words(len(roles))} roles, {words(n_rel_new)} relationships and {words(n_lk_new)} lists of values in DDA, gathers the relationships into the existing {load(pkg / 'scope.json')['model']['name']} model, adds {words(ext_vals)} values to {words(n_lk_ext)} existing {'list' if n_lk_ext == 1 else 'lists'}, "
-      + tail + f"{words(n_dom_re)} existing domains, {words(n_con_re)} existing concepts and {words(n_lk_re)} existing {lists_word} of values.")
+      + tail + f"{words(n_dom_re)} existing domains, {words(n_con_re)} existing concepts and {words(n_lk_re)} existing {lists_word} of values unchanged.")
     w("")
     w("|  | Count |")
     w("|---|---|")
@@ -291,7 +291,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("The example follows one question from the business, through the requirements and data requirement behind it, to the facts the design keeps. The product and the values are an illustration, and are not data held by the design.")
     w("")
     sc_id = next(s for s in state["scenarios"] if s["question"].startswith("Why was a change to a product treated"))
-    w(f"**The question.** {sc_id['question']} A company reduces the sugar in its oat biscuit, a 200 g pack sold in the United Kingdom and the United States, by 30% from 1 March 2027.")
+    w(f"**The question.** {sc_id['question']} A company reduces the sugar in its oat biscuit, a 200 g pack sold in the United Kingdom and the United States, by 30% from 1 March 2027, and withdraws the original on 28 February 2027.")
     w("")
     w(f"**The requirements behind it.** A recipe change makes a different product only when it alters something the pack must show and the business expects customers to notice ({link('REQ009')}); a change of net content, size, pack count or a certification mark that matters to the buyer always does ({link('REQ052')}); and the business decides whether customers were expected to notice, and says why ({link('REQ053')}).")
     w("")
@@ -452,7 +452,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("#### 5.1.1 Roles Data Model")
     w("")
-    w("One diagram of every role. Each box is an area of the business, and holds the roles that area plays. An arrow joins the two roles of a relationship, labelled with its verb, and runs between boxes wherever the two roles belong to different areas. The same product can play several roles at once, which is why its roles share a box.")
+    w("One diagram of every role. Each box is an area of the business, and holds the roles that area plays. An arrow joins the two roles of a relationship, labelled with its verb. Some arrows stay inside one box and some run between boxes. The same product can play several roles at once, which is why its roles share a box.")
     w("")
     w("```mermaid")
     w("flowchart LR")

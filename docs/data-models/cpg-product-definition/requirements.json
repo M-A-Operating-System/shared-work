@@ -116,7 +116,7 @@
   {
     "id": "REQ009",
     "category": "Identity",
-    "statement": "A change to the recipe of a product makes a different product only when both of these are true: the change alters the list of ingredients or an allergen statement, or moves a declared nutrition value by more than the market's tolerance allows, and the business expects its customers or shoppers to tell the difference. A small change that does neither, such as a little less salt that stays within the tolerance, is the same product. These two tests decide changes made over time to the recipe of one product; a recipe that differs between markets is covered by REQ058.",
+    "statement": "A change to the recipe of a product makes a different product only when both tests are met. First test: the change alters the list of ingredients or an allergen statement, or moves a declared nutrition value by more than the market's tolerance allows. Second test: the business expects its customers or shoppers to tell the difference. A small change that fails the first test, such as a little less salt that stays within the tolerance, is the same product. These two tests decide changes made over time to the recipe of one product; a recipe whose ingredients or quantities differ between markets is covered by REQ058.",
     "owner": "Regulatory lead",
     "subgroup_id": null,
     "satisfied_by": "model",
@@ -446,7 +446,7 @@
   {
     "id": "REQ032",
     "category": "Sourcing",
-    "statement": "A supplier must tell the organisation of changes in an ingredient's composition that could affect its safety, packaging, design or processing. The organisation also needs to learn of any change to the ingredient's declared contents, allergens, shelf life or nutrition, and of any loss of a site's certification.",
+    "statement": "A supplier must tell the organisation of changes in an ingredient's composition that could affect its safety, packaging, design or processing. The organisation also needs to learn of any change to the ingredient's declared contents, allergens, shelf life or nutrition, and of any loss of a site's certification. The loss of a site's certification is out of scope (SCO014).",
     "owner": "Procurement lead",
     "subgroup_id": null,
     "satisfied_by": "model",
@@ -809,7 +809,7 @@
     "satisfied_by": "model",
     "status": "active",
     "withdrawn_reason": null,
-    "statement": "In the United States the sugars a food declares as put in are those put in during processing or packaged as such, such as sugar, syrups, honey and juice concentrated beyond its own sugar. Sugars that are naturally in the food, such as milk sugar, are counted in the total sugars only. Some juice concentrate is left out, according to how the finished product uses it. Where a food holds both natural and put-in sugars, the manufacturer keeps records to verify the amount declared.",
+    "statement": "In the United States the sugars a food declares as put in are those put in during processing or packaged as such, such as sugar, syrups, honey and juice concentrated beyond its own sugar. Sugars that are naturally in the food, such as milk sugar, are counted in the total sugars only. Some juice concentrate is not counted as sugars put in, according to how the finished product uses it. Where a food holds both natural and put-in sugars, the manufacturer keeps records to verify the amount declared.",
     "source_ids": [
       "SRC070"
     ]
@@ -822,7 +822,7 @@
     "satisfied_by": "model",
     "status": "active",
     "withdrawn_reason": null,
-    "statement": "Where the recipes a product has in two markets differ, they are different products whether or not the two tests in REQ009 are met, because each market's pack declares its own recipe and identifiers distinguish products whose declared information differs. This is the design's own reading of the identity rules, and confirmation is asked in SCQ006.",
+    "statement": "Where the ingredients or the quantities of a product's recipe differ between two markets, the products sold in those markets are different products whether or not the two tests in REQ009 are met, because the list of ingredients each pack declares then differs. A difference only in how the same recipe is declared, such as allergen names, nutrition units or label language, does not make a different product. This is the design's own reading of the identity rules.",
     "source_ids": [
       "SRC065",
       "SRC066"

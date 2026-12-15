@@ -173,7 +173,7 @@
     },
     {
       "id": "SCA004",
-      "statement": "This design is built from published sources alone. The owner named for each requirement is proposed from those sources."
+      "statement": "The owners named in section 3 are proposals until they are confirmed (see 2.6)."
     },
     {
       "id": "SCA005",
@@ -283,7 +283,7 @@
     },
     {
       "id": "SCQ006",
-      "note": "Whether a recipe that differs between two markets makes two products, each with its own identifier and formulation (requirement REQ058 and assumption SCA025). It multiplies the products held for every market where the recipe differs.",
+      "note": "Whether a recipe whose ingredients or quantities differ between two markets makes two products, each with its own identifier and formulation (requirement REQ058 and assumption SCA025). It multiplies the products held for every market where the recipe differs.",
       "owner": "Regulatory lead"
     }
   ],
@@ -372,7 +372,7 @@
     {
       "id": "TRM001",
       "term": "Product",
-      "meaning": "Anything the organisation sells, or buys in order to make something it sells. A product can be a finished good, an ingredient or a packaging item.",
+      "meaning": "Anything the organisation sells, or buys in order to make something it sells. It also covers a part-made good the organisation makes and uses itself, and a logical product that groups variants. A product can be a finished good, an ingredient or a packaging item.",
       "held_as": [
         "DOM001",
         "SBJ001"
@@ -499,7 +499,7 @@
     {
       "id": "TRM009",
       "term": "A different product",
-      "meaning": "A product whose identity differs from another's, so that it needs its own identifier and formulation. A change of net content, size, pack count or a certification mark that matters to the buyer, a recipe that differs between markets, or a recipe change that passes both tests, makes one.",
+      "meaning": "A product whose identity differs from another's, so that it needs its own identifier and formulation. A change of net content, size, pack count or a certification mark that matters to the buyer, a recipe whose ingredients or quantities differ between markets, or a recipe change that passes both tests, makes one.",
       "held_as": [
         "SBJ012",
         "ATR063",

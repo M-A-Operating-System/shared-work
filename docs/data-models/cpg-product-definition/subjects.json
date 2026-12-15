@@ -339,7 +339,7 @@
   {
     "id": "SBJ012",
     "code": "ProductIdentityChanges",
-    "definition": "There is one of these for each change made to a product that affects what it is. You can rely on it to say whether the change made a different product or only a new formulation version of the same one, which of the two tests for a recipe change it met, and why. It is not the new formulation version itself, which is kept with the formulation, and a different product that results is a product of its own. A change is recorded against the product as it was before the change.",
+    "definition": "There is one of these for each change made to a product that affects what it is. You can rely on it to say whether the change made a different product or only a new formulation version of the same one, which of the two tests for a recipe change it met, or whether the recipes differ between markets, and why. It is not the new formulation version itself, which is kept with the formulation, and a different product that results is a product of its own. A change is recorded against the product as it was before the change.",
     "kind": "occurrence",
     "mastery": "mastered",
     "domain_id": "DOM001",
