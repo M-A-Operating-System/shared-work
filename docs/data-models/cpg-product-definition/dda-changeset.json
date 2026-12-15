@@ -1321,7 +1321,7 @@
       "fields": {
         "concept_code": "ProductCPGDefinition",
         "concept_name": "ProductCPGDefinition",
-        "concept_description": "There is one of these for each product that has a consumer goods fact to record, such as the name the law requires on its pack and how much its pack contains; a product of another industry has none. You can rely on it for those facts and for whether the product is a Logical or a Local product, which is recorded only for a product that groups variants or is one. It is not the product's own name and identity, which every industry shares, and it is not what the product is made from, its allergens or its labels, which are kept separately.",
+        "concept_description": "There is one of these for each product that has a consumer goods fact to record, such as the name the law requires on its pack, how much its pack contains and whether sugars are put into it; a product of another industry has none. You can rely on it for those facts and for whether the product is a Logical or a Local product, which is recorded only for a product that groups variants or is one. It is not the product's own name and identity, which every industry shares, and it is not what the product is made from, its allergens or its labels, which are kept separately.",
         "concept_parent": "SBJ001",
         "concept_parent_rel": "ONE_TO_ONE_OPTIONAL"
       },
@@ -3840,6 +3840,25 @@
       "depends_on": [
         20,
         10
+      ]
+    },
+    {
+      "seq": 163,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR120",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductCPGDefinitionHasSugarsPutIn",
+        "attribute_name": "ProductCPGDefinitionHasSugarsPutIn",
+        "attribute_fqn_name": "ProductCPGDefinitionHasSugarsPutIn",
+        "attribute_description": "Whether sugars are put into the product during making or packing, or come into it through an ingredient that has sugar put in, such as jam, syrup or concentrated fruit juice. Yes means they do; no means none do. It says nothing of how much, which is the nutrition value. It is empty for a grouping of variants, which has no recipe of its own, and until the regulatory lead has judged it. This fact is kept in this one place for a product.",
+        "attribute_type": "BOOLEAN",
+        "attribute_class": "PUBLIC",
+        "attribute_concept": "SBJ022"
+      },
+      "depends_on": [
+        32
       ]
     }
   ]

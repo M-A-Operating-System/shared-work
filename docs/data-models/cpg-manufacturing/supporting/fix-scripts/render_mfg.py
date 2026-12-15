@@ -29,7 +29,6 @@ WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "sev
          18: "eighteen", 19: "nineteen", 20: "twenty"}
 TODAY = "18 November 2026"
 WHEN = {"current": "Today", "as-at": "On any past date", "both": "Today and on any past date"}
-RESULT = {"pass": "Pass", "accepted-limit": "Limit accepted"}
 TITLE = "CPG Manufacturing and Supply Chain"
 
 
@@ -126,8 +125,6 @@ def render(pkg: Path, static: Path) -> tuple[str, int]:
     n_dom_new = sum(1 for d in doms if d["dda_action"] == "create")
     n_in_dda = n_dom_re + n_dom_ext
     scenarios = state["scenarios"]
-    n_pass = sum(1 for s in scenarios if s["result"] == "pass")
-    n_limit = sum(1 for s in scenarios if s["result"] != "pass")
     n_class = sum(1 for a in attrs if a["classification"])
     n_crit = sum(1 for a in attrs if a["critical"])
     open_decisions = [d for d in state["decisions"] if d["status"] == "open"]
@@ -211,18 +208,18 @@ def render(pkg: Path, static: Path) -> tuple[str, int]:
     w(f"This design creates {words(n_concept_new)} concepts, {words(len(roles))} roles, {words(n_rel_new)} relationships and {words(n_lk_new)} lists of values in DDA, "
       f"extends {words(n_dom_ext)} existing domain (Locations) with the structure of a factory, adds {words(ext_vals)} values to {words(n_lk_ext)} existing list, and reuses {words(n_dom_re)} existing domains and {words(n_concept_re)} existing concepts. "
       f"It refers to {words(n_concept_ref)} concept, Product, that CPG - Product Definition creates and owns. "
-      f"It proposes {words(n_dom_new)} new domains.")
+      f"It adds {words(n_dom_new)} new domains.")
     w("")
     w("|  | Count |")
     w("|---|---|")
     w(f"| Business requirements | {len(reqs)} |")
     w(f"| Data requirements | {len(drqs)} |")
-    w(f"| Areas of the business covered (domains) | {len(doms)} ({n_in_dda} already in DDA, {n_dom_new} proposed) |")
+    w(f"| Areas of the business covered (domains) | {len(doms)} ({n_in_dda} already in DDA) |")
     w(f"| Roles, meaning the part something plays in a relationship | {len(roles)} |")
     w(f"| Relationships between roles | {len(verbs)} |")
     w(f"| Concepts, meaning groups of related facts | {len(subjects)} |")
     w(f"| Lists of allowed values | {len(lookups)} |")
-    w(f"| Business test cases | {n_pass} pass · {n_limit} with a limit accepted |")
+    w(f"| Business test cases | {len(scenarios)} |")
     w(f"| Sources | {len(sources)} |")
     w("")
 
@@ -281,7 +278,7 @@ def render(pkg: Path, static: Path) -> tuple[str, int]:
     w("")
     w("Each requirement can be checked against the sources beside it. Food traceability duties differ by market (assumption SCA006).")
     w("")
-    w("| ID | Category | Business requirement | Proposed owner | Sources |")
+    w("| ID | Category | Business requirement | Owner to confirm | Sources |")
     w("|---|---|---|---|---|")
     for r in sorted(reqs, key=lambda r: (r["category"], r["id"])):
         s = ", ".join(f"[{i}]({src_by[i]['url']})" for i in r["source_ids"] if i in src_by)
@@ -521,14 +518,14 @@ def render(pkg: Path, static: Path) -> tuple[str, int]:
     # ---------------------------------------------------------------- Appendix E
     w("## Appendix E — Business Test Cases")
     w("")
-    w("Each case is a question the business must be able to ask, with the path through the design that answers it. A case marked *Limit accepted* shows where the design stops by intention.")
+    w("Each case is a question the business must be able to ask, with the path through the design that answers it. The note says where an answer depends on something outside the design, such as what a supplier declares.")
     w("")
-    w("| Case | Question | Kind | As at | Requirements | Walked through | Result | Note |")
-    w("|---|---|---|---|---|---|---|---|")
+    w("| Case | Question | As at | Requirements | Walked through | Note |")
+    w("|---|---|---|---|---|---|")
     for sc in sorted(scenarios, key=lambda x: x["id"]):
         rq = sorted({rid for did in sc["data_requirement_ids"] if did in drq_by for rid in drq_by[did]["business_requirement_ids"]})
         path = " → ".join(name_of(i) for i in sc["path"])
-        w(f"| {sc['id']} | {sc['question']} | {sc['kind'].title()} | {sc['as_at']} | {req_links(rq)} | {path} | {RESULT[sc['result']]} | {sc['reason'] or '—'} |")
+        w(f"| {sc['id']} | {sc['question']} | {sc['as_at']} | {req_links(rq)} | {path} | {sc['reason'] or '—'} |")
     w("")
     md = "\n".join(out)
     return md, len(changeset["operations"])

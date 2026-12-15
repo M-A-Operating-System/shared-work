@@ -827,5 +827,20 @@
       "SRC065",
       "SRC066"
     ]
+  },
+  {
+    "id": "REQ059",
+    "category": "Declaration",
+    "owner": "Regulatory lead",
+    "subgroup_id": null,
+    "satisfied_by": "model",
+    "status": "active",
+    "withdrawn_reason": null,
+    "statement": "A food may be described as having no sugars put in only where no sugar has been put into it during making or packing and none of its ingredients brings sugar in, such as jam, jelly or concentrated fruit juice. In the United States the food it resembles must normally contain sugars put in. In the European Union and the United Kingdom the test is that it contains no sweetening sugars and no other food used for its sweetening properties.",
+    "source_ids": [
+      "SRC075",
+      "SRC076",
+      "SRC070"
+    ]
   }
 ]

@@ -737,20 +737,39 @@
     },
     {
       "id": "SCN048",
-      "question": "How much of this product's sugars were put in, and which ingredients bring them?",
+      "question": "How much of this product's sugars were put in?",
       "data_requirement_ids": [
         "DRQ009"
       ],
       "kind": "designed",
       "as_at": "as-at",
       "path": [
-        "REL001",
         "SBJ006",
         "ATR037",
         "ATR038",
         "ATR103",
         "ATR104",
         "ATR039"
+      ],
+      "result": "pass",
+      "reason": ""
+    },
+    {
+      "id": "SCN049",
+      "question": "Does this product contain sugars put in, which of its ingredients bring them, and may its pack claim that it has none?",
+      "data_requirement_ids": [
+        "DRQ034"
+      ],
+      "kind": "designed",
+      "as_at": "as-at",
+      "path": [
+        "REL001",
+        "SBJ022",
+        "ATR120",
+        "SBJ019",
+        "SBJ008",
+        "ATR048",
+        "ATR051"
       ],
       "result": "pass",
       "reason": ""
@@ -1930,7 +1949,7 @@
       "minor": 14,
       "design_observations": 0
     },
-    "note": "The reading's one blocking finding (F01, date mark) was fixed afterwards; the document hash is now f93a5503388f, so ER02 reports a difference until it is read again."
+    "note": "The reading's one blocking finding (F01, date mark) and later changes (a yes or no for sugars put in) were made after it; the document hash is now 6a8b4327a9b6, so ER02 reports a difference until it is read again."
   },
   "withdrawn_scenarios": [
     {

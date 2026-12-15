@@ -228,7 +228,7 @@
     "must_answer": [
       "What are this product's nutrition values, how was each arrived at, and how far may each vary?",
       "Which nutrients has this product declared for each market?",
-      "How much of this product's sugars were put in, and which ingredients bring them?"
+      "How much of this product's sugars were put in?"
     ],
     "temporality": "as-at",
     "must_prevent": [
@@ -861,5 +861,35 @@
     "withdrawn_reason": null,
     "prevent_how": [],
     "prevent_resolution": []
+  },
+  {
+    "id": "DRQ034",
+    "business_requirement_ids": [
+      "REQ059",
+      "REQ057"
+    ],
+    "must_record": [
+      "For each product and ingredient, whether sugars are put into it, as a yes or no"
+    ],
+    "must_answer": [
+      "Does this product contain sugars put in, and which of its ingredients bring them?",
+      "May this pack claim that it has no sugars put in?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "A claim of no sugars put in on a product that has an ingredient with sugars put in"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Each product and ingredient is recorded as having sugars put in or not, so the ingredients that bring them can be listed against a claim that there are none."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "composition",
+        "artefact_id": "REL001"
+      }
+    ]
   }
 ]

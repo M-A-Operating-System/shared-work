@@ -3197,5 +3197,33 @@
     ],
     "status": "active",
     "withdrawn_reason": null
+  },
+  {
+    "id": "ATR120",
+    "subject_id": "SBJ022",
+    "relationship_id": null,
+    "code": "ProductCPGDefinitionHasSugarsPutIn",
+    "definition": "Whether sugars are put into the product during making or packing, or come into it through an ingredient that has sugar put in, such as jam, syrup or concentrated fruit juice. Yes means they do; no means none do. It says nothing of how much, which is the nutrition value. It is empty for a grouping of variants, which has no recipe of its own, and until the regulatory lead has judged it. This fact is kept in this one place for a product.",
+    "datatype": "BOOLEAN",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": false,
+    "critical": true,
+    "classification": "PUBLIC",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact. The amount of sugars put in is a nutrition value and a different fact.",
+    "data_requirement_ids": [
+      "DRQ034"
+    ],
+    "evidence_source_ids": [
+      "SRC075",
+      "SRC076",
+      "SRC070"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
   }
 ]

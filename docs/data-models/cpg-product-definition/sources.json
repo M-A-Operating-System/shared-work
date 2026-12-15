@@ -1195,5 +1195,38 @@
     "status": "active",
     "withdrawn_reason": null,
     "applies": null
+  },
+  {
+    "id": "SRC075",
+    "title": "21 CFR 101.60: nutrient content claims for the calorie content of foods",
+    "organisation": "United States",
+    "url": "https://www.ecfr.gov/current/title-21/chapter-I/subchapter-B/part-101/subpart-D/section-101.60",
+    "retrieved": "2026-12-15",
+    "scope_ids": [
+      "SCI004",
+      "SCI011"
+    ],
+    "type": "regulatory",
+    "establishes": "A food may be described as having no sugars put in, without sugars put in or with no sugar put in only if no sugar, and no ingredient that contains sugar such as jam, jelly or concentrated fruit juice, is put in during processing or packaging, the process does not raise the food's sugar above what its ingredients hold, and the food it resembles normally contains sugars put in.",
+    "why_included": "The condition a claim of no sugars put in rests on in the United States.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": null
+  },
+  {
+    "id": "SRC076",
+    "title": "Regulation (EC) No 1924/2006, Annex: nutrition claims and the conditions applying to them",
+    "organisation": "European Union and United Kingdom (retained law)",
+    "url": "https://www.legislation.gov.uk/eur/2006/1924/annex",
+    "retrieved": "2026-12-15",
+    "scope_ids": [
+      "SCI004"
+    ],
+    "type": "regulatory",
+    "establishes": "A claim that a food has no sugars put in may be made only where the product contains no sweetening mono- or disaccharides and no other food used for its sweetening properties.",
+    "why_included": "The condition a claim of no sugars put in rests on in the European Union and the United Kingdom.",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": null
   }
 ]

@@ -249,7 +249,7 @@
     },
     {
       "id": "SCA024",
-      "statement": "Whether the sugars an ingredient brings count as put in, for a given finished product, is judged by the regulatory lead from the United States rule. The design holds the declared value and how it was arrived at, and does not work it out."
+      "statement": "Whether the sugars an ingredient brings count as put in, for a given finished product, is judged by the regulatory lead from the United States rule. The design holds that judgement as a yes or no for each product and ingredient, the declared amount and how it was arrived at, and does not work any of them out."
     },
     {
       "id": "SCA025",
@@ -620,16 +620,20 @@
     {
       "id": "TRM016",
       "term": "Sugars put in",
-      "meaning": "In the United States, the sugars put into a food during making or packaged as such, within the total sugars. Sugars naturally in the food are not part of them.",
+      "meaning": "In the United States, the sugars put into a food during making or packaged as such, within the total sugars. Sugars naturally in the food are not part of them. Whether a product or ingredient has any is a yes or no, and how much is a nutrition value.",
       "held_as": [
+        "SBJ022",
+        "ATR120",
         "LKP003",
         "SBJ006"
       ],
       "defined_by": [
-        "REQ057"
+        "REQ057",
+        "REQ059"
       ],
       "data_requirements": [
-        "DRQ009"
+        "DRQ009",
+        "DRQ034"
       ]
     },
     {

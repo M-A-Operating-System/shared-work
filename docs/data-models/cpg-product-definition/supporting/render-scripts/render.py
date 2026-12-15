@@ -279,8 +279,8 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w(f"| Areas of the business covered (domains) | {len(doms)} ({n_dom_re} already in DDA) |")
     w(f"| Roles, meaning the part something plays in a relationship | {len(roles)} |")
     w(f"| Relationships between roles | {len(verbs)} |")
-    w(f"| Concepts, meaning groups of related facts | {len(subjects)} ({len(subjects) - n_con_re} new, {n_con_re} already in DDA) |")
-    w(f"| Lists of allowed values | {len(lookups)} ({n_lk_new} new, {n_lk_ext + n_lk_re} already in DDA) |")
+    w(f"| Concepts, meaning groups of related facts | {len(subjects)} ({n_con_re} already in DDA) |")
+    w(f"| Lists of allowed values | {len(lookups)} ({n_lk_ext + n_lk_re} already in DDA) |")
     w(f"| Sources | {len(sources)} |")
     w("")
 
