@@ -2473,7 +2473,7 @@
     "subject_id": "SBJ005",
     "relationship_id": null,
     "code": "ProductAllergensAndSubstancesPresence",
-    "definition": "Whether the product contains the allergen or substance, or it may be present through cross-contact that cannot be avoided. This fact is kept in this one place for an allergen or substance entry.",
+    "definition": "Whether the product contains the allergen or substance, or it may be present through cross-contact that cannot be avoided. Only an allergen can be only possibly present; every other substance is contained. This fact is kept in this one place for an allergen or substance entry.",
     "datatype": "LOOKUP",
     "lookup_id": "LKP018",
     "nature": "observed",

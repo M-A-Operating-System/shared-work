@@ -1204,7 +1204,8 @@
     "retrieved": "2026-12-15",
     "scope_ids": [
       "SCI004",
-      "SCI011"
+      "SCI011",
+      "SCI018"
     ],
     "type": "regulatory",
     "establishes": "A food may be described as having no added sugars, without added sugars or no sugar added only if no sugar, and no ingredient that contains sugar such as jam, jelly or concentrated fruit juice, is put in during processing or packaging, the process does not raise the food's sugar above what its ingredients hold, and the food it resembles normally contains added sugars.",
@@ -1220,7 +1221,8 @@
     "url": "https://www.legislation.gov.uk/eur/2006/1924/annex",
     "retrieved": "2026-12-15",
     "scope_ids": [
-      "SCI004"
+      "SCI004",
+      "SCI018"
     ],
     "type": "regulatory",
     "establishes": "A claim that a food has no added sugars may be made only where the product contains no sweetening mono- or disaccharides and no other food used for its sweetening properties.",
@@ -1236,7 +1238,8 @@
     "url": "https://www.legislation.gov.uk/eur/2011/1169/annex/III",
     "retrieved": "2026-12-15",
     "scope_ids": [
-      "SCI004"
+      "SCI004",
+      "SCI018"
     ],
     "type": "regulatory",
     "establishes": "Six kinds of food need further particulars on the label: those packaged in certain gases; those with sweeteners, aspartame or more than 10% polyols; those with glycyrrhizinic acid (liquorice); drinks and foods with caffeine; those with plant sterols or stanols put in; and frozen meat and fish, which show the date of freezing. Each has a statement that depends on what is in the food.",
@@ -1252,7 +1255,8 @@
     "url": "https://www.law.cornell.edu/cfr/text/21/172.804",
     "retrieved": "2026-12-15",
     "scope_ids": [
-      "SCI004"
+      "SCI004",
+      "SCI018"
     ],
     "type": "regulatory",
     "establishes": "A food that holds aspartame must carry the statement 'Phenylketonurics: contains phenylalanine', prominently, in bold type on a contrasting background, on the principal display panel or the information panel.",

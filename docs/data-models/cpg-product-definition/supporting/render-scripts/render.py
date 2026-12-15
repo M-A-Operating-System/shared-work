@@ -261,7 +261,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     for q in ("If a recipe is reformulated to cut sugar by 30%, which products and claims about sugar does that reach?",
               "Why was a change to a product treated as a different product, or as the same one?",
               "A supplier changes what is inside an ingredient. Which products use it, so that their labels can be checked?",
-              "Which allergens and other flagged substances does each ingredient of this product carry, does the declaration in each market include them, and which statements must the pack carry because of them?",
+              "Which allergens and other flagged substances does each ingredient of this product carry, does the declaration in each market include them, and which statements does the market require for them?",
               "Which suppliers may supply this ingredient today, and which could on a past date?",
               "Which of this ingredient's stated properties did we check, and which did we take on the supplier's word?",
               "Where and through which channels is this product sold, and what must its pack say there?"):
@@ -596,7 +596,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
                     used.append(nm)
         for other in lookups:
             if any(x.get("parent_lookup") == l["id"] for x in other["values"]) and LOOKUP_TITLE[other["code"]] not in used:
-                used.append(LOOKUP_TITLE[other["code"]].lower() + " (each names one of these)")
+                used.append(LOOKUP_TITLE[other["code"]].lower() + " (each allergen in it names one of these)")
         w("| List | In DDA | Used for |")
         w("|---|---|---|")
         w(f"| {anchor(l['id'])}{l['id']} {l['code']} | {dda_link('lookup-types', l['dda_id'])} | {', '.join(used)} |")

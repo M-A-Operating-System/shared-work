@@ -122,7 +122,7 @@
       "fields": {
         "lookup_type_code": "ProductFoodBevAllergensAndSubstances",
         "lookup_type_name": "ProductFoodBevAllergensAndSubstances",
-        "lookup_type_description": "The allergens a product must declare, and the other substances whose presence a market asks the pack to flag, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for the United Kingdom, Northern Ireland included, so the same one appears once for each market. Each allergen is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. A substance that is not an allergen carries in its definition the statement the market requires because it is present. The United States list has nine allergens and two substances, the European Union list fourteen allergens and eight substances, and the United Kingdom list fourteen allergens and eight substances.",
+        "lookup_type_description": "The allergens a product must declare, and the other substances whose presence a market asks the pack to flag, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for the United Kingdom, Northern Ireland included, so the same one appears once for each market. Each allergen is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The meaning of each other substance gives the wording the market requires because it is present. Added sugars carry none of their own: they decide the wording of other substances and whether a pack may claim to have none. The United States list has nine allergens and two substances, the European Union list fourteen allergens and eight substances, and the United Kingdom list fourteen allergens and eight substances.",
         "lookups": [
           {
             "lookup_code": "US-MILK",
@@ -1126,7 +1126,7 @@
       "fields": {
         "lookup_type_code": "ProductAllergensAndSubstancesPresenceTypes",
         "lookup_type_name": "ProductAllergensAndSubstancesPresenceTypes",
-        "lookup_type_description": "Whether a product contains an allergen or substance, because it is in what the product is made from, or only may be present through cross-contact. You can rely on it to separate one the food is made with from one that could be present without being an ingredient. It is not the reason, which is the explanation held with the entry.",
+        "lookup_type_description": "Whether a product contains an allergen or substance, because it is in what the product is made from, or only may be present through cross-contact. You can rely on it to separate one the food is made with from one that could be present without being an ingredient. Only an allergen can be only possibly present, and only a contained entry brings a statement. It is not the reason, which is the explanation held with the entry.",
         "lookups": [
           {
             "lookup_code": "CONTAINS",
@@ -1156,7 +1156,7 @@
           {
             "lookup_code": "LOGICAL",
             "lookup_name": "Logical",
-            "lookup_description": "A product that stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what its variants share and is never made, bought or sold."
+            "lookup_description": "A product that stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds only its name, its identifiers and its kind, and is never made, bought or sold."
           },
           {
             "lookup_code": "LOCAL",
@@ -1243,7 +1243,7 @@
       "fields": {
         "concept_code": "ProductAllergensAndSubstances",
         "concept_name": "ProductAllergensAndSubstances",
-        "concept_description": "There is one of these for each allergen, or other substance a market asks to be flagged, that a product declares in a market, either because it contains it or because it may be present. The allergen or substance is a value from the list for that market, so a product sold in two markets has an entry for each. Allergens are the first kind. The others are added sugars, sweeteners, aspartame, polyols, liquorice, caffeine, plant sterols and the gas a pack is filled with. You can rely on it to say which are declared, whether each is contained or only may be present, how each came to be associated with the product, whether it is known only because a supplier said so, and which statement the market requires because of it, which is held with the value in the list. An ingredient has its own entries, one for each market list it is used under. The business enters them. The design then lists, for any product, what its ingredients carry, so one that the product's declaration leaves off can be seen. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model.",
+        "concept_description": "There is one of these for each allergen, or other substance a market asks to be flagged, that a product or ingredient has in a market, either because it contains it or because it may be present. The allergen or substance is a value from the list for that market, so a product sold in two markets has an entry for each, and an ingredient has one for each market list it is used under. Allergens are the first kind. The others are added sugars, sweeteners, aspartame, polyols, liquorice, caffeine, plant sterols and the gas a pack is filled with. You can rely on it to say which allergens and substances a product has, whether each is contained or only may be present, whether it comes from an ingredient, and whether it is known only from a supplier's word. People enter the entries, with a reason where they have one. Whether an entry comes from an ingredient is worked out from what the ingredients carry and is never typed in, so one that a product's entries leave off can be seen. The wording a market requires because of a substance is given in the meaning of its list value, and is read from there by the person completing the label. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model.",
         "concept_parent": "SBJ001",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -1510,7 +1510,7 @@
       "fields": {
         "role_code": "CPGLogicalProduct",
         "role_name": "Logical Product",
-        "role_description": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds nothing of its own beyond its name and identifiers, and is never itself made, bought or sold. It is separate from a Variant, which is one of the products a logical product groups and is sold on its own.",
+        "role_description": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds only its name, its identifiers and its kind, and is never itself made, bought or sold. It is separate from a Variant, which is one of the products a logical product groups and is sold on its own.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -3423,7 +3423,7 @@
         "attribute_code": "ProductAllergensAndSubstancesPresence",
         "attribute_name": "ProductAllergensAndSubstancesPresence",
         "attribute_fqn_name": "ProductAllergensAndSubstancesPresence",
-        "attribute_description": "Whether the product contains the allergen or substance, or it may be present through cross-contact that cannot be avoided. This fact is kept in this one place for an allergen or substance entry.",
+        "attribute_description": "Whether the product contains the allergen or substance, or it may be present through cross-contact that cannot be avoided. Only an allergen can be only possibly present; every other substance is contained. This fact is kept in this one place for an allergen or substance entry.",
         "attribute_type": "LOOKUP",
         "attribute_lookup_type": "LKP018",
         "attribute_class": "PUBLIC",

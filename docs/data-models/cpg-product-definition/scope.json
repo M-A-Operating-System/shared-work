@@ -72,6 +72,10 @@
     {
       "id": "SCI017",
       "statement": "Whether an ingredient was assessed for fraud, and when"
+    },
+    {
+      "id": "SCI018",
+      "statement": "What a pack must say because of what is in the food, such as a sweetener, aspartame, caffeine or added sugars, and the allergens and other substances that bring each statement"
     }
   ],
   "out_of_scope": [
@@ -249,7 +253,7 @@
     },
     {
       "id": "SCA024",
-      "statement": "Whether the sugars an ingredient brings count as added sugars, for a given finished product, is judged by the regulatory lead from the United States rule. The same holds for whether a substance reaches the level that needs a statement, such as polyols above a tenth or caffeine above 150 mg/l. The design holds the judgement as an entry for the substance on each product and ingredient, and the declared amount and how it was arrived at, and does not work any of them out."
+      "statement": "Whether the sugars an ingredient brings count as added sugars, for a given finished product, is judged by the regulatory lead from the United States rule. The same holds for whether a substance reaches the level that needs a statement, such as polyols above a tenth or caffeine above 150 mg/l. The design holds each judgement as an entry for the substance on the product or ingredient. It holds an amount only for added sugars, as a nutrition value, and does not work out any of the judgements."
     },
     {
       "id": "SCA025",
@@ -467,7 +471,7 @@
     {
       "id": "TRM007",
       "term": "Logical product",
-      "meaning": "A product that stands for a group of variants. It holds nothing of its own beyond its name and identifiers, is never made, bought or sold itself, and exists only where there are variants to group.",
+      "meaning": "A product that stands for a group of variants. It holds only its name, its identifiers and its kind, is never made, bought or sold itself, and exists only where there are variants to group.",
       "held_as": [
         "ROL004",
         "REL002"
@@ -772,7 +776,7 @@
     {
       "id": "TRM025",
       "term": "Flagged substance",
-      "meaning": "Something in a food, other than an allergen, whose presence a market asks the pack to flag, such as added sugars, a sweetener, aspartame, polyols, liquorice, caffeine, plant sterols or a protective gas. A product contains it or only may have it present, and the statement the pack carries follows from it.",
+      "meaning": "Something in a food, other than an allergen, whose presence a market asks the pack to flag, such as added sugars, a sweetener, aspartame, polyols, liquorice, caffeine, plant sterols or a protective gas. A product contains it or only may have it present, and the wording the pack carries is given in the meaning of its list value.",
       "held_as": [
         "SBJ005",
         "LKP001",
