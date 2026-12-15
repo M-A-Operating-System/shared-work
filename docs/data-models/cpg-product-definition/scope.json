@@ -165,107 +165,133 @@
   "assumptions": [
     {
       "id": "SCA001",
-      "statement": "Stock held at a supplier is not recorded here. This design is about definitions and declarations."
+      "statement": "Stock held at a supplier is not recorded here. This design is about definitions and declarations.",
+      "kind": "Limit"
     },
     {
       "id": "SCA002",
-      "statement": "Something bought as an ingredient may be another company's finished product, and what is inside it may not be known here."
+      "statement": "Something bought as an ingredient may be another company's finished product, and what is inside it may not be known here.",
+      "kind": "Assumption"
     },
     {
       "id": "SCA003",
-      "statement": "Where a declaration is worked out from what goes in, the design keeps the inputs and the declared value. It does not keep the calculation."
+      "statement": "Where a declaration is worked out from what goes in, the design keeps the inputs and the declared value. It does not keep the calculation.",
+      "kind": "Limit"
     },
     {
       "id": "SCA005",
-      "statement": "What changes over time is kept with dates: formulations, specifications, supplier authorisations, certifications, shelf lives, identifiers, allergen and substance entries, nutrition values, markets, channels and pictures. The items on a pack and the claims it makes are dated through the market period they belong to: where either changes within a market, the market is held as a new period from the day the change applies, and its channels belong to the period they were entered under. The design does not follow a product from launch to discontinuation as a single lifecycle."
+      "statement": "What changes over time is kept with dates: formulations, specifications, supplier authorisations, certifications, shelf lives, identifiers, allergen and substance entries, nutrition values, markets, channels and pictures. The items on a pack and the claims it makes are dated through the market period they belong to: where either changes within a market, the market is held as a new period from the day the change applies, and its channels belong to the period they were entered under. The design does not follow a product from launch to discontinuation as a single lifecycle.",
+      "kind": "Design rule"
     },
     {
       "id": "SCA006",
-      "statement": "The CPG Manufacturing and Supply Chain model is the companion of this one and owns the manufacturing detail this design leaves out. The commercial and digital marketing models named in section 2.3 are the intended owners of the rest; whether they exist is not known (SCQ003)."
+      "statement": "The CPG Manufacturing and Supply Chain model is the companion of this one and owns the manufacturing detail this design leaves out. The commercial and digital marketing models named in section 2.3 are the intended owners of the rest; whether they exist is not known (SCQ003).",
+      "kind": "Assumption"
     },
     {
       "id": "SCA007",
-      "statement": "A manufacturing bill of materials is read as the formulation held here: what goes into a product, including packaging, and how much. How, where and in what order the product is made is not held."
+      "statement": "A manufacturing bill of materials is read as the formulation held here: what goes into a product, including packaging, and how much. How, where and in what order the product is made is not held.",
+      "kind": "Design rule"
     },
     {
       "id": "SCA008",
-      "statement": "The markets covered are the United States, the European Union and the United Kingdom, which includes Northern Ireland, and no others. A market is a country, or a wider region of the world, in which a product is intended to be sold. Requirements, allergen lists and label rules are provided for these three markets only."
+      "statement": "The markets covered are the United States, the European Union and the United Kingdom, which includes Northern Ireland, and no others. A market is a country, or a wider region of the world, in which a product is intended to be sold. Requirements, allergen lists and label rules are provided for these three markets only.",
+      "kind": "Limit"
     },
     {
       "id": "SCA009",
-      "statement": "A sales channel is the kind of trade a product is sold through in a market, such as grocery, food service or online. It is not a named customer."
+      "statement": "A sales channel is the kind of trade a product is sold through in a market, such as grocery, food service or online. It is not a named customer.",
+      "kind": "Design rule"
     },
     {
       "id": "SCA010",
-      "statement": "Each variant of a product is a product in its own right. The logical product above them only groups them and is never made, bought or sold. A product that differs in recipe is a different product and is not one of the variants of the original."
+      "statement": "Each variant of a product is a product in its own right. The logical product above them only groups them and is never made, bought or sold. A product that differs in recipe is a different product and is not one of the variants of the original.",
+      "kind": "Design rule"
     },
     {
       "id": "SCA012",
-      "statement": "The European Union is treated as one market. A product sold in the Union is listed once for the Union and not once for each member country, and the member countries are not mapped to it. The design records a language for each label item, but does not say which pack, in which language, is for which member country."
+      "statement": "The European Union is treated as one market. A product sold in the Union is listed once for the Union and not once for each member country, and the member countries are not mapped to it. The design records a language for each label item, but does not say which pack, in which language, is for which member country.",
+      "kind": "Limit"
     },
     {
       "id": "SCA013",
-      "statement": "A supplier is held as a company, a Legal Entity playing a role. The places a supplier works from, the places inside a factory down to the shop floor and batches are held in the CPG Manufacturing and Supply Chain model."
+      "statement": "A supplier is held as a company, a Legal Entity playing a role. The places a supplier works from, the places inside a factory down to the shop floor and batches are held in the CPG Manufacturing and Supply Chain model.",
+      "kind": "Design rule"
     },
     {
       "id": "SCA014",
-      "statement": "The United Kingdom is one market and includes Northern Ireland. It keeps one allergen list of fourteen foods, under the country code GB, which applies in Northern Ireland as in Great Britain. The law differs: Northern Ireland applies Regulation (EU) No 1169/2011 and Great Britain its own rules. The design holds no separate entry for Northern Ireland, so a pack rule that differs for Northern Ireland alone is not held."
+      "statement": "The United Kingdom is one market and includes Northern Ireland. It keeps one allergen list of fourteen foods, under the country code GB, which applies in Northern Ireland as in Great Britain. The law differs: Northern Ireland applies Regulation (EU) No 1169/2011 and Great Britain its own rules. The design holds no separate entry for Northern Ireland, so a pack rule that differs for Northern Ireland alone is not held.",
+      "kind": "Assumption"
     },
     {
       "id": "SCA015",
-      "statement": "Nutrition values belong to the product itself, whether it is playing the part of an ingredient, a variant or a finished product. Each value names how it was arrived at from a governed list, so any number of ways can be supported by adding values to the list."
+      "statement": "Nutrition values belong to the product itself, whether it is playing the part of an ingredient, a variant or a finished product. Each value names how it was arrived at from a governed list, so any number of ways can be supported by adding values to the list.",
+      "kind": "Design rule"
     },
     {
       "id": "SCA016",
-      "statement": "All allergen information about a product is held in one concept. A universal list holds each food once, and each market's list says which food, or which group of foods, each of its allergens is. How an allergen came to be associated with a product is held as plain text."
+      "statement": "All allergen information about a product is held in one concept. A universal list holds each food once, and each market's list says which food, or which group of foods, each of its allergens is. How an allergen came to be associated with a product is held as plain text.",
+      "kind": "Design rule"
     },
     {
       "id": "SCA017",
-      "statement": "Whether a claim still meets its condition is judged by the regulatory lead, who owns the labelling and claims rules, from the nutrition values the claim names. The condition is held as wording, and the design does not evaluate it. The same holds for a claim that a food is free of a substance, which is judged against the allergens and ingredients of the product."
+      "statement": "Whether a claim still meets its condition is judged by the regulatory lead, who owns the labelling and claims rules, from the nutrition values the claim names. The condition is held as wording, and the design does not evaluate it. The same holds for a claim that a food is free of a substance, which is judged against the allergens and ingredients of the product.",
+      "kind": "Limit"
     },
     {
       "id": "SCA018",
-      "statement": "Product is used by every industry, so the facts only a consumer goods product has are held in its consumer goods definition. The kind recorded there, Logical or Local, says what the product is in the business. The roles Logical Product and Variant come from how products are arranged with one another, and the two are expected to agree; the design does not enforce it. A logical product exists only where a product has variants, and a product with no variants is simply a product with no kind recorded. That a product is an Ingredient is a role found from the formulations it appears in and the suppliers authorised to supply it, and is not recorded as a kind."
+      "statement": "Product is used by every industry, so the facts only a consumer goods product has are held in its consumer goods definition. The kind recorded there, Logical or Local, says what the product is in the business. The roles Logical Product and Variant come from how products are arranged with one another, and the two are expected to agree; the design does not enforce it. A logical product exists only where a product has variants, and a product with no variants is simply a product with no kind recorded. That a product is an Ingredient is a role found from the formulations it appears in and the suppliers authorised to supply it, and is not recorded as a kind.",
+      "kind": "Design rule"
     },
     {
       "id": "SCA019",
-      "statement": "Whether a health claim has the authorisation it needs is judged by the regulatory lead. The design holds a reference to the authorisation and does not check it against a register. It does not identify the register that authorises a claim in Northern Ireland (SCQ004), and the reference is held whichever register it is."
+      "statement": "Whether a health claim has the authorisation it needs is judged by the regulatory lead. The design holds a reference to the authorisation and does not check it against a register. It does not identify the register that authorises a claim in Northern Ireland (SCQ004), and the reference is held whichever register it is.",
+      "kind": "Limit"
     },
     {
       "id": "SCA020",
-      "statement": "The design treats the claim the United States calls a structure/function claim as a health claim, and the claim it calls a health claim as a reduction of disease risk claim, because each says what its counterpart in the European Union and the United Kingdom says."
+      "statement": "The design treats the claim the United States calls a structure/function claim as a health claim, and the claim it calls a health claim as a reduction of disease risk claim, because each says what its counterpart in the European Union and the United Kingdom says.",
+      "kind": "Design rule"
     },
     {
       "id": "SCA021",
-      "statement": "A product that is replaced by two products cannot be recorded with a single successor, because the Successor field on the Master record takes one product."
+      "statement": "A product that is replaced by two products cannot be recorded with a single successor, because the Successor field on the Master record takes one product.",
+      "kind": "Limit"
     },
     {
       "id": "SCA022",
-      "statement": "The quantities of what goes into a product are held here and only here. A batch made by the manufacturing model refers to a product, and the formulation it was made to is the version of that product's formulation in force on the date the batch was made. What a batch actually used is held by the manufacturing model, not here. Where a recipe differs by market, each recipe belongs to its own product (requirement REQ058), so the product a batch refers to settles which recipe it was made to."
+      "statement": "The quantities of what goes into a product are held here and only here. A batch made by the manufacturing model refers to a product, and the formulation it was made to is the version of that product's formulation in force on the date the batch was made. What a batch actually used is held by the manufacturing model, not here. Where a recipe differs by market, each recipe belongs to its own product (requirement REQ058), so the product a batch refers to settles which recipe it was made to.",
+      "kind": "Design rule"
     },
     {
       "id": "SCA023",
-      "statement": "Which items a market requires on the pack of a product is stated by the regulatory lead from the published rules, and the design records that answer for each product and market. It does not evaluate the rules or judge whether what a pack prints is correct."
+      "statement": "Which items a market requires on the pack of a product is stated by the regulatory lead from the published rules, and the design records that answer for each product and market. It does not evaluate the rules or judge whether what a pack prints is correct.",
+      "kind": "Limit"
     },
     {
       "id": "SCA024",
-      "statement": "Whether the sugars an ingredient brings count as added sugars, for a given finished product, is judged by the regulatory lead from the United States rule. The same holds for whether a substance reaches the level that needs a statement, such as polyols above a tenth or caffeine above 150 mg/l. The design holds each judgement as an entry for the substance on the product or ingredient. It holds an amount only for added sugars, as a nutrition value, and does not work out any of the judgements."
+      "statement": "Whether the sugars an ingredient brings count as added sugars, for a given finished product, is judged by the regulatory lead from the United States rule. The same holds for whether a substance reaches the level that needs a statement, such as polyols above a tenth or caffeine above 150 mg/l. The design holds each judgement as an entry for the substance on the product or ingredient. It holds an amount only for added sugars, as a nutrition value, and does not work out any of the judgements.",
+      "kind": "Limit"
     },
     {
       "id": "SCA025",
-      "statement": "That a recipe which differs between two markets makes two products (requirement REQ058) is this design's own reading of the identity rules, which distinguish products whose declared information differs. The regulatory lead is asked to confirm it (SCQ006)."
+      "statement": "That a recipe which differs between two markets makes two products (requirement REQ058) is this design's own reading of the identity rules, which distinguish products whose declared information differs. The regulatory lead is asked to confirm it (SCQ006).",
+      "kind": "Assumption"
     },
     {
       "id": "SCA026",
-      "statement": "Whether the wording on a pack misleads is judged by the regulatory lead. The design holds the wording and the claims and does not judge them."
+      "statement": "Whether the wording on a pack misleads is judged by the regulatory lead. The design holds the wording and the claims and does not judge them.",
+      "kind": "Limit"
     },
     {
       "id": "SCA027",
-      "statement": "The shelf life of a finished product is stated by the quality manager. The design holds the shelf life of each ingredient and does not work out the product's from them."
+      "statement": "The shelf life of a finished product is stated by the quality manager. The design holds the shelf life of each ingredient and does not work out the product's from them.",
+      "kind": "Limit"
     },
     {
       "id": "SCA028",
-      "statement": "What depends on a market's rules hangs from the product's listing in that market: the items on the pack, the claims and the sales channels. Allergen and substance entries, and nutrition values, carry the market as a value of their own, because an ingredient, which is not itself listed in markets, has them too. The market on a nutrition value is typed in full, as the attribute states, and is not checked against the markets in the lists. The design does not check that a product has entries only for markets it is listed in."
+      "statement": "What depends on a market's rules hangs from the product's listing in that market: the items on the pack, the claims and the sales channels. Allergen and substance entries, and nutrition values, carry the market as a value of their own, because an ingredient, which is not itself listed in markets, has them too. The market on a nutrition value is typed in full, as the attribute states, and is not checked against the markets in the lists. The design does not check that a product has entries only for markets it is listed in.",
+      "kind": "Design rule"
     }
   ],
   "questions_unanswered": [
@@ -286,7 +312,7 @@
     },
     {
       "id": "SCQ006",
-      "note": "Whether a recipe whose ingredients or quantities differ between two markets makes two products, each with its own identifier and formulation (requirement REQ058 and assumption SCA025). It multiplies the products held for every market where the recipe differs. If the answer is no, the recipe for each market would be held as a formulation version of one product, and the design would need the market each version applies to, which it does not hold.",
+      "note": "Whether a recipe whose ingredients or quantities differ between two markets makes two products, each with its own identifier and formulation (requirement REQ058 and assumption SCA025). It multiplies the products held for every market where the recipe differs. If the answer is no, the recipe for each market would be held as a formulation version of one product, and the design would need the market each version applies to, which it does not hold. The design as drawn assumes the answer is yes.",
       "owner": "Regulatory lead"
     }
   ],
@@ -517,7 +543,7 @@
     {
       "id": "TRM009",
       "term": "A different product",
-      "meaning": "A product whose identity differs from another's, so that it needs its own identifier and formulation. A change of net content, size, pack count or a certification mark that matters to the buyer, a recipe whose ingredients or quantities differ between markets, or a recipe change that passes both tests, makes one.",
+      "meaning": "A product whose identity differs from another's, so that it needs its own identifier and formulation. A change of net content, size, pack count or a certification mark that matters to the buyer, a recipe whose ingredients or quantities differ between markets (the design's reading, open: SCQ006), or a recipe change that passes both tests, makes one.",
       "held_as": [
         "SBJ012",
         "ATR063",
@@ -790,7 +816,7 @@
     {
       "id": "TRM025",
       "term": "Flagged substance",
-      "meaning": "Something in a food, other than an allergen, whose presence a market asks the pack to flag, such as added sugars, a sweetener, aspartame, polyols, liquorice, caffeine, plant sterols or a protective gas. A product contains it or only may have it present, and the wording the pack carries is given in the meaning of its list value.",
+      "meaning": "Something in a food, other than an allergen, whose presence a market asks the pack to flag, such as added sugars, a sweetener, aspartame, polyols, liquorice, caffeine, plant sterols or a protective gas. A product contains it, and only an allergen can be recorded as merely possibly present. The wording the pack carries is given in the meaning of its list value.",
       "held_as": [
         "SBJ005",
         "LKP001",

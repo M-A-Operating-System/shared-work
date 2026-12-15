@@ -349,12 +349,12 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("### 2.5 Assumptions and design rules")
     w("")
-    w("Some of these are assumptions that may prove untrue and others are rules the design follows.")
+    w("Each entry is an assumption that may prove untrue, a design rule the design follows, or a limit on what the design does.")
     w("")
-    w("| ID | Assumption or rule |")
-    w("|---|---|")
+    w("| ID | Kind | Assumption, rule or limit |")
+    w("|---|---|---|")
     for i in scope["assumptions"]:
-        w(f"| {i['id']} | {i['statement']} |")
+        w(f"| {i['id']} | {i['kind']} | {i['statement']} |")
     w("")
     w("### 2.6 Open points")
     w("")
@@ -372,7 +372,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # ---- 3 business requirements
     w("## 3 Business Requirements")
     w("")
-    w("These are the requirements the business is subject to, and the owner named beside each is the role that answers for it. Most can be checked against the source beside them. REQ053 records a decision the business makes, and REQ058 is the design's own reading, open until SCQ006 is answered. Requirements are grouped by category, so the numbers are not in order. Which rules apply to a product depends on the market it is sold in (requirement REQ020).")
+    w("These are the requirements the business is subject to, and the owner named beside each is the role that answers for it. Most can be checked against the source beside them. REQ053 records a decision the business makes, and REQ058 is the design's own reading, open until SCQ006 is answered. Requirements are grouped by category, so the numbers are not in order. Each owner is a role in the business and not a person, and the table below shows the kinds of requirement each answers for. Which rules apply to a product depends on the market it is sold in (requirement REQ020).")
     w("")
     by_owner: dict[str, dict[str, int]] = {}
     for q in reqs:
