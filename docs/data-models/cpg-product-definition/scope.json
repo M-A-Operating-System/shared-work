@@ -467,7 +467,7 @@
     {
       "id": "TRM007",
       "term": "Logical product",
-      "meaning": "A product that stands for a group of variants and holds what they share. It is never made, bought or sold itself, and it exists only where there are variants to group.",
+      "meaning": "A product that stands for a group of variants. It holds nothing of its own beyond its name and identifiers, is never made, bought or sold itself, and exists only where there are variants to group.",
       "held_as": [
         "ROL004",
         "REL002"

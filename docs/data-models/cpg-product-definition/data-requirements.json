@@ -9,7 +9,8 @@
     ],
     "must_record": [
       "Every line of a product's formulation: the product, the ingredient or packaging item, and how much of it is used",
-      "Which version of the formulation each line belongs to"
+      "Which version of the formulation each line belongs to",
+      "The amount of the product that the quantities of a formulation version are stated for"
     ],
     "must_answer": [
       "What goes into this product, and what is inside each of those ingredients?"
@@ -226,7 +227,7 @@
     ],
     "must_answer": [
       "What are this product's nutrition values, how was each arrived at, and how far may each vary?",
-      "Which nutrients does each market's declaration show, as the list of nutrients sets out?",
+      "Which nutrients has this product declared for each market?",
       "How much of this product's sugars were put in, and which ingredients bring them?"
     ],
     "temporality": "as-at",
@@ -620,9 +621,9 @@
       "Which of the fourteen allergens listed for the United Kingdom a product declares"
     ],
     "must_answer": [
-      "Which of the fourteen United Kingdom allergens must this pack declare?"
+      "Which of the fourteen United Kingdom allergens does this pack declare?"
     ],
-    "temporality": "current",
+    "temporality": "as-at",
     "must_prevent": [],
     "status": "active",
     "withdrawn_reason": null,
@@ -754,14 +755,14 @@
       "Which allergens does this product contain, and which may it contain, in this market?",
       "Why does this product carry this allergen?"
     ],
-    "temporality": "current",
+    "temporality": "as-at",
     "must_prevent": [
       "The same allergen shown as both contained and possibly present for one product in one market"
     ],
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "A product has one entry for each allergen in a market, and each entry has one status."
+      "A product has at most one entry for each allergen in a market at any one time, and each entry has one status."
     ],
     "prevent_resolution": [
       {

@@ -4,7 +4,7 @@
     "subject_id": null,
     "relationship_id": "REL001",
     "code": "ProductCompositionQuantityUsed",
-    "definition": "How much of the ingredient or packaging item goes into one unit of the product, such as one pack or one kilogram, in the unit shown beside it. This fact is kept in this one place for a formulation line.",
+    "definition": "How much of the ingredient or packaging item is used to make the amount of the product that the formulation version states, in the unit given beside it. This fact is kept in this one place for a formulation line.",
     "datatype": "FLOAT",
     "lookup_id": null,
     "nature": "observed",
@@ -2666,7 +2666,7 @@
     "nature": "observed",
     "derived_from": [],
     "temporality": "as-at",
-    "mandatory": true,
+    "mandatory": false,
     "critical": true,
     "classification": null,
     "dda_action": "create",
@@ -2679,7 +2679,7 @@
     "withdrawn_reason": null,
     "id": "ATR100",
     "code": "ProductIdentityChangesAlteredDeclaredInformation",
-    "definition": "Whether the change altered something the pack must show: the list of ingredients or an allergen statement, or a declared nutrition value by more than the market's tolerance allows. It is the first of the two tests for a recipe change and is not the decision itself, which is recorded separately. This fact is kept in this one place for a change to a product.",
+    "definition": "For a change to a recipe, whether the change altered something the pack must show: the list of ingredients or an allergen statement, or a declared nutrition value by more than the market's tolerance allows. It is the first of the two tests for a recipe change and is not the decision itself, which is recorded separately. This fact is kept in this one place for a change to a product.",
     "evidence_source_ids": [
       "SRC065",
       "SRC066",
@@ -2694,7 +2694,7 @@
     "nature": "observed",
     "derived_from": [],
     "temporality": "as-at",
-    "mandatory": true,
+    "mandatory": false,
     "critical": true,
     "classification": null,
     "dda_action": "create",
@@ -2707,7 +2707,7 @@
     "withdrawn_reason": null,
     "id": "ATR101",
     "code": "ProductIdentityChangesCustomersExpectedToNotice",
-    "definition": "Whether the business expected its customers or shoppers to tell the difference after the change. It is the second of the two tests for a recipe change, and the business decides it. This fact is kept in this one place for a change to a product.",
+    "definition": "For a change to a recipe, whether the business expected its customers or shoppers to tell the difference after the change. It is the second of the two tests for a recipe change, and the business decides it. This fact is kept in this one place for a change to a product.",
     "evidence_source_ids": [
       "SRC065",
       "SRC068",
@@ -2924,7 +2924,8 @@
     "dda_id": null,
     "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
     "data_requirement_ids": [
-      "DRQ008"
+      "DRQ008",
+      "DRQ024"
     ],
     "evidence_source_ids": [
       "SRC028",
@@ -2952,7 +2953,8 @@
     "dda_id": null,
     "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
     "data_requirement_ids": [
-      "DRQ008"
+      "DRQ008",
+      "DRQ024"
     ],
     "evidence_source_ids": [
       "SRC028",
@@ -3140,6 +3142,58 @@
     ],
     "evidence_source_ids": [
       "SRC011"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "ATR118",
+    "subject_id": "SBJ003",
+    "relationship_id": null,
+    "code": "ProductFormulationVersionsBasisAmount",
+    "definition": "The amount of the product that the quantities of this version are stated for, such as 100 or 1. This fact is kept in this one place for a formulation version.",
+    "datatype": "FLOAT",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": true,
+    "critical": true,
+    "classification": null,
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ001"
+    ],
+    "evidence_source_ids": [
+      "SRC002"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
+  },
+  {
+    "id": "ATR119",
+    "subject_id": "SBJ003",
+    "relationship_id": null,
+    "code": "ProductFormulationVersionsBasisUnit",
+    "definition": "The unit the basis amount is measured in, such as kilograms or each. This fact is kept in this one place for a formulation version.",
+    "datatype": "LOOKUP",
+    "lookup_id": "LKP009",
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": true,
+    "critical": true,
+    "classification": null,
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ001"
+    ],
+    "evidence_source_ids": [
+      "SRC002"
     ],
     "status": "active",
     "withdrawn_reason": null

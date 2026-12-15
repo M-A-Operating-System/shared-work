@@ -1119,7 +1119,7 @@
       "fields": {
         "concept_code": "ProductFormulationVersions",
         "concept_name": "ProductFormulationVersions",
-        "concept_description": "There is one of these for each version of a product's formulation, with the date it applies from. You can rely on it to say which version of what goes into a product is in force, so that every ingredient line belongs to exactly one version. A recipe that differs from one market to another is not held as a version that applies in one market: each is a different product, with its own formulation. It is not the ingredient lines themselves, which are the relationship between a product and what it is made from.",
+        "concept_description": "There is one of these for each version of a product's formulation, with the date it applies from. You can rely on it to say which version of what goes into a product is in force, so that every ingredient line belongs to exactly one version. A recipe that differs from one market to another is not held as a version that applies in one market: each is a different product, with its own formulation. It is not the ingredient lines themselves, which are the relationship between a product and what it is made from. The quantities on every line of a version are stated for the amount of the product that the version records.",
         "concept_parent": "SBJ001",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -1153,7 +1153,7 @@
       "fields": {
         "concept_code": "ProductAllergens",
         "concept_name": "ProductAllergens",
-        "concept_description": "There is one of these for each allergen a product declares in a market, either because it contains the allergen or because the allergen may be present. The allergen is a value from the list for that market, so a product sold in two markets has an entry for each. You can rely on it to say which allergens are declared, whether each is contained or only may be present, how each came to be associated with the product, and whether it is known only because a supplier said so. For an ingredient, the entries state which allergens it carries, using the market list that applies to the product it goes into. The entries are made by the business; the allergens each ingredient carries can be listed from the formulation, so an allergen left off can be seen. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model.",
+        "concept_description": "There is one of these for each allergen a product declares in a market, either because it contains the allergen or because the allergen may be present. The allergen is a value from the list for that market, so a product sold in two markets has an entry for each. You can rely on it to say which allergens are declared, whether each is contained or only may be present, how each came to be associated with the product, and whether it is known only because a supplier said so. An ingredient has its own entries, one for each market list it is used under. The business enters them. The design then lists, for any product, the allergens its ingredients carry, so an allergen the product's declaration leaves off can be seen. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model.",
         "concept_parent": "SBJ001",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -1238,7 +1238,7 @@
       "fields": {
         "concept_code": "ProductIdentityChanges",
         "concept_name": "ProductIdentityChanges",
-        "concept_description": "There is one of these for each change made to a product that affects what it is. You can rely on it to say whether the change made a different product or only a new formulation version of the same one, which of the two tests for a recipe change it met, or whether the recipes differ between markets, and why. It is not the new formulation version itself, which is kept with the formulation, and a different product that results is a product of its own. A change is recorded against the product as it was before the change.",
+        "concept_description": "There is one of these for each change made to a product that affects what it is. You can rely on it to say whether the change made a different product or only a new formulation version of the same one, which of the two tests it met where the change was to a recipe, or whether the recipes differ between markets, and why. It is not the new formulation version itself, which is kept with the formulation, and a different product that results is a product of its own. A change is recorded against the product as it was before the change.",
         "concept_parent": "SBJ001",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -1420,7 +1420,7 @@
       "fields": {
         "role_code": "CPGLogicalProduct",
         "role_name": "Logical Product",
-        "role_description": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what its variants share and is never itself made, bought or sold. It is separate from a Variant, which is one of the products a logical product groups and is sold on its own.",
+        "role_description": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds nothing of its own beyond its name and identifiers, and is never itself made, bought or sold. It is separate from a Variant, which is one of the products a logical product groups and is sold on its own.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1872,7 +1872,7 @@
         "attribute_code": "ProductCompositionQuantityUsed",
         "attribute_name": "ProductCompositionQuantityUsed",
         "attribute_fqn_name": "ProductCompositionQuantityUsed",
-        "attribute_description": "How much of the ingredient or packaging item goes into one unit of the product, such as one pack or one kilogram, in the unit shown beside it. This fact is kept in this one place for a formulation line.",
+        "attribute_description": "How much of the ingredient or packaging item is used to make the amount of the product that the formulation version states, in the unit given beside it. This fact is kept in this one place for a formulation line.",
         "attribute_type": "FLOAT",
         "attribute_relationship": "REL001"
       },
@@ -3472,7 +3472,7 @@
         "attribute_code": "ProductIdentityChangesAlteredDeclaredInformation",
         "attribute_name": "ProductIdentityChangesAlteredDeclaredInformation",
         "attribute_fqn_name": "ProductIdentityChangesAlteredDeclaredInformation",
-        "attribute_description": "Whether the change altered something the pack must show: the list of ingredients or an allergen statement, or a declared nutrition value by more than the market's tolerance allows. It is the first of the two tests for a recipe change and is not the decision itself, which is recorded separately. This fact is kept in this one place for a change to a product.",
+        "attribute_description": "For a change to a recipe, whether the change altered something the pack must show: the list of ingredients or an allergen statement, or a declared nutrition value by more than the market's tolerance allows. It is the first of the two tests for a recipe change and is not the decision itself, which is recorded separately. This fact is kept in this one place for a change to a product.",
         "attribute_type": "BOOLEAN",
         "attribute_concept": "SBJ012"
       },
@@ -3490,7 +3490,7 @@
         "attribute_code": "ProductIdentityChangesCustomersExpectedToNotice",
         "attribute_name": "ProductIdentityChangesCustomersExpectedToNotice",
         "attribute_fqn_name": "ProductIdentityChangesCustomersExpectedToNotice",
-        "attribute_description": "Whether the business expected its customers or shoppers to tell the difference after the change. It is the second of the two tests for a recipe change, and the business decides it. This fact is kept in this one place for a change to a product.",
+        "attribute_description": "For a change to a recipe, whether the business expected its customers or shoppers to tell the difference after the change. It is the second of the two tests for a recipe change, and the business decides it. This fact is kept in this one place for a change to a product.",
         "attribute_type": "BOOLEAN",
         "attribute_concept": "SBJ012"
       },
@@ -3802,6 +3802,44 @@
       },
       "depends_on": [
         23
+      ]
+    },
+    {
+      "seq": 161,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR118",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductFormulationVersionsBasisAmount",
+        "attribute_name": "ProductFormulationVersionsBasisAmount",
+        "attribute_fqn_name": "ProductFormulationVersionsBasisAmount",
+        "attribute_description": "The amount of the product that the quantities of this version are stated for, such as 100 or 1. This fact is kept in this one place for a formulation version.",
+        "attribute_type": "FLOAT",
+        "attribute_concept": "SBJ003"
+      },
+      "depends_on": [
+        20
+      ]
+    },
+    {
+      "seq": 162,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR119",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductFormulationVersionsBasisUnit",
+        "attribute_name": "ProductFormulationVersionsBasisUnit",
+        "attribute_fqn_name": "ProductFormulationVersionsBasisUnit",
+        "attribute_description": "The unit the basis amount is measured in, such as kilograms or each. This fact is kept in this one place for a formulation version.",
+        "attribute_type": "LOOKUP",
+        "attribute_lookup_type": "DLT000000156",
+        "attribute_concept": "SBJ003"
+      },
+      "depends_on": [
+        20,
+        10
       ]
     }
   ]

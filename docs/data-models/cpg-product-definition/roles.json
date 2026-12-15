@@ -90,7 +90,7 @@
     "id": "ROL004",
     "name": "Logical Product",
     "plural": "Logical Products",
-    "definition": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what its variants share and is never itself made, bought or sold. It is separate from a Variant, which is one of the products a logical product groups and is sold on its own.",
+    "definition": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds nothing of its own beyond its name and identifiers, and is never itself made, bought or sold. It is separate from a Variant, which is one of the products a logical product groups and is sold on its own.",
     "played_by_domain_ids": [
       "DOM001"
     ],

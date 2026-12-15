@@ -349,7 +349,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("### 2.5 Assumptions and design rules")
     w("")
-    w("Some of these are assumptions that may prove untrue and others are rules the design follows. The owner of the matter each concerns is asked to confirm both, in the same way as a requirement.")
+    w("Some of these are assumptions that may prove untrue and others are rules the design follows. The owner named for the most closely related requirement confirms each, in the same way as a requirement.")
     w("")
     w("| ID | Assumption or rule |")
     w("|---|---|")
@@ -372,7 +372,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # ---- 3 business requirements
     w("## 3 Business Requirements")
     w("")
-    w("These are the requirements the business is subject to, and the owner named beside each is asked to confirm that it applies. Each can be checked against the source beside it. Which rules apply to a product depends on the market it is sold in (assumption SCA008).")
+    w("These are the requirements the business is subject to, and the owner named beside each is asked to confirm that it applies. Most can be checked against the source beside them; REQ053 is the business's own decision and REQ058 is the design's own reading. Which rules apply to a product depends on the market it is sold in (requirement REQ020).")
     w("")
     by_owner: dict[str, dict[str, int]] = {}
     for q in reqs:
@@ -426,7 +426,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("| ID | The business must keep | It must be able to answer | When | Mistakes it guards against | Rule the design keeps | Requirements |")
     w("|---|---|---|---|---|---|---|")
-    when = {"current": "Today only", "as-at": "As at any date, including today", "both": "Today and as at any past date"}
+    when = {"current": "Today only", "as-at": "As at any date, including today", "both": "As at any date, including today"}
 
     def cell(items: list[str]) -> str:
         return "<br>".join(items) if items else "—"
@@ -505,7 +505,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # 5.3 roles
     w("### 5.3 Roles")
     w("")
-    w("A role describes what something is while it is in a relationship. The same product can play several roles at once, so where a definition says a role is separate from another, the two are different things and one product can be both. Something takes on a role when the relationship behind it starts and stops playing it when the relationship ends, and what it did while it played the role remains on record.")
+    w("A role describes what something is while it is in a relationship. The same product can play several roles at once, such as a Made Product that is also an Ingredient. Where a definition says a role is separate from another, the two are different parts, and the same thing does not always play both. Something takes on a role when the relationship behind it starts and stops playing it when the relationship ends, and what it did while it played the role remains on record.")
     w("")
     w("| Area | Role | What it means | Requirements |")
     w("|---|---|---|---|")
