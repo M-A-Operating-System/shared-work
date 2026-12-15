@@ -122,7 +122,7 @@
       "fields": {
         "lookup_type_code": "ProductFoodBevAllergensAndSubstances",
         "lookup_type_name": "ProductFoodBevAllergensAndSubstances",
-        "lookup_type_description": "The allergens a product must declare, and the other substances whose presence a market asks the pack to flag, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for the United Kingdom, Northern Ireland included, so the same one appears once for each market. Each allergen is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The meaning of each other substance gives the wording the market requires because it is present. Added sugars carry none of their own: they decide the wording of other substances and whether a pack may claim to have none. The United States list has nine allergens and two substances, the European Union list fourteen allergens and eight substances, and the United Kingdom list fourteen allergens and eight substances.",
+        "lookup_type_description": "The allergens a product must declare, and the other substances whose presence a market asks the pack to flag, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for the United Kingdom, Northern Ireland included, so the same one appears once for each market. Each allergen is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The meaning of each other substance gives the wording the market requires because it is present. Added sugars carry none of their own: they decide the wording of other substances and whether a pack may claim to have none. The United States list has nine allergens and two substances, the European Union list fourteen allergens and eight substances, and the United Kingdom list fourteen allergens and the same eight substances as the European Union's. The prefix GB means the United Kingdom, Northern Ireland included.",
         "lookups": [
           {
             "lookup_code": "US-MILK",
@@ -1151,7 +1151,7 @@
       "fields": {
         "lookup_type_code": "ProductCPGDefinitionCPGProductTypes",
         "lookup_type_name": "ProductCPGDefinitionCPGProductTypes",
-        "lookup_type_description": "The two kinds of consumer goods product that set a product apart by what it is: a grouping of related sizes and packs, and a variant that can be sold. You can rely on it to say which of the two a product is. It is not whether the product is an ingredient, which is identified from the formulations it appears in, nor the link from a variant to its grouping, which is kept separately between products.",
+        "lookup_type_description": "The two kinds of consumer goods product that set a product apart by what it is: a grouping of related sizes and packs, and a variant that can be sold. You can rely on it to say which of the two a product is. It is not whether the product is an ingredient, which is identified from the formulations it appears in and the suppliers authorised to supply it, nor the link from a variant to its grouping, which is kept separately between products.",
         "lookups": [
           {
             "lookup_code": "LOGICAL",
@@ -1192,7 +1192,7 @@
       "fields": {
         "concept_code": "ProductIdentifiers",
         "concept_name": "ProductIdentifiers",
-        "concept_description": "There is one of these for each identifier a product is known by, in each scheme, such as a trade item number or the organisation's own material number. You can rely on it to say which identifiers belong to which product and who issued each. It is not the name of the product, which belongs to the product itself, and it is not an identifier of an organisation, which belongs to the legal entity identifiers.",
+        "concept_description": "There is one of these for each identifier a product is known by, in each scheme, such as a trade item number or the organisation's own material number. You can rely on it to say which identifiers belong to which product, and who issued each where the issuer is recorded. It is not the name of the product, which belongs to the product itself, and it is not an identifier of an organisation, which belongs to the legal entity identifiers.",
         "concept_parent": "SBJ001",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -1377,7 +1377,7 @@
       "fields": {
         "concept_code": "ProductChannels",
         "concept_name": "ProductChannels",
-        "concept_description": "There is one of these for each sales channel, such as grocery, food service or online, through which a product is sold in a market during a stated period. You can rely on it for how the product reaches buyers in that market. It is not a named customer, and it is not a price.",
+        "concept_description": "There is one of these for each sales channel, such as grocery, food service or online, through which a product is sold in a market during a stated period. You can rely on it for how the product reaches buyers in that market.",
         "concept_parent": "SBJ019",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -1394,7 +1394,7 @@
       "fields": {
         "concept_code": "ProductImages",
         "concept_name": "ProductImages",
-        "concept_description": "There is one of these for each picture of a product taken from one side, for each period in which it is the current picture. You can rely on it for which side it shows and where the file is held. It is not the wording printed on the pack, which is kept as label items, and it is not a document that gives evidence, which is a document.",
+        "concept_description": "There is one of these for each picture of a product taken from one side, for each period in which it is the current picture. You can rely on it for which side it shows and where the file is held. It is not the wording printed on the pack, which is kept as label items.",
         "concept_parent": "SBJ001",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -1606,7 +1606,7 @@
       "fields": {
         "role_code": "CPGLabelledProduct",
         "role_name": "Labelled Product",
-        "role_description": "A product is a Labelled Product while its pack names another party as answerable for it. The pack names who is answerable for it. It is separate from a Responsible Business, which is the organisation the pack names and not the product.",
+        "role_description": "A product is a Labelled Product while its pack names another party as answerable for it. It is separate from a Responsible Business, which is the organisation the pack names and not the product.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1820,7 +1820,7 @@
       "fields": {
         "relationship_code": "ProductCertifications",
         "relationship_name": "ProductCertifications",
-        "relationship_description": "A product holds a certification from a certifying body for as long as the certification stands. This is the certification of the product itself. While it holds, the body stands behind what the certificate says, and it can be revoked. A product may hold several certifications and a body may certify many products. The scheme it is held under and the number the body gave belong to the certification and are kept here. It does not cover certification of a site, which is kept separately, and it does not say who supplies or markets the product. To tell it apart from other arrangements between a product and an organisation, ask whether a body has certified the product itself.",
+        "relationship_description": "A product holds a certification from a certifying body for as long as the certification stands. This is the certification of the product itself. While it holds, the body stands behind what the certificate says, and it can be revoked. A product may hold several certifications and a body may certify many products. The scheme it is held under and the number the body gave, and the date it was revoked where it has been, belong to the certification and are kept here. It does not cover certification of a site, which is kept separately, and it does not say who supplies or markets the product. To tell it apart from other arrangements between a product and an organisation, ask whether a body has certified the product itself.",
         "relationship_domain": "DMD000000032",
         "relationship_destination_domain": "DMD000000012",
         "relationship_forward_verb": "Holds A Certification From",
@@ -1850,7 +1850,7 @@
         "relationship_description": "A business is responsible for a product's pack for as long as the pack names it as answerable. This is the arrangement behind the name and address printed as marketing the product. While it holds, the business is the one a buyer or an authority is directed to, in the country or region the pack serves. A product may name different businesses in different places and a business may answer for many products. The region, or the country when the pack serves a single country, belongs to the arrangement and is kept here. It does not say who makes the product or who supplies its ingredients. To tell it apart from other arrangements between a product and an organisation, ask whether the pack names the business as answerable.",
         "relationship_domain": "DMD000000032",
         "relationship_destination_domain": "DMD000000012",
-        "relationship_forward_verb": "Names As Responsible",
+        "relationship_forward_verb": "Names",
         "relationship_inverse_verb": "Is Responsible For",
         "relationship_source_role": "ROL013",
         "relationship_target_role": "ROL014",
@@ -3162,9 +3162,9 @@
       "local_id": "ATR080",
       "dda_id": null,
       "fields": {
-        "attribute_code": "ProductMarketsNation",
-        "attribute_name": "ProductMarketsNation",
-        "attribute_fqn_name": "ProductMarketsNation",
+        "attribute_code": "ProductMarketsCountry",
+        "attribute_name": "ProductMarketsCountry",
+        "attribute_fqn_name": "ProductMarketsCountry",
         "attribute_description": "The country the product is intended to be sold in, when the market is a single country. Exactly one of the country and the region is given. This fact is kept in this one place for a market.",
         "attribute_type": "LOOKUP",
         "attribute_lookup_type": "DLT000000071",
@@ -3714,7 +3714,7 @@
         "attribute_code": "ProductNutritionValuesValueUnit",
         "attribute_name": "ProductNutritionValuesValueUnit",
         "attribute_fqn_name": "ProductNutritionValuesValueUnit",
-        "attribute_description": "The unit the declared value itself is stated in, such as kilojoules, kilocalories, grams, milligrams or micrograms, according to the nutrient and the market. This fact is kept in this one place for a nutrition value.",
+        "attribute_description": "The unit the declared value itself is stated in, such as kilojoules, kilocalories, grams, milligrams or micrograms, according to the nutrient and the market. It is stated in its own unit and not from the list of units of measure. This fact is kept in this one place for a nutrition value.",
         "attribute_type": "TEXT",
         "attribute_class": "PUBLIC",
         "attribute_concept": "SBJ006"
@@ -3930,6 +3930,25 @@
       "depends_on": [
         20,
         10
+      ]
+    },
+    {
+      "seq": 163,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR121",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductCertificationsRevokedOn",
+        "attribute_name": "ProductCertificationsRevokedOn",
+        "attribute_fqn_name": "ProductCertificationsRevokedOn",
+        "attribute_description": "The date the certification was revoked, where it has been. This fact is kept in this one place for a certification.",
+        "attribute_type": "DATE",
+        "attribute_class": "INTERNAL",
+        "attribute_relationship": "REL006"
+      },
+      "depends_on": [
+        54
       ]
     }
   ]

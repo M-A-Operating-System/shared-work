@@ -91,7 +91,7 @@
     },
     {
       "id": "SCO003",
-      "statement": "Batches made, what they used, yields and stoppages",
+      "statement": "Batches made, what they used, yields and stoppages. A batch number printed on a pack is in scope as a label item",
       "owned_by": "CPG Manufacturing and Supply Chain model"
     },
     {
@@ -176,16 +176,12 @@
       "statement": "Where a declaration is worked out from what goes in, the design keeps the inputs and the declared value. It does not keep the calculation."
     },
     {
-      "id": "SCA004",
-      "statement": "The owners named in section 3 are proposals until they are confirmed (see 2.6)."
-    },
-    {
       "id": "SCA005",
       "statement": "What changes over time is kept with dates: formulations, specifications, supplier authorisations, certifications and shelf lives. The design does not follow a product from launch to discontinuation as a single lifecycle."
     },
     {
       "id": "SCA006",
-      "statement": "The CPG Manufacturing and Supply Chain, commercial and digital marketing models named in section 2.3 are the intended owners of what this design leaves out. The first is proposed and is not yet in DDA. Whether the others exist is not known."
+      "statement": "The CPG Manufacturing and Supply Chain model is the companion of this one and owns the manufacturing detail this design leaves out. The commercial and digital marketing models named in section 2.3 are the intended owners of the rest; whether they exist is not known (SCQ003)."
     },
     {
       "id": "SCA007",
@@ -229,7 +225,7 @@
     },
     {
       "id": "SCA018",
-      "statement": "Product is used by every industry, so the facts only a consumer goods product has are held in its consumer goods definition. The kind recorded there, Logical or Local, says what the product is in the business. The roles Logical Product and Variant come from how products are arranged with one another, and the two are expected to agree; the design does not enforce it. A logical product exists only where a product has variants, and a product with no variants is simply a product with no kind recorded. That a product is an Ingredient is a role found from the formulations it appears in, and is not recorded as a kind."
+      "statement": "Product is used by every industry, so the facts only a consumer goods product has are held in its consumer goods definition. The kind recorded there, Logical or Local, says what the product is in the business. The roles Logical Product and Variant come from how products are arranged with one another, and the two are expected to agree; the design does not enforce it. A logical product exists only where a product has variants, and a product with no variants is simply a product with no kind recorded. That a product is an Ingredient is a role found from the formulations it appears in and the suppliers authorised to supply it, and is not recorded as a kind."
     },
     {
       "id": "SCA019",
@@ -262,14 +258,17 @@
     {
       "id": "SCA026",
       "statement": "Whether the wording on a pack misleads is judged by the regulatory lead. The design holds the wording and the claims and does not judge them."
+    },
+    {
+      "id": "SCA027",
+      "statement": "The shelf life of a finished product is stated by the quality manager. The design holds the shelf life of each ingredient and does not work out the product's from them."
+    },
+    {
+      "id": "SCA028",
+      "statement": "What depends on a market's rules hangs from the product's listing in that market: the items on the pack, the claims and the sales channels. Allergen and substance entries, and nutrition values, carry the market as a value of their own, because an ingredient, which is not itself listed in markets, has them too. The design does not check that a product has entries only for markets it is listed in."
     }
   ],
   "questions_unanswered": [
-    {
-      "id": "SCQ002",
-      "note": "Whether this design is recorded in DDA as the governed definition of a consumer goods product. DDA's own review decides the change, and this is the business's agreement that it should be proposed.",
-      "owner": "Data steward"
-    },
     {
       "id": "SCQ003",
       "note": "Whether the commercial and digital marketing models named in section 2.3 exist, and whether they own what this design leaves out (assumption SCA006).",
@@ -287,7 +286,7 @@
     },
     {
       "id": "SCQ006",
-      "note": "Whether a recipe whose ingredients or quantities differ between two markets makes two products, each with its own identifier and formulation (requirement REQ058 and assumption SCA025). It multiplies the products held for every market where the recipe differs.",
+      "note": "Whether a recipe whose ingredients or quantities differ between two markets makes two products, each with its own identifier and formulation (requirement REQ058 and assumption SCA025). It multiplies the products held for every market where the recipe differs. If the answer is no, the recipe for each market would be held as a formulation version of one product, and the design would need the market each version applies to, which it does not hold.",
       "owner": "Regulatory lead"
     }
   ],
@@ -370,6 +369,21 @@
       "note": "Is a single Successor field on the Master record enough, or should a record be able to name several successors, for example when one product is split into two? The field holds one successor, and a general link between records would be needed for more.",
       "status": "withdrawn",
       "withdrawn_reason": "Stated as a limit in SCA021: the Master record holds one successor."
+    },
+    {
+      "id": "SCA004",
+      "statement": "The owners named in section 3 are proposals until they are confirmed (see 2.6).",
+      "scope_list": "assumptions",
+      "status": "withdrawn",
+      "withdrawn_reason": "Not a fact about the design: who confirms a requirement is settled outside the document."
+    },
+    {
+      "id": "SCQ002",
+      "note": "Whether this design is recorded in DDA as the governed definition of a consumer goods product. DDA's own review decides the change, and this is the business's agreement that it should be proposed.",
+      "owner": "Data steward",
+      "scope_list": "questions_unanswered",
+      "status": "withdrawn",
+      "withdrawn_reason": "Not a question about the design: whether DDA records it is decided by DDA's own review."
     }
   ],
   "terms": [

@@ -8,7 +8,7 @@
       "prefix": "PRD",
       "definition": null,
       "definition_update": null,
-      "used_here": "Everything an organisation makes, buys or sells, including ingredients, packaging, sizes and packs. This design uses it for what each product is, what it is made from, what it must be, how long it lasts and what its pack says. The domain has no concepts in DDA yet, so this design adds them.",
+      "used_here": "Everything an organisation makes, buys or sells, including ingredients, packaging, sizes and packs. This design uses it for what each product is, what it is made from, what it must be, how long it lasts and what its pack says.",
       "anchor_subject_id": "SBJ001",
       "shared": true,
       "admission_gate": null,

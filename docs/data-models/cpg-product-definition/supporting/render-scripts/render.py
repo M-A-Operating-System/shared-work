@@ -220,7 +220,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
         return plain(dom_by[did]["code"])
 
     def dda_link(kind: str, i: str | None) -> str:
-        return "New" if not i else f"[{i}]({BASE}/{kind}/{i})"
+        return "Defined here" if not i else f"[{i}]({BASE}/{kind}/{i})"
 
     def req_links(ids: list[str]) -> str:
         return " · ".join(link(i) for i in ids if i in req_by or i.startswith("DRQ"))
@@ -267,10 +267,10 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
               "Where and through which channels is this product sold, and what must its pack say there?"):
         w(f"- {q}")
     w("")
-    tail = (f"names the region each of the {len(countries)} countries in the existing country list sits in, and reuses " if countries else "and reuses ")
     lists_word = "list" if n_lk_re == 1 else "lists"
-    w(f"This design creates {words(n_concept_new)} concepts, {words(len(roles))} roles, {words(n_rel_new)} relationships and {words(n_lk_new)} lists of values in DDA, gathers the relationships into the existing {load(pkg / 'scope.json')['model']['name']} model, adds {words(ext_vals)} values to {words(n_lk_ext)} existing {'list' if n_lk_ext == 1 else 'lists'}, "
-      + tail + f"{words(n_dom_re)} existing domains, {words(n_con_re)} existing concepts and {words(n_lk_re)} existing {lists_word} of values unchanged.")
+    w(f"The design has {words(n_concept_new)} concepts, {words(len(roles))} roles, {words(n_rel_new)} relationships and {words(n_lk_new)} lists of values of its own, and sits in the {load(pkg / 'scope.json')['model']['name']} model. "
+      f"It uses {words(n_dom_re)} existing domains, {words(n_con_re)} existing concepts and {words(n_lk_re)} existing {lists_word} of values from DDA, and extends {words(n_lk_ext)} existing {'list' if n_lk_ext == 1 else 'lists'} with {words(ext_vals)} values"
+      + (f", and names the region each of the {len(countries)} countries in the existing country list sits in." if countries else "."))
     w("")
     w("|  | Count |")
     w("|---|---|")
@@ -309,7 +309,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("| [Product Formulation Versions](#sbj003) | Its own formulation: version 1, in force from 1 March 2027. |")
     w("| [Product Composition](#rel001) (relationship) | One line for each ingredient, such as wheat flour, with the quantity used and its unit, and the place of each food ingredient in the declared list. |")
     w("| [Product Nutrition Values](#sbj006) | The new declared sugars value, once for the United Kingdom stated per 100 g and once for the United States stated per 55 g serving, each with the market, how it was arrived at and how far it may vary. |")
-    w("| [Product Allergens And Substances](#sbj005) | In the United Kingdom, Cereals containing gluten (GB), which covers the oats and the wheat; in the United States, Wheat (US). |")
+    w("| [Product Allergens And Substances](#sbj005) | In the United Kingdom, Cereals containing gluten (GB), which covers the oats and the wheat; in the United States, Wheat (US), and Added sugars (US) because the recipe still puts sugar in. The wheat flour carries its own entry for the same market lists, such as Wheat (US). |")
     w("| [Product Markets](#sbj019) | The United Kingdom from 1 March 2027, and the United States from the same day. |")
     w("| [Product Label Items](#sbj007) | The date mark in the United Kingdom, which the market requires, with what the pack prints. In the United States the date mark is not required. |")
     w("| [Product Claims](#sbj008) | In the United Kingdom, a claim of reduced sugar that names sugars as its nutrient and compares the biscuit with the original, which is the product it is compared with. |")
@@ -331,7 +331,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("### 2.3 Out of scope")
     w("")
-    w("What this design leaves out, and the model that is intended to own it. The CPG Manufacturing and Supply Chain model is proposed and is not yet in DDA.")
+    w("What this design leaves out, and the model that is intended to own it. CPG Manufacturing and Supply Chain is the companion to this model, and Master data and the universal core data model are DDA's own. Whether the commercial and digital marketing models exist is not known (SCQ003).")
     w("")
     w("| ID | Out of scope | Owned by another model |")
     w("|---|---|---|")
@@ -340,7 +340,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("### 2.4 Shared with other models")
     w("")
-    w("Legal Entities and Documents are held in DDA already and are used by this design. This design adds to Documents a list of kinds of document, a concept for what a document declares and two relationships, one to the organisation that issues a document and one to the products it declares properties of. Products is held in DDA as an area but has no concepts yet, and this design adds them.")
+    w("Legal Entities and Documents are held in DDA already and are used by this design. The design extends Documents with a list of kinds of document, a concept for what a document declares and two relationships, one to the organisation that issues a document and one to the products it declares properties of. Products is held in DDA as an area, and the design supplies its concepts.")
     w("")
     w("| ID | Shared area | In DDA |")
     w("|---|---|---|")
@@ -349,19 +349,19 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("### 2.5 Assumptions and design rules")
     w("")
-    w("Some of these are assumptions that may prove untrue and others are rules the design follows. The owner named for the most closely related requirement confirms each, in the same way as a requirement.")
+    w("Some of these are assumptions that may prove untrue and others are rules the design follows. The owner named for the most closely related requirement answers for each.")
     w("")
     w("| ID | Assumption or rule |")
     w("|---|---|")
     for i in scope["assumptions"]:
         w(f"| {i['id']} | {i['statement']} |")
     w("")
-    w("### 2.6 What we need you to confirm")
+    w("### 2.6 Open points")
     w("")
-    w("Each owner named in section 3 is asked to say, for each requirement, whether it applies, giving the identifier and a yes, a no or a correction. The items below are answered in the same way by the owner named beside each. Answers go to M&A Operating System (see 1.1).")
+    w("Each point below is open and changes what the design holds or leaves out. The owner named beside it is the one who can answer.")
     w("")
     if scope["questions_unanswered"]:
-        w("| ID | What we need you to confirm | Who confirms |")
+        w("| ID | Open point | Who can answer |")
         w("|---|---|---|")
         for i in scope["questions_unanswered"]:
             w(f"| {i['id']} | {i['note']} | {i['owner']} |")
@@ -372,7 +372,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # ---- 3 business requirements
     w("## 3 Business Requirements")
     w("")
-    w("These are the requirements the business is subject to, and the owner named beside each is asked to confirm that it applies. Most can be checked against the source beside them; REQ053 is the business's own decision and REQ058 is the design's own reading. Which rules apply to a product depends on the market it is sold in (requirement REQ020).")
+    w("These are the requirements the business is subject to, and the owner named beside each is the role that answers for it. Most can be checked against the source beside them; REQ053 is the business's own decision and REQ058 is the design's own reading. Which rules apply to a product depends on the market it is sold in (requirement REQ020).")
     w("")
     by_owner: dict[str, dict[str, int]] = {}
     for q in reqs:
@@ -422,7 +422,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("### 4.2 Data requirements")
     w("")
-    w("What the business must keep, the questions it must be able to answer, and the mistakes the design guards against. *When* says whether the answer is needed for today only, or as at any date including today. Some of the rules in the column headed Rule the design keeps are built into the structure: how many of a concept may sit under another (5.5), the dates kept on a relationship (5.4) and the rules stated beside a fact (5.7). The rest, such as one picture for each side of a product in a period, are rules that the people who keep the data uphold. Where an answer is needed for a past date, the facts behind it are held with the dates they apply from and to. Each row links back to the requirements it serves.")
+    w("What the business must keep, the questions it must be able to answer, and the mistakes the design guards against. *When* says whether the answer is needed for today only, or as at any date including today. Each rule in the column headed Rule the design keeps is marked Built in, where the structure itself prevents the breach (a fact that must be given, or how many of a concept may sit under another, 5.5), or Kept by people, where the people who keep the data uphold it, such as one picture for each side of a product in a period. Where an answer is needed for a past date, the facts behind it are held with the dates they apply from and to. Each row links back to the requirements it serves.")
     w("")
     w("| ID | The business must keep | It must be able to answer | When | Mistakes it guards against | Rule the design keeps | Requirements |")
     w("|---|---|---|---|---|---|---|")
@@ -442,7 +442,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w(sect5)
     w("")
     mdl = load(pkg / "scope.json")["model"]
-    w(f"**The model.** DDA already holds a model for this field, **{mdl['name']}** ({mdl['dda_id']}), with nothing yet in it. The design gathers the {words(len(verbs))} relationships in 5.4 into it, and the {words(len(roles))} roles in 5.3 are reached through them. The description proposed for it reads:")
+    w(f"**The model.** The design sits in the model **{mdl['name']}** ({mdl['dda_id']}), which gathers the {words(len(verbs))} relationships in 5.4; the {words(len(roles))} roles in 5.3 are reached through them. The model is described as:")
     w("")
     w(f"> {mdl['description']}")
     w("")
@@ -494,7 +494,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("An area is what DDA calls a domain: a group of things the business keeps facts about.")
     w("")
-    w("| Area | In DDA | Main concept | What it covers | Roles | Concepts |")
+    w("| Area | DDA record | Main concept | What it covers | Roles | Concepts |")
     w("|---|---|---|---|---|---|")
     for d in doms:
         nr = len([r for r in roles if d["id"] in r["played_by_domain_ids"]])
@@ -519,7 +519,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("Each relationship reads as two sentences, one in each direction. *How many* says how many on one side can link to the other. *Dates kept* says whether each link records when it starts and stops; those dates belong to the link and are not listed among its attributes in 5.7. The name under each ID is the link's own name, used in 5.6 and 5.7 where a link holds a list or facts.")
     w("")
-    w("| ID | How it reads | How many | Dates kept | Serves | In DDA |")
+    w("| ID | How it reads | How many | Dates kept | Serves | DDA record |")
     w("|---|---|---|---|---|---|")
 
     def rl(r: dict[str, Any], plural: bool) -> str:
@@ -544,7 +544,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("Every concept the design uses, whether DDA already has it or the design adds it. The code beneath each name is its DDA name.")
     w("")
-    w("| Area | Concept | In DDA | What it is | Belongs under | How many | Serves |")
+    w("| Area | Concept | DDA record | What it is | Belongs under | How many | Serves |")
     w("|---|---|---|---|---|---|---|")
     singular = {"SBJ019": "product market", "SBJ001": "product", "SBJ013": "legal entity", "SBJ016": "document"}
     for d in doms:
@@ -577,9 +577,9 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
         w("")
         if l["dda_action"] == "extend":
             if code == "MasterCrossRefTypes":
-                w("Adds three identifier types for products, the trade item number, the organisation's own material number and a supplier's part number, to the existing list of identifier types, which already covers identifiers of legal entities.")
+                w("Three of its identifier types are for products: the trade item number, the organisation's own material number and a supplier's part number. The list also covers identifiers of legal entities.")
             else:
-                w(l["definition"] + " DDA already holds this list, created without values. This design adds these six values.")
+                w(l["definition"] + f" It has these {words(len(l['values']))} values.")
         elif l["dda_action"] == "reuse":
             w(l.get("used_here") or "")
         else:
@@ -596,8 +596,8 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
                     used.append(nm)
         for other in lookups:
             if any(x.get("parent_lookup") == l["id"] for x in other["values"]) and LOOKUP_TITLE[other["code"]] not in used:
-                used.append(LOOKUP_TITLE[other["code"]].lower() + " (each allergen in it names one of these)")
-        w("| List | In DDA | Used for |")
+                used.append(LOOKUP_TITLE[other["code"]].lower() + " (each allergen in it names one of these, and the substances name none)")
+        w("| List | DDA record | Used for |")
         w("|---|---|---|")
         w(f"| {anchor(l['id'])}{l['id']} {l['code']} | {dda_link('lookup-types', l['dda_id'])} | {', '.join(used)} |")
         w("")
@@ -609,7 +609,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
                 w("")
             continue
         if l["dda_action"] == "extend":
-            w("Values this design contributes to the existing list:")
+            w("Values of this design in the existing list:")
             w("")
         w("| Value | Meaning |")
         w("|---|---|")

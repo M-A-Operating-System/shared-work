@@ -2133,7 +2133,7 @@
     "id": "ATR080",
     "subject_id": "SBJ019",
     "relationship_id": null,
-    "code": "ProductMarketsNation",
+    "code": "ProductMarketsCountry",
     "definition": "The country the product is intended to be sold in, when the market is a single country. Exactly one of the country and the region is given. This fact is kept in this one place for a market.",
     "datatype": "LOOKUP",
     "lookup_id": "LKP010",
@@ -2893,7 +2893,7 @@
     "subject_id": "SBJ006",
     "relationship_id": null,
     "code": "ProductNutritionValuesValueUnit",
-    "definition": "The unit the declared value itself is stated in, such as kilojoules, kilocalories, grams, milligrams or micrograms, according to the nutrient and the market. This fact is kept in this one place for a nutrition value.",
+    "definition": "The unit the declared value itself is stated in, such as kilojoules, kilocalories, grams, milligrams or micrograms, according to the nutrient and the market. It is stated in its own unit and not from the list of units of measure. This fact is kept in this one place for a nutrition value.",
     "datatype": "TEXT",
     "lookup_id": null,
     "nature": "observed",
@@ -3234,5 +3234,32 @@
     ],
     "status": "withdrawn",
     "withdrawn_reason": "Added sugars are held as a value in the list of allergens and substances, like an allergen, and not as a field of its own on the consumer goods definition."
+  },
+  {
+    "id": "ATR121",
+    "subject_id": null,
+    "relationship_id": "REL006",
+    "code": "ProductCertificationsRevokedOn",
+    "definition": "The date the certification was revoked, where it has been. This fact is kept in this one place for a certification.",
+    "datatype": "DATE",
+    "lookup_id": null,
+    "nature": "observed",
+    "derived_from": [],
+    "temporality": "as-at",
+    "mandatory": false,
+    "critical": false,
+    "classification": "INTERNAL",
+    "dda_action": "create",
+    "dda_id": null,
+    "reuse_search": "The parent is new to DDA, so it holds no attributes yet. No other attribute in this model holds this fact.",
+    "data_requirement_ids": [
+      "DRQ016"
+    ],
+    "evidence_source_ids": [
+      "SRC001",
+      "SRC015"
+    ],
+    "status": "active",
+    "withdrawn_reason": null
   }
 ]

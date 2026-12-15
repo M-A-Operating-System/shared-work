@@ -309,7 +309,7 @@
     ],
     "type": "practitioner",
     "establishes": "What arrives is captured with the supplier's lot, its expiry and the reference of its certificate of analysis.",
-    "why_included": "Establishes that a supplier's statement about what it supplied is a document the organisation holds and can point to.",
+    "why_included": "A supplier's guide, used only to show that a supplier's statement about what it supplied is a document the organisation holds and can point to.",
     "status": "active",
     "withdrawn_reason": null,
     "applies": "Not specific to a country"
@@ -716,7 +716,7 @@
     ],
     "type": "practitioner",
     "establishes": "Codex Alimentarius Commission guidelines limit precautionary allergen labels to cases where cross-contact cannot be prevented or controlled and the exposure is above stated thresholds.",
-    "why_included": "The international rule for when an allergen is stated as possibly present.",
+    "why_included": "A news report on the Codex guidelines for stating an allergen as possibly present. It summarises the guidelines and is not the guidelines themselves.",
     "status": "active",
     "withdrawn_reason": null
   },

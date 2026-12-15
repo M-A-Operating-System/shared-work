@@ -11,7 +11,7 @@ This **Data Model Design Document** by **M&A Operating System** sets out the des
 | Document date | 17 November 2026 |
 | Prepared by | M&A Operating System |
 
-**In brief.** This edition is built from published sources alone: the owner named beside each requirement is proposed, and has not yet confirmed it. The questions the design answers and the counts are in section 1.3. In this document, DDA means the Data Design Authority, the central register where the company's data model is kept, and CPG means consumer packaged goods. This lite edition leaves out the checks of the sources and the conformance of the design to DDA's standards; the full edition, which adds them, is available on request.
+**In brief.** This edition is built from published sources alone: the owner named beside each requirement is the role in the business that answers for it. The questions the design answers and the counts are in section 1.3. In this document, DDA means the Data Design Authority, the central register where the company's data model is kept, and CPG means consumer packaged goods. FDA is the United States Food and Drug Administration, GS1 the international body that sets standards for identifying products, GTIN a global trade item number and QUID the quantitative declaration of an ingredient's share of a product. This is the lite edition; the full edition, which adds the evidence checks on the sources and the conformance of the design to DDA's standards, is available on request.
 
 **Identifiers.** REQ is a business requirement, DRQ a data requirement, SCI, SCO, SCS, SCA and SCQ an item in scope, out of scope, shared, an assumption and an open question, DOM an area (domain), ROL a role, REL a relationship, SBJ a concept (DDA's prefix, from "subject"), LKP a list of values, ATR an attribute, SRC a source and TRM a term. DMD, DMC, DMM and DLT in a link are DDA's own identifiers for a domain, a concept, a model and a list. Identifiers are never reissued, so a gap in a sequence is normal and does not mean text is missing.
 
@@ -28,7 +28,7 @@ This **Data Model Design Document** by **M&A Operating System** sets out the des
   - [2.3 Out of scope](#23-out-of-scope)
   - [2.4 Shared with other models](#24-shared-with-other-models)
   - [2.5 Assumptions and design rules](#25-assumptions-and-design-rules)
-  - [2.6 What we need you to confirm](#26-what-we-need-you-to-confirm)
+  - [2.6 Open points](#26-open-points)
 - [3 Business Requirements](#3-business-requirements)
 - [4 Data Requirements](#4-data-requirements)
   - [4.1 Terms](#41-terms)

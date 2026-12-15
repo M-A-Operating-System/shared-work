@@ -178,14 +178,14 @@
     ],
     "status": "active",
     "withdrawn_reason": null,
-    "definition": "A product holds a certification from a certifying body for as long as the certification stands. This is the certification of the product itself. While it holds, the body stands behind what the certificate says, and it can be revoked. A product may hold several certifications and a body may certify many products. The scheme it is held under and the number the body gave belong to the certification and are kept here. It does not cover certification of a site, which is kept separately, and it does not say who supplies or markets the product. To tell it apart from other arrangements between a product and an organisation, ask whether a body has certified the product itself."
+    "definition": "A product holds a certification from a certifying body for as long as the certification stands. This is the certification of the product itself. While it holds, the body stands behind what the certificate says, and it can be revoked. A product may hold several certifications and a body may certify many products. The scheme it is held under and the number the body gave, and the date it was revoked where it has been, belong to the certification and are kept here. It does not cover certification of a site, which is kept separately, and it does not say who supplies or markets the product. To tell it apart from other arrangements between a product and an organisation, ask whether a body has certified the product itself."
   },
   {
     "id": "REL007",
     "code": "ProductResponsibleBusinesses",
     "source_domain_id": "DOM001",
     "destination_domain_id": "DOM002",
-    "forward_verb": "names as responsible",
+    "forward_verb": "names",
     "inverse_verb": "is responsible for",
     "source_role_id": "ROL013",
     "target_role_id": "ROL014",

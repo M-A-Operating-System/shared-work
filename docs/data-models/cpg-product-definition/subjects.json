@@ -34,7 +34,7 @@
   {
     "id": "SBJ002",
     "code": "ProductIdentifiers",
-    "definition": "There is one of these for each identifier a product is known by, in each scheme, such as a trade item number or the organisation's own material number. You can rely on it to say which identifiers belong to which product and who issued each. It is not the name of the product, which belongs to the product itself, and it is not an identifier of an organisation, which belongs to the legal entity identifiers.",
+    "definition": "There is one of these for each identifier a product is known by, in each scheme, such as a trade item number or the organisation's own material number. You can rely on it to say which identifiers belong to which product, and who issued each where the issuer is recorded. It is not the name of the product, which belongs to the product itself, and it is not an identifier of an organisation, which belongs to the legal entity identifiers.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -568,7 +568,7 @@
   {
     "id": "SBJ020",
     "code": "ProductChannels",
-    "definition": "There is one of these for each sales channel, such as grocery, food service or online, through which a product is sold in a market during a stated period. You can rely on it for how the product reaches buyers in that market. It is not a named customer, and it is not a price.",
+    "definition": "There is one of these for each sales channel, such as grocery, food service or online, through which a product is sold in a market during a stated period. You can rely on it for how the product reaches buyers in that market.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -595,7 +595,7 @@
   {
     "id": "SBJ021",
     "code": "ProductImages",
-    "definition": "There is one of these for each picture of a product taken from one side, for each period in which it is the current picture. You can rely on it for which side it shows and where the file is held. It is not the wording printed on the pack, which is kept as label items, and it is not a document that gives evidence, which is a document.",
+    "definition": "There is one of these for each picture of a product taken from one side, for each period in which it is the current picture. You can rely on it for which side it shows and where the file is held. It is not the wording printed on the pack, which is kept as label items.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",

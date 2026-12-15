@@ -304,7 +304,7 @@
     "id": "ROL013",
     "name": "Labelled Product",
     "plural": "Labelled Products",
-    "definition": "A product is a Labelled Product while its pack names another party as answerable for it. The pack names who is answerable for it. It is separate from a Responsible Business, which is the organisation the pack names and not the product.",
+    "definition": "A product is a Labelled Product while its pack names another party as answerable for it. It is separate from a Responsible Business, which is the organisation the pack names and not the product.",
     "played_by_domain_ids": [
       "DOM001"
     ],

@@ -23,8 +23,8 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "A product cannot be listed as an ingredient of itself, directly or through other products: the arrangement between a product and what it is made from is not allowed to loop back on itself.",
-      "Every line of a formulation carries the one version number it belongs to."
+      "Kept by people: A product cannot be listed as an ingredient of itself, directly or through other products: the arrangement between a product and what it is made from is not allowed to loop back on itself.",
+      "Built in: Every line of a formulation carries the one version number it belongs to."
     ],
     "prevent_resolution": [
       {
@@ -93,7 +93,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Every permitted alternative must state what using it changes on the label."
+      "Built in: Every permitted alternative must state what using it changes on the label."
     ],
     "prevent_resolution": [
       {
@@ -171,7 +171,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Every pack item belongs to a market the product is sold in."
+      "Built in: Every pack item belongs to a market the product is sold in."
     ],
     "prevent_resolution": [
       {
@@ -200,7 +200,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "The allergens a product declares are entered for each market. The design lists the allergens each of its ingredients carries, so an allergen that the declaration leaves off can be seen."
+      "Kept by people: The allergens a product declares are entered for each market. The design lists the allergens each of its ingredients carries, so an allergen that the declaration leaves off can be seen."
     ],
     "prevent_resolution": [
       {
@@ -237,7 +237,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Every nutrition value must say how it was arrived at."
+      "Built in: Every nutrition value must say how it was arrived at."
     ],
     "prevent_resolution": [
       {
@@ -268,7 +268,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Every claim must state the condition it rests on."
+      "Built in: Every claim must state the condition it rests on."
     ],
     "prevent_resolution": [
       {
@@ -317,7 +317,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Every statement a supplier makes must say whether the organisation checked it."
+      "Built in: Every statement a supplier makes must say whether the organisation checked it."
     ],
     "prevent_resolution": [
       {
@@ -367,7 +367,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Every supplier authorisation has a start and an end date, so a lapsed authorisation is never treated as current."
+      "Kept by people: Every supplier authorisation has a start and an end date, so a lapsed authorisation is never treated as current."
     ],
     "prevent_resolution": [
       {
@@ -414,7 +414,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Every certification has a start and an end date, so a lapsed certification is never shown as current."
+      "Kept by people: Every certification has a start and an end date, so a lapsed or revoked certification is never shown as current."
     ],
     "prevent_resolution": [
       {
@@ -480,7 +480,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "A product belongs to at most one logical product."
+      "Built in: A product belongs to at most one logical product."
     ],
     "prevent_resolution": [
       {
@@ -596,8 +596,8 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Each market entry gives a country or a region, exactly one of the two (the rule is stated with the two facts in 5.7).",
-      "A product has one entry for each market and period."
+      "Kept by people: Each market entry gives a country or a region, exactly one of the two (the rule is stated with the two facts in 5.7).",
+      "Kept by people: A product has one entry for each market and period."
     ],
     "prevent_resolution": [
       {
@@ -648,7 +648,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Every label item states its language."
+      "Built in: Every label item states its language."
     ],
     "prevent_resolution": [
       {
@@ -676,7 +676,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "The arrangement between a product and its responsible business carries its dates and its country or region, so two businesses named for the same place at the same time can be seen as a conflict."
+      "Kept by people: The arrangement between a product and its responsible business carries its dates and its country or region, so two businesses named for the same place at the same time can be seen as a conflict."
     ],
     "prevent_resolution": [
       {
@@ -704,7 +704,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "A product has one picture of each side for each period."
+      "Kept by people: A product has one picture of each side for each period."
     ],
     "prevent_resolution": [
       {
@@ -762,7 +762,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "A product has at most one entry for each allergen or substance in a market at any one time, and each entry has one status."
+      "Kept by people: A product has at most one entry for each allergen or substance in a market at any one time, and each entry has one status."
     ],
     "prevent_resolution": [
       {
@@ -810,7 +810,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Each market allergen names one food, and where a market groups several foods it names the group."
+      "Built in: Each market allergen names one food, and where a market groups several foods it names the group."
     ],
     "prevent_resolution": [
       {
@@ -887,8 +887,8 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Each product and ingredient has an entry for each substance it contains, so the ingredients that bring sugars in can be listed against a claim that there are none.",
-      "The wording is given once in the meaning of the value in the list of substances, not typed for each product."
+      "Kept by people: Each product and ingredient has an entry for each substance it contains, so the ingredients that bring sugars in can be listed against a claim that there are none.",
+      "Built in: The wording is given once in the meaning of the value in the list of substances, not typed for each product."
     ],
     "prevent_resolution": [
       {
