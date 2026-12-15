@@ -1,0 +1,907 @@
+[
+  {
+    "id": "DRQ001",
+    "business_requirement_ids": [
+      "REQ001",
+      "REQ002",
+      "REQ003",
+      "REQ005"
+    ],
+    "must_record": [
+      "Every line of a product's formulation: the product, the ingredient or packaging item, and how much of it is used",
+      "Which version of the formulation each line belongs to",
+      "The amount of the product that the quantities of a formulation version are stated for"
+    ],
+    "must_answer": [
+      "What goes into this product, and what is inside each of those ingredients?"
+    ],
+    "temporality": "both",
+    "must_prevent": [
+      "A product that ends up containing itself, however many steps away",
+      "A formulation put together from lines that belong to two different versions"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Kept by people: A product cannot be listed as an ingredient of itself, directly or through other products: the arrangement between a product and what it is made from is not allowed to loop back on itself.",
+      "Built in: Every line of a formulation carries the one version number it belongs to."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "composition",
+        "artefact_id": "REL001"
+      },
+      {
+        "must_prevent_index": 1,
+        "expressed_by": "mandatory-attribute",
+        "artefact_id": "ATR003"
+      }
+    ]
+  },
+  {
+    "id": "DRQ002",
+    "business_requirement_ids": [
+      "REQ005"
+    ],
+    "must_record": [
+      "The same information, read starting from an ingredient"
+    ],
+    "must_answer": [
+      "Which products contain this ingredient, by any route?"
+    ],
+    "temporality": "current",
+    "must_prevent": [],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [],
+    "prevent_resolution": []
+  },
+  {
+    "id": "DRQ003",
+    "business_requirement_ids": [
+      "REQ004"
+    ],
+    "must_record": [
+      "How much of each ingredient is used, and whether it may go at the end of the list"
+    ],
+    "must_answer": [
+      "In what order must this product's ingredients be declared, and which may go at the end?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [],
+    "prevent_resolution": []
+  },
+  {
+    "id": "DRQ004",
+    "business_requirement_ids": [
+      "REQ006"
+    ],
+    "must_record": [
+      "Which alternatives may stand in for an ingredient, the conditions for using each, and what using it changes on the label"
+    ],
+    "must_answer": [
+      "Which alternatives are permitted for this ingredient, and what does using one change on the label?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "An alternative recorded without saying what it changes on the label"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Built in: Every permitted alternative must state what using it changes on the label."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "mandatory-attribute",
+        "artefact_id": "ATR007"
+      }
+    ]
+  },
+  {
+    "id": "DRQ005",
+    "business_requirement_ids": [
+      "REQ007"
+    ],
+    "must_record": [
+      "Where an ingredient is bought in already made, who supplies it and what the supplier says is inside it"
+    ],
+    "must_answer": [
+      "Which of our products rest on an ingredient whose contents only the supplier can declare?"
+    ],
+    "temporality": "current",
+    "must_prevent": [],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [],
+    "prevent_resolution": []
+  },
+  {
+    "id": "DRQ006",
+    "business_requirement_ids": [
+      "REQ008",
+      "REQ009",
+      "REQ010",
+      "REQ035",
+      "REQ052",
+      "REQ053",
+      "REQ058"
+    ],
+    "must_record": [
+      "Each size, format and pack count as its own product, linked to its logical product, with what makes it differ",
+      "Each change to a product, whether it made a different product or a new version of the same one",
+      "For each change, whether it altered the list of ingredients or an allergen statement, or moved a declared nutrition value beyond the market's tolerance, whether customers were expected to notice, and the reason"
+    ],
+    "must_answer": [
+      "Which packs of this product exist, and did this change make a different product?",
+      "Why was a change to a product treated as a different product, or as the same one?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [],
+    "prevent_resolution": []
+  },
+  {
+    "id": "DRQ007",
+    "business_requirement_ids": [
+      "REQ012",
+      "REQ020",
+      "REQ041",
+      "REQ042",
+      "REQ054"
+    ],
+    "must_record": [
+      "Every item that a market requires, or a product carries, on the pack for a product in that market, whether the market requires it, the provision it comes from, and what the pack says",
+      "The business named on the pack as answerable for the product"
+    ],
+    "must_answer": [
+      "What does each market require this pack to show, is everything it requires present, and what does each item say?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "A label item recorded for a market the product is not sold in"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Built in: Every label item belongs to a market the product is sold in."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "parent-cardinality",
+        "artefact_id": "SBJ007"
+      }
+    ]
+  },
+  {
+    "id": "DRQ008",
+    "business_requirement_ids": [
+      "REQ013"
+    ],
+    "must_record": [
+      "Each allergen an ingredient carries, named by the food it comes from and by the market whose list it belongs to",
+      "Each allergen a product declares in a market, and whether it is contained or only may be present"
+    ],
+    "must_answer": [
+      "Which allergens does each ingredient of this product carry, and does the product's declaration in each market include them?"
+    ],
+    "temporality": "both",
+    "must_prevent": [
+      "A product declared free of an allergen one of its ingredients carries"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Kept by people: The allergens a product declares are entered for each market. The design lists the allergens each of its ingredients carries, so an allergen that the declaration leaves off can be seen."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "composition",
+        "artefact_id": "REL001"
+      }
+    ]
+  },
+  {
+    "id": "DRQ009",
+    "business_requirement_ids": [
+      "REQ014",
+      "REQ015",
+      "REQ016",
+      "REQ055",
+      "REQ057"
+    ],
+    "must_record": [
+      "Each nutrition value shown on pack, the amount and unit it is stated for, the unit the value itself is stated in, how it was arrived at, and how far it may vary",
+      "For a calculated value, the allowance made for the edible part, for weight change in preparation and for nutrient loss",
+      "For a United States declaration, how much of the sugars are added sugars, for each product and ingredient",
+      "The market a declaration is made for, where a value is stated for a market"
+    ],
+    "must_answer": [
+      "What are this product's nutrition values, how was each arrived at, and how far may each vary?",
+      "Which nutrients has this product declared for each market?",
+      "How much of this product's sugars are added sugars?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "A nutrition value shown without saying how it was arrived at"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Built in: Every nutrition value must say how it was arrived at."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "mandatory-attribute",
+        "artefact_id": "ATR039"
+      }
+    ]
+  },
+  {
+    "id": "DRQ010",
+    "business_requirement_ids": [
+      "REQ017",
+      "REQ018",
+      "REQ019",
+      "REQ056"
+    ],
+    "must_record": [
+      "Each claim made, the market it is made in, the nutrient and condition it rests on, and what it is compared with where it compares: a named product, or a range of foods"
+    ],
+    "must_answer": [
+      "Which claims does this pack make, and what does each rest on?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "A claim made without the condition it rests on being stated"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Built in: Every claim must state the condition it rests on."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "mandatory-attribute",
+        "artefact_id": "ATR051"
+      }
+    ]
+  },
+  {
+    "id": "DRQ011",
+    "business_requirement_ids": [
+      "REQ022"
+    ],
+    "must_record": [
+      "Each version of what a product or ingredient must be, with its limits"
+    ],
+    "must_answer": [
+      "What must this ingredient be, and what did it have to be on a past date?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [],
+    "prevent_resolution": []
+  },
+  {
+    "id": "DRQ012",
+    "business_requirement_ids": [
+      "REQ023",
+      "REQ031",
+      "REQ032"
+    ],
+    "must_record": [
+      "What a supplier's document says about what it supplied, who issued it and when, and for each statement whether the organisation checked it"
+    ],
+    "must_answer": [
+      "Which of this ingredient's stated properties did we check, and which did we take on the supplier's word?",
+      "Which supplier documents about an ingredient are newer than the formulation of a product that uses it?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "A supplier's statement shown as though the organisation had checked it"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Built in: Every statement a supplier makes must say whether the organisation checked it."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "mandatory-attribute",
+        "artefact_id": "ATR102"
+      }
+    ]
+  },
+  {
+    "id": "DRQ013",
+    "business_requirement_ids": [
+      "REQ024",
+      "REQ025",
+      "REQ026"
+    ],
+    "must_record": [
+      "How long a product, ingredient or part-made good lasts under each storage condition, and which date mark it carries"
+    ],
+    "must_answer": [
+      "How long does this last under each storage condition, and which date mark does it carry?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [],
+    "prevent_resolution": []
+  },
+  {
+    "id": "DRQ014",
+    "business_requirement_ids": [
+      "REQ027",
+      "REQ028"
+    ],
+    "must_record": [
+      "Each supplier authorised for each ingredient or packaging item, under which programme, and for what period"
+    ],
+    "must_answer": [
+      "Which suppliers may supply this ingredient today, and which could on a past date?",
+      "Which ingredients and packaging items have no authorised supplier?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "An authorisation treated as current after it has lapsed"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Kept by people: the end date of a supplier authorisation is entered when it lapses, so a lapsed authorisation is never treated as current."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "dates",
+        "artefact_id": "REL005"
+      }
+    ]
+  },
+  {
+    "id": "DRQ015",
+    "business_requirement_ids": [
+      "REQ029",
+      "REQ030"
+    ],
+    "must_record": [
+      "Each ingredient's fraud-risk assessment, what it found, and the extra checks it calls for"
+    ],
+    "must_answer": [
+      "Which ingredients are most at risk of fraud, and what is in place for them?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [],
+    "prevent_resolution": []
+  },
+  {
+    "id": "DRQ016",
+    "business_requirement_ids": [
+      "REQ033"
+    ],
+    "must_record": [
+      "Each certification a product holds, who granted it, and the period it is valid for"
+    ],
+    "must_answer": [
+      "Which certifications does this product hold, from whom, and are they still valid?"
+    ],
+    "temporality": "both",
+    "must_prevent": [
+      "A certification shown as current after it has lapsed"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Kept by people: the end date of a certification, or the date it was revoked, is entered when it happens, so a lapsed or revoked certification is never shown as current."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "dates",
+        "artefact_id": "REL006"
+      }
+    ]
+  },
+  {
+    "id": "DRQ017",
+    "business_requirement_ids": [
+      "REQ011"
+    ],
+    "must_record": [
+      "The identifiers a product carries, who issued each"
+    ],
+    "must_answer": [
+      "Which product is this, whatever identifier the retailer or supplier used?"
+    ],
+    "temporality": "current",
+    "must_prevent": [],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [],
+    "prevent_resolution": []
+  },
+  {
+    "id": "DRQ018",
+    "business_requirement_ids": [
+      "REQ021"
+    ],
+    "must_record": [
+      "Where a country of origin is declared, which country and what it rests on"
+    ],
+    "must_answer": [
+      "Where does this ingredient or product come from, as declared?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [],
+    "prevent_resolution": []
+  },
+  {
+    "id": "DRQ019",
+    "business_requirement_ids": [
+      "REQ035",
+      "REQ008"
+    ],
+    "must_record": [
+      "Which products are the sizes, formats and pack counts of one logical product",
+      "Which products are only groupings, never made, bought or sold"
+    ],
+    "must_answer": [
+      "Which products are sold as variants of this logical product, and how does each differ?"
+    ],
+    "temporality": "current",
+    "must_prevent": [
+      "A product that belongs to two logical products"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Built in: A product belongs to at most one logical product."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "relationship-cardinality",
+        "artefact_id": "REL002"
+      }
+    ]
+  },
+  {
+    "id": "DRQ020",
+    "business_requirement_ids": [
+      "REQ036"
+    ],
+    "must_record": [
+      "Every factory and supplier site: its name, its address and country, and its global location number where it has one",
+      "Which company runs each site, and from when"
+    ],
+    "must_answer": [
+      "Which company runs this site, and which sites does this company run?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "A site run by two companies at the same time"
+    ],
+    "status": "withdrawn",
+    "withdrawn_reason": "Moved to the manufacturing model: factories, the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong there. This model holds a supplier only as a company.",
+    "prevent_how": [
+      "A site has one operating company at a time. A change of company starts a new period."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "relationship-cardinality",
+        "artefact_id": "REL010"
+      }
+    ]
+  },
+  {
+    "id": "DRQ021",
+    "business_requirement_ids": [
+      "REQ037"
+    ],
+    "must_record": [
+      "Which version of a product's recipe each factory uses, and from when"
+    ],
+    "must_answer": [
+      "Which recipe version is this factory using for this product, and which was it using on a given date?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "A product made at a factory with no recipe version named"
+    ],
+    "status": "withdrawn",
+    "withdrawn_reason": "Moved to the manufacturing model: factories, the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong there. This model holds a supplier only as a company.",
+    "prevent_how": [
+      "Every factory a product is made at names the recipe version it uses."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "mandatory-attribute",
+        "artefact_id": "ATR075"
+      }
+    ]
+  },
+  {
+    "id": "DRQ022",
+    "business_requirement_ids": [
+      "REQ038"
+    ],
+    "must_record": [
+      "Which site each bought material comes from",
+      "The certification each site holds: scheme, certificate number, what it covers, who granted it and for what period"
+    ],
+    "must_answer": [
+      "Which sites holding a certificate supply this ingredient, and what does each certificate cover?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "A site certification that does not say what it covers"
+    ],
+    "status": "withdrawn",
+    "withdrawn_reason": "Moved to the manufacturing model: factories, the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong there. This model holds a supplier only as a company.",
+    "prevent_how": [
+      "Every site certification states what it covers."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "mandatory-attribute",
+        "artefact_id": "ATR078"
+      }
+    ]
+  },
+  {
+    "id": "DRQ023",
+    "business_requirement_ids": [
+      "REQ039"
+    ],
+    "must_record": [
+      "Each market a product is intended for, named by country or by a wider region, and the dates it is sold there",
+      "The sales channels a product is sold through in each market, and the dates"
+    ],
+    "must_answer": [
+      "Where, and through which channels, is this product sold today?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "A market named by neither a country nor a region, or by both",
+      "The same product listed twice in the same market for overlapping dates"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Kept by people: Each market entry gives a country or a region, exactly one of the two (the rule is stated with the two facts in 5.7).",
+      "Kept by people: A product has one entry for each market and period."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "platform",
+        "artefact_id": "SBJ019"
+      },
+      {
+        "must_prevent_index": 1,
+        "expressed_by": "parent-cardinality",
+        "artefact_id": "SBJ019"
+      }
+    ]
+  },
+  {
+    "id": "DRQ024",
+    "business_requirement_ids": [
+      "REQ040"
+    ],
+    "must_record": [
+      "Which of the fourteen allergens listed for the United Kingdom a product declares"
+    ],
+    "must_answer": [
+      "Which of the fourteen United Kingdom allergens does this pack declare?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [],
+    "prevent_resolution": []
+  },
+  {
+    "id": "DRQ025",
+    "business_requirement_ids": [
+      "REQ041"
+    ],
+    "must_record": [
+      "The language each label item is printed in"
+    ],
+    "must_answer": [
+      "In which language is each mandatory item printed for each market?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "A label item with no language stated"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Built in: Every label item states its language."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "mandatory-attribute",
+        "artefact_id": "ATR090"
+      }
+    ]
+  },
+  {
+    "id": "DRQ026",
+    "business_requirement_ids": [
+      "REQ042"
+    ],
+    "must_record": [
+      "Which business a pack names as responsible in each market, and from when"
+    ],
+    "must_answer": [
+      "Which business does this pack name as responsible in this market?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "Two businesses named as responsible for the same product in the same market at the same time"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Kept by people: The arrangement between a product and its responsible business carries its dates and its country or region, so two businesses named for the same place at the same time can be seen as a conflict."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "platform",
+        "artefact_id": "REL007"
+      }
+    ]
+  },
+  {
+    "id": "DRQ027",
+    "business_requirement_ids": [
+      "REQ043"
+    ],
+    "must_record": [
+      "Each picture of a product: which side it shows, where the file is held, its file type and the date from which it is current"
+    ],
+    "must_answer": [
+      "Which pictures show this product, and which is the current front view?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "Two current pictures of the same side of one product"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Kept by people: A product has one picture of each side for each period."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "parent-cardinality",
+        "artefact_id": "SBJ021"
+      }
+    ]
+  },
+  {
+    "id": "DRQ028",
+    "business_requirement_ids": [
+      "REQ044"
+    ],
+    "must_record": [
+      "The continents, the regions within each continent, and the region each country sits in"
+    ],
+    "must_answer": [
+      "Which countries are in this region?"
+    ],
+    "temporality": "current",
+    "must_prevent": [
+      "A country that sits in two regions"
+    ],
+    "status": "withdrawn",
+    "withdrawn_reason": "The placing of each country in a region of the world belongs to the universal core data model. This design names a market by country or by the European Union, and the design covers three markets.",
+    "prevent_how": [
+      "Each country names one region."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "lookup",
+        "artefact_id": "LKP012"
+      }
+    ]
+  },
+  {
+    "id": "DRQ029",
+    "business_requirement_ids": [
+      "REQ045"
+    ],
+    "must_record": [
+      "For each allergen or substance a product declares in a market, whether the product contains it or it may be present",
+      "How the allergen or substance came to be associated with the product, in plain words"
+    ],
+    "must_answer": [
+      "Which allergens and substances does this product contain, and which may it contain, in this market?",
+      "Why does this product carry this allergen or substance?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "The same allergen or substance shown as both contained and possibly present for one product in one market"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Kept by people: A product has at most one entry for each allergen or substance in a market at any one time, and each entry has one status."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "parent-cardinality",
+        "artefact_id": "SBJ005"
+      }
+    ]
+  },
+  {
+    "id": "DRQ030",
+    "business_requirement_ids": [
+      "REQ046"
+    ],
+    "must_record": [
+      "The lowest and highest temperature a product may be kept at under each storage condition"
+    ],
+    "must_answer": [
+      "At what temperature must this product be kept?"
+    ],
+    "temporality": "current",
+    "must_prevent": [],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [],
+    "prevent_resolution": []
+  },
+  {
+    "id": "DRQ031",
+    "business_requirement_ids": [
+      "REQ047"
+    ],
+    "must_record": [
+      "Each food that causes allergies, held once for all markets",
+      "For each allergen in a market's list, the food it is, or the group of foods it names"
+    ],
+    "must_answer": [
+      "Is the celery declared in one market the same food as the celery declared in another?",
+      "Which allergens in the markets' lists are this food?"
+    ],
+    "temporality": "current",
+    "must_prevent": [
+      "A market allergen that is two foods at once"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Built in: Each market allergen names one food, and where a market groups several foods it names the group."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "lookup",
+        "artefact_id": "LKP001"
+      }
+    ]
+  },
+  {
+    "id": "DRQ032",
+    "business_requirement_ids": [
+      "REQ035",
+      "REQ008"
+    ],
+    "must_record": [
+      "For each product that groups variants, or is one, whether it is the grouping or the variant that can be sold"
+    ],
+    "must_answer": [
+      "Which of the products that have variants are the groupings, and which are the variants?"
+    ],
+    "temporality": "current",
+    "must_prevent": [],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [],
+    "prevent_resolution": []
+  },
+  {
+    "id": "DRQ033",
+    "business_requirement_ids": [
+      "REQ048",
+      "REQ049",
+      "REQ050",
+      "REQ051",
+      "REQ056"
+    ],
+    "must_record": [
+      "The kind of each claim: nutrition content, comparison, health, reduction of disease risk or absence of a substance",
+      "For a health claim, the authorisation it relies on and the statements that must accompany it"
+    ],
+    "must_answer": [
+      "Which health claims does this pack make, and what authorisation does each rely on?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [],
+    "prevent_resolution": []
+  },
+  {
+    "id": "DRQ034",
+    "business_requirement_ids": [
+      "REQ057",
+      "REQ059",
+      "REQ060",
+      "REQ061"
+    ],
+    "must_record": [
+      "Each substance other than an allergen that a market asks to be flagged, such as added sugars, a sweetener, aspartame, liquorice, caffeine or plant sterols, for each product and ingredient in each market. Only an allergen can be recorded as possibly present; any other substance is recorded as contained",
+      "For each such substance in a market, the wording the market requires because of it, given in the meaning of its list value"
+    ],
+    "must_answer": [
+      "Which statements must this pack carry because of what is in it?",
+      "Does this product contain added sugars, and which of its ingredients bring them?",
+      "May this pack claim that it has no added sugars?"
+    ],
+    "temporality": "as-at",
+    "must_prevent": [
+      "A claim of no added sugars on a product that has an ingredient with added sugars",
+      "A required statement that differs from one product to another for the same substance in the same market"
+    ],
+    "status": "active",
+    "withdrawn_reason": null,
+    "prevent_how": [
+      "Kept by people: Each product and ingredient has an entry for each substance it contains, so the ingredients that bring sugars in can be listed against a claim that there are none.",
+      "Built in: The wording is given once in the meaning of the value in the list of substances, not typed for each product.",
+      "Kept by people: Only an allergen is recorded as possibly present; any other substance is recorded as contained."
+    ],
+    "prevent_resolution": [
+      {
+        "must_prevent_index": 0,
+        "expressed_by": "composition",
+        "artefact_id": "REL001"
+      },
+      {
+        "must_prevent_index": 1,
+        "expressed_by": "lookup",
+        "artefact_id": "LKP001"
+      }
+    ]
+  }
+]

@@ -1,0 +1,849 @@
+{
+  "domain": "CPG - Product Definition",
+  "business": "Consumer packaged goods are products that a company makes and sells in packs to consumers through shops and online, and this design covers food and beverage products. The design records what each product is: the logical product, its variants (the sizes, formats and pack counts that are sold) and the ingredients that go into it. Around that it records what a product must be, who may supply its ingredients, what may be said about it on pack, and where it is sold and how it is pictured. It does not cover how a product is made: factories, production lines, machines, batches and the steps of manufacture belong to the companion CPG Manufacturing and Supply Chain model.",
+  "subgroups": [
+    {
+      "id": "SCG001",
+      "name": "Food and beverage",
+      "is_primary": true
+    }
+  ],
+  "in_scope": [
+    {
+      "id": "SCI001",
+      "statement": "What a product is — how it is identified, how its variants (sizes, formats and pack counts) relate to each other, and how they are grouped under one logical product that is not itself sold"
+    },
+    {
+      "id": "SCI002",
+      "statement": "What a product is made from — its ingredients and packaging, and how much of each. This is the formulation, not the steps of making the product"
+    },
+    {
+      "id": "SCI003",
+      "statement": "What a product and its ingredients must be — specifications and their limits"
+    },
+    {
+      "id": "SCI004",
+      "statement": "What must be declared on pack — ingredients, allergens, nutrition, origin, date marks and claims"
+    },
+    {
+      "id": "SCI005",
+      "statement": "Which suppliers may supply each ingredient, and on what evidence"
+    },
+    {
+      "id": "SCI006",
+      "statement": "What a supplier states about what it supplies, and whether it was checked"
+    },
+    {
+      "id": "SCI007",
+      "statement": "How long a product lasts, and under what storage conditions"
+    },
+    {
+      "id": "SCI009",
+      "statement": "Where each product is sold — the markets, the sales channels and the dates"
+    },
+    {
+      "id": "SCI010",
+      "statement": "The pictures that show each product"
+    },
+    {
+      "id": "SCI011",
+      "statement": "The markets covered: the United States, the European Union and the United Kingdom, and for each the allergens a product must name, the language of its pack and who is named on it as responsible"
+    },
+    {
+      "id": "SCI012",
+      "statement": "The products and ingredients that make up each product, to any depth. Other models, including CPG Manufacturing and Supply Chain, refer to them and do not hold their own"
+    },
+    {
+      "id": "SCI013",
+      "statement": "The kinds of claim a pack can make (nutrition content, comparison, health, reduction of disease risk and absence of a substance) and the authorisation a health claim relies on"
+    },
+    {
+      "id": "SCI014",
+      "statement": "The certifications a product holds, who granted each and for how long"
+    },
+    {
+      "id": "SCI015",
+      "statement": "Which ingredients may stand in for which, under what conditions, and what a swap does to the label"
+    },
+    {
+      "id": "SCI016",
+      "statement": "Each change that makes a product a different product, or only a new version of its formulation, with the reason for the decision"
+    },
+    {
+      "id": "SCI017",
+      "statement": "Whether an ingredient was assessed for fraud, and when"
+    },
+    {
+      "id": "SCI018",
+      "statement": "What a pack must say because of what is in the food, such as a sweetener, aspartame, caffeine or added sugars, and the allergens and other substances that bring each statement"
+    }
+  ],
+  "out_of_scope": [
+    {
+      "id": "SCO001",
+      "statement": "How a product is made — steps, settings and the instructions issued for a batch",
+      "owned_by": "CPG Manufacturing and Supply Chain model"
+    },
+    {
+      "id": "SCO002",
+      "statement": "Factories, the places inside them down to the shop floor, production lines and the machines in them, and which factory makes a product and which recipe version it uses there.",
+      "owned_by": "CPG Manufacturing and Supply Chain model"
+    },
+    {
+      "id": "SCO003",
+      "statement": "Batches made, what they used, yields and stoppages. A batch number printed on a pack is in scope as a label item",
+      "owned_by": "CPG Manufacturing and Supply Chain model"
+    },
+    {
+      "id": "SCO004",
+      "statement": "Supply chain detail: the sites suppliers make and ship from, movements, storage, stock and despatch. A supplier is held here as a company only.",
+      "owned_by": "CPG Manufacturing and Supply Chain model"
+    },
+    {
+      "id": "SCO005",
+      "statement": "Batch-level traceability and recall scoping",
+      "owned_by": "CPG Manufacturing and Supply Chain model"
+    },
+    {
+      "id": "SCO006",
+      "statement": "Testing each delivery of an ingredient. Whether the organisation checked a supplier's document is in scope; testing each delivery is not.",
+      "owned_by": "CPG Manufacturing and Supply Chain model"
+    },
+    {
+      "id": "SCO007",
+      "statement": "Trade spending, pricing and retail execution. Where and through which channel a product is sold is in scope; what it sells for is not.",
+      "owned_by": "Commercial model"
+    },
+    {
+      "id": "SCO008",
+      "statement": "Marketing and campaigns. The pictures that show a product are in scope; how a campaign uses them is not.",
+      "owned_by": "Digital marketing model"
+    },
+    {
+      "id": "SCO010",
+      "statement": "Packing, and the levels a product is packed in for handling, such as case and pallet.",
+      "owned_by": "CPG Manufacturing and Supply Chain model"
+    },
+    {
+      "id": "SCO011",
+      "statement": "A named successor: which product takes over from another when it is discontinued. This is a general capability for any record and not product information. It is held on DDA's general record for any item, the Master record, as a Successor field, which must be given when a record has been merged into another or replaced by one.",
+      "owned_by": "Master data (general)"
+    },
+    {
+      "id": "SCO012",
+      "statement": "Placing each country in a region of the world, and each region on a continent.",
+      "owned_by": "Universal core data model"
+    },
+    {
+      "id": "SCO013",
+      "statement": "Every market other than the United States, the European Union and the United Kingdom, and the labelling rules of those markets. The design holds a country or a wider region as a value in its lists, so it extends to another market without a change of structure, but none is included in this design.",
+      "owned_by": "Not owned by another model. Left for a later extension"
+    },
+    {
+      "id": "SCO014",
+      "statement": "Certification held by a supplier's site, and notice that it has been lost. This design holds the certifications of products only.",
+      "owned_by": "CPG Manufacturing and Supply Chain model"
+    }
+  ],
+  "shared_objects": [
+    {
+      "id": "SCS001",
+      "name": "Legal entities",
+      "dda_id": "DMD000000012"
+    },
+    {
+      "id": "SCS002",
+      "name": "Documents",
+      "dda_id": "DMD000000016"
+    },
+    {
+      "id": "SCS003",
+      "name": "Products",
+      "dda_id": "DMD000000032"
+    }
+  ],
+  "assumptions": [
+    {
+      "id": "SCA001",
+      "statement": "Stock held at a supplier is not recorded here. This design is about definitions and declarations.",
+      "kind": "Limit"
+    },
+    {
+      "id": "SCA002",
+      "statement": "Something bought as an ingredient may be another company's finished product, and what is inside it may not be known here.",
+      "kind": "Assumption"
+    },
+    {
+      "id": "SCA003",
+      "statement": "Where a declaration is worked out from what goes in, the design keeps the inputs and the declared value. It does not keep the calculation.",
+      "kind": "Limit"
+    },
+    {
+      "id": "SCA005",
+      "statement": "What changes over time is kept with dates: formulations, specifications, supplier authorisations, certifications, shelf lives, identifiers, allergen and substance entries, nutrition values, markets, channels, origins and pictures. Fraud assessments and supplier documents carry the date they were made and not a period of validity. The items on a pack and the claims it makes are dated through the market period they belong to: where either changes within a market, the market is held as a new period from the day the change applies, and each period holds its own label items, claims and channels. A channel keeps its own dates for opening and closing within its period. The design does not follow a product from launch to discontinuation as a single lifecycle.",
+      "kind": "Design rule"
+    },
+    {
+      "id": "SCA006",
+      "statement": "The CPG Manufacturing and Supply Chain model is the companion of this one and owns the manufacturing detail this design leaves out. The commercial and digital marketing models named in section 2.3 are the intended owners of the rest; whether they exist is not known (SCQ003).",
+      "kind": "Assumption"
+    },
+    {
+      "id": "SCA007",
+      "statement": "A manufacturing bill of materials is read as the formulation held here: what goes into a product, including packaging, and how much. How, where and in what order the product is made is not held.",
+      "kind": "Design rule"
+    },
+    {
+      "id": "SCA008",
+      "statement": "The markets covered are the United States, the European Union and the United Kingdom, which includes Northern Ireland, and no others. A market is a country, or a wider region of the world, in which a product is intended to be sold. Requirements, allergen lists and label rules are provided for these three markets only.",
+      "kind": "Limit"
+    },
+    {
+      "id": "SCA009",
+      "statement": "A sales channel is the kind of trade a product is sold through in a market, such as grocery, food service or online. It is not a named customer.",
+      "kind": "Design rule"
+    },
+    {
+      "id": "SCA010",
+      "statement": "Each variant of a product is a product in its own right. The logical product above them only groups them and is never made, bought or sold. A product whose recipe differs in a way that makes it a different product (requirements REQ009 and REQ058) is not one of the variants of the original.",
+      "kind": "Design rule"
+    },
+    {
+      "id": "SCA012",
+      "statement": "The European Union is treated as one market. A product sold in the Union is listed once for the Union and not once for each member country, and the member countries are not mapped to it. The design records a language for each label item, but does not say which pack, in which language, is for which member country.",
+      "kind": "Limit"
+    },
+    {
+      "id": "SCA013",
+      "statement": "A supplier is held as a company, a Legal Entity playing a role. The places a supplier works from, the places inside a factory down to the shop floor and batches are held in the CPG Manufacturing and Supply Chain model.",
+      "kind": "Design rule"
+    },
+    {
+      "id": "SCA014",
+      "statement": "The United Kingdom is one market and includes Northern Ireland. It keeps one allergen list of fourteen foods, under the country code GB, which applies in Northern Ireland as in Great Britain. The law differs: Northern Ireland applies Regulation (EU) No 1169/2011 and Great Britain its own rules. The design holds no separate entry for Northern Ireland, so a pack rule that differs for Northern Ireland alone is not held.",
+      "kind": "Assumption"
+    },
+    {
+      "id": "SCA015",
+      "statement": "Nutrition values belong to the product itself, whether it is playing the part of an ingredient, a variant or a finished product. Each value names how it was arrived at from a governed list, so any number of ways can be supported by adding values to the list.",
+      "kind": "Design rule"
+    },
+    {
+      "id": "SCA016",
+      "statement": "All allergen information about a product is held in one concept. A universal list holds each food once, and each market's list says which food, or which group of foods, each of its allergens is. How an allergen came to be associated with a product is held as plain text.",
+      "kind": "Design rule"
+    },
+    {
+      "id": "SCA017",
+      "statement": "Whether a claim still meets its condition is judged by the regulatory lead, who owns the labelling and claims rules, from the nutrition values the claim names. The condition is held as wording, and the design does not evaluate it. The same holds for a claim that a food is free of a substance, which is judged against the allergens and ingredients of the product.",
+      "kind": "Limit"
+    },
+    {
+      "id": "SCA018",
+      "statement": "Product is used by every industry, so the facts only a consumer goods product has are held in its consumer goods definition. The kind recorded there, Logical or Local, says what the product is in the business. The roles Logical Product and Variant come from how products are arranged with one another, and the two are expected to agree; the design does not enforce it. A logical product exists only where a product has variants, and a product with no variants is simply a product with no kind recorded. That a product is an Ingredient is a role found from the formulations it appears in and the suppliers authorised to supply it, and is not recorded as a kind.",
+      "kind": "Design rule"
+    },
+    {
+      "id": "SCA019",
+      "statement": "Whether a health claim has the authorisation it needs is judged by the regulatory lead. The design holds a reference to the authorisation and does not check it against a register. It does not identify the register that authorises a claim in Northern Ireland (SCQ004), and the reference is held whichever register it is.",
+      "kind": "Limit"
+    },
+    {
+      "id": "SCA020",
+      "statement": "The design treats the claim the United States calls a structure/function claim as a health claim, and the claim it calls a health claim as a reduction of disease risk claim, because each says what its counterpart in the European Union and the United Kingdom says.",
+      "kind": "Design rule"
+    },
+    {
+      "id": "SCA021",
+      "statement": "A product that is replaced by two products cannot be recorded with a single successor, because the Successor field on the Master record takes one product.",
+      "kind": "Limit"
+    },
+    {
+      "id": "SCA022",
+      "statement": "The quantities of what goes into a product are held here and only here. A batch made by the manufacturing model refers to a product, and the formulation it was made to is the version of that product's formulation in force on the date the batch was made. What a batch actually used is held by the manufacturing model, not here. Where a recipe differs by market, each recipe belongs to its own product (requirement REQ058), so the product a batch refers to settles which recipe it was made to.",
+      "kind": "Design rule"
+    },
+    {
+      "id": "SCA023",
+      "statement": "Which items a market requires on the pack of a product is stated by the regulatory lead from the published rules, and the design records that answer for each product and market. It does not evaluate the rules or judge whether what a pack prints is correct.",
+      "kind": "Limit"
+    },
+    {
+      "id": "SCA024",
+      "statement": "Whether the sugars an ingredient brings count as added sugars, for a given finished product, is judged by the regulatory lead from the United States rule. The same holds for whether a substance reaches the level that needs a statement, such as polyols above a tenth or caffeine above 150 mg/l. The design holds each judgement as an entry for the substance on the product or ingredient. It holds an amount only for added sugars, as a nutrition value, and does not work out any of the judgements.",
+      "kind": "Limit"
+    },
+    {
+      "id": "SCA025",
+      "statement": "That a recipe which differs between two markets makes two products (requirement REQ058) is this design's own reading of the identity rules, which distinguish products whose declared information differs. The regulatory lead is asked to confirm it (SCQ006).",
+      "kind": "Assumption"
+    },
+    {
+      "id": "SCA026",
+      "statement": "Whether the wording on a pack misleads is judged by the regulatory lead. The design holds the wording and the claims and does not judge them.",
+      "kind": "Limit"
+    },
+    {
+      "id": "SCA027",
+      "statement": "The shelf life of a finished product is stated by the quality manager. The design holds the shelf life of each ingredient and does not work out the product's from them.",
+      "kind": "Limit"
+    },
+    {
+      "id": "SCA028",
+      "statement": "What depends on a market's rules hangs from the product's listing in that market: the items on the pack, the claims and the sales channels. Allergen and substance entries, and nutrition values, carry the market as a value of their own, because an ingredient, which is not itself listed in markets, has them too. The market on a nutrition value is typed in full, as the attribute states, and is not checked against the markets in the lists. The design does not check that a product has entries only for markets it is listed in.",
+      "kind": "Design rule"
+    }
+  ],
+  "questions_unanswered": [
+    {
+      "id": "SCQ003",
+      "note": "Whether the commercial and digital marketing models named in section 2.3 exist, and whether they own what this design leaves out (assumption SCA006).",
+      "owner": "Data steward"
+    },
+    {
+      "id": "SCQ004",
+      "note": "Which register authorises a health claim in Northern Ireland. The reference is held whichever register it is (limit SCA019).",
+      "owner": "Regulatory lead"
+    },
+    {
+      "id": "SCQ005",
+      "note": "Whether a pack rule that differs for Northern Ireland alone needs an entry of its own (assumption SCA014).",
+      "owner": "Regulatory lead"
+    },
+    {
+      "id": "SCQ006",
+      "note": "Whether a recipe whose ingredients or quantities differ between two markets makes two products, each with its own identifier and formulation (requirement REQ058 and assumption SCA025). It multiplies the products held for every market where the recipe differs. If the answer is no, the recipe for each market would be held as a formulation version of one product, and the design would need the market each version applies to, which it does not hold. The design as drawn assumes the answer is yes.",
+      "owner": "Regulatory lead"
+    }
+  ],
+  "candidate_dda_domains": [
+    "DMD000000012",
+    "DMD000000016"
+  ],
+  "source_cap_per_function": 6,
+  "external_standards": [
+    "Regulation (EU) No 1169/2011",
+    "FDA food labelling, 21 CFR 101",
+    "GS1 GTIN Management Standard",
+    "BRCGS Global Standard for Food Safety",
+    "EuroFIR recipe calculation guideline",
+    "GS1 GLN Allocation Rules",
+    "GS1 Product Image Specification Standard",
+    "GS1 trade channel code list",
+    "UN M49 standard country or area codes for statistical use"
+  ],
+  "platform_capabilities": [
+    "Entity resolution and duplicate detection",
+    "Audit history",
+    "Origin and lineage",
+    "Point-in-time reconstruction"
+  ],
+  "confirmed": {
+    "by": "Andrew Bush",
+    "date": "2026-09-24"
+  },
+  "model": {
+    "dda_id": "DMM000000005",
+    "code": "CPGFoodBeverageProducts",
+    "name": "CPG - Product Definition",
+    "description": "The CPG - Product Definition model holds what a food and beverage manufacturer needs to define a product, what goes into it, who may supply it and who stands behind it. A Made Product is made from Ingredients, and each Ingredient is itself a product. Product is used across industries, so what only a consumer goods product has, including whether a product that has variants is a Logical or a Local product, is held in its consumer goods definition. A Logical Product groups the Variants that are its sizes and packs, and is never made, bought or sold itself. An Ingredient may be replaced by another Ingredient, and a Claiming Product is compared with a Comparator when its pack makes a claim against another product. An Ingredient may be sourced from an Authorised Supplier, which is held only as a company. A Certification Holder holds its certification from a Certifying Body. A Labelled Product names a Responsible Business on its pack. A Declaring Document states properties of an Ingredient, and an Issuing Organisation issues the Issued Document. Which products use a given ingredient, which claims are about a given nutrient, and which suppliers may supply an ingredient on a given date are worked out from these arrangements and not kept as facts of their own. The allergens a product declares are kept for each market, and the ingredient that brings each one is worked out from the formulation. Factories and the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong to the separate companion CPG Manufacturing and Supply Chain model."
+  },
+  "withdrawn_items": [
+    {
+      "id": "SCI008",
+      "statement": "Where each product is made, which company runs that factory or supplier site, and which recipe version is used there",
+      "scope_list": "in_scope",
+      "withdrawn_reason": "Moved to the manufacturing model: factories, the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong there. This model holds a supplier only as a company."
+    },
+    {
+      "id": "SCA011",
+      "statement": "A place always belongs to one company at a time. A supplier's site is held as a place run by the supplier, in the same way as the organisation's own factories.",
+      "scope_list": "assumptions",
+      "withdrawn_reason": "Moved to the manufacturing model: factories, the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong there. This model holds a supplier only as a company."
+    },
+    {
+      "id": "SCQ003",
+      "question_no": 10,
+      "note": "Does each factory keep its own version of a product's recipe, or does one recipe cover all of them? The design records the version a factory uses. No source read establishes how often factories differ.",
+      "scope_list": "questions_unanswered",
+      "withdrawn_reason": "Moved to the manufacturing model: factories, the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong there. This model holds a supplier only as a company."
+    },
+    {
+      "id": "SCS004",
+      "name": "Locations",
+      "dda_id": "DMD000000034",
+      "scope_list": "shared_objects",
+      "withdrawn_reason": "Moved to the manufacturing model: factories, the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong there. This model holds a supplier only as a company."
+    },
+    {
+      "id": "SCQ002",
+      "question_no": 9,
+      "note": "Are nutrition values worked out by testing the finished product, by calculating from its ingredients, or both? All three are allowed, and the design keeps how each value was arrived at.",
+      "scope_list": "questions_unanswered",
+      "withdrawn_reason": "Settled: nutrition values belong to the product itself, each with a governed list of the ways a value is arrived at, so tested, calculated and any other way are all supported."
+    },
+    {
+      "id": "SCQ004",
+      "question_no": 11,
+      "note": "The allergen rules read for the United Kingdom market are written for Great Britain, and the design holds that list as the United Kingdom's. No source read says whether Northern Ireland needs a list of its own.",
+      "scope_list": "questions_unanswered",
+      "withdrawn_reason": "Settled: the United Kingdom is one market that includes Northern Ireland, and keeps one allergen list."
+    },
+    {
+      "id": "SCQ005",
+      "question_no": 12,
+      "note": "Is a single Successor field on the Master record enough, or should a record be able to name several successors, for example when one product is split into two? The field holds one successor, and a general link between records would be needed for more.",
+      "status": "withdrawn",
+      "withdrawn_reason": "Stated as a limit in SCA021: the Master record holds one successor."
+    },
+    {
+      "id": "SCA004",
+      "statement": "The owners named in section 3 are proposals until they are confirmed (see 2.6).",
+      "scope_list": "assumptions",
+      "status": "withdrawn",
+      "withdrawn_reason": "Not a fact about the design: who confirms a requirement is settled outside the document."
+    },
+    {
+      "id": "SCQ002",
+      "note": "Whether this design is recorded in DDA as the governed definition of a consumer goods product. DDA's own review decides the change, and this is the business's agreement that it should be proposed.",
+      "owner": "Data steward",
+      "scope_list": "questions_unanswered",
+      "status": "withdrawn",
+      "withdrawn_reason": "Not a question about the design: whether DDA records it is decided by DDA's own review."
+    }
+  ],
+  "terms": [
+    {
+      "id": "TRM001",
+      "term": "Product",
+      "meaning": "Anything the organisation sells, or buys in order to make something it sells. It also covers a part-made good the organisation makes and uses itself, and a logical product that groups variants. A product can be a finished good, an ingredient or a packaging item.",
+      "held_as": [
+        "DOM001",
+        "SBJ001"
+      ],
+      "defined_by": [
+        "REQ001"
+      ],
+      "data_requirements": [
+        "DRQ001"
+      ]
+    },
+    {
+      "id": "TRM002",
+      "term": "Formulation, also called the recipe",
+      "meaning": "The list of what goes into a product and how much of each. It is not the steps of making the product.",
+      "held_as": [
+        "REL001",
+        "SBJ003"
+      ],
+      "defined_by": [
+        "REQ002"
+      ],
+      "data_requirements": [
+        "DRQ001",
+        "DRQ003"
+      ]
+    },
+    {
+      "id": "TRM003",
+      "term": "Formulation version",
+      "meaning": "One version of a product's formulation, with the date it applies from. A change to a recipe that does not make a different product is a new version.",
+      "held_as": [
+        "SBJ003",
+        "ATR003"
+      ],
+      "defined_by": [
+        "REQ009"
+      ],
+      "data_requirements": [
+        "DRQ001",
+        "DRQ006"
+      ]
+    },
+    {
+      "id": "TRM004",
+      "term": "Ingredient",
+      "meaning": "A product while it goes into another product, or may go into one. A packaging item that goes into a product counts as an ingredient.",
+      "held_as": [
+        "ROL002",
+        "REL001"
+      ],
+      "defined_by": [
+        "REQ001",
+        "REQ005"
+      ],
+      "data_requirements": [
+        "DRQ001",
+        "DRQ002"
+      ]
+    },
+    {
+      "id": "TRM005",
+      "term": "Made product",
+      "meaning": "A product while the organisation makes it from other products.",
+      "held_as": [
+        "ROL001",
+        "REL001"
+      ],
+      "defined_by": [
+        "REQ001"
+      ],
+      "data_requirements": [
+        "DRQ001"
+      ]
+    },
+    {
+      "id": "TRM006",
+      "term": "Variant",
+      "meaning": "A product that is one size, format or pack count of a logical product. A variant is sold and counted on its own.",
+      "held_as": [
+        "ROL003",
+        "REL002"
+      ],
+      "defined_by": [
+        "REQ035"
+      ],
+      "data_requirements": [
+        "DRQ006",
+        "DRQ019"
+      ]
+    },
+    {
+      "id": "TRM007",
+      "term": "Logical product",
+      "meaning": "A product that stands for a group of variants. It holds only its name, its identifiers and its kind, is never made, bought or sold itself, and exists only where there are variants to group.",
+      "held_as": [
+        "ROL004",
+        "REL002"
+      ],
+      "defined_by": [
+        "REQ035"
+      ],
+      "data_requirements": [
+        "DRQ006",
+        "DRQ019"
+      ]
+    },
+    {
+      "id": "TRM008",
+      "term": "Logical and Local kind",
+      "meaning": "The kind recorded for a product that groups variants or is one: Logical for the grouping, Local for a variant that can be sold. A product with no variants has no kind.",
+      "held_as": [
+        "SBJ022",
+        "ATR098",
+        "LKP019"
+      ],
+      "defined_by": [
+        "REQ035"
+      ],
+      "data_requirements": [
+        "DRQ032"
+      ]
+    },
+    {
+      "id": "TRM009",
+      "term": "A different product",
+      "meaning": "A product whose identity differs from another's, so that it needs its own identifier and formulation. A change of net content, size, pack count or a certification mark that matters to the buyer, a recipe whose ingredients or quantities differ between markets (the design's reading, open: SCQ006), or a recipe change that passes both tests, makes one.",
+      "held_as": [
+        "SBJ012",
+        "ATR063",
+        "ATR100",
+        "ATR101",
+        "SBJ002"
+      ],
+      "defined_by": [
+        "REQ009",
+        "REQ052",
+        "REQ053",
+        "REQ058"
+      ],
+      "data_requirements": [
+        "DRQ006"
+      ]
+    },
+    {
+      "id": "TRM010",
+      "term": "Tolerance",
+      "meaning": "How far a declared value is allowed to differ from the true value and still be correct.",
+      "held_as": [
+        "ATR040"
+      ],
+      "defined_by": [
+        "REQ016"
+      ],
+      "data_requirements": [
+        "DRQ009"
+      ]
+    },
+    {
+      "id": "TRM011",
+      "term": "Market",
+      "meaning": "A country, or a wider region of the world, in which a product is intended to be sold, with the dates it is sold there.",
+      "held_as": [
+        "SBJ019",
+        "LKP010",
+        "LKP012"
+      ],
+      "defined_by": [
+        "REQ039"
+      ],
+      "data_requirements": [
+        "DRQ023"
+      ]
+    },
+    {
+      "id": "TRM012",
+      "term": "Sales channel",
+      "meaning": "The kind of trade a product is sold through in a market, such as grocery, food service or online. It is not a named customer.",
+      "held_as": [
+        "SBJ020",
+        "LKP013"
+      ],
+      "defined_by": [
+        "REQ039"
+      ],
+      "data_requirements": [
+        "DRQ023"
+      ]
+    },
+    {
+      "id": "TRM013",
+      "term": "Label item",
+      "meaning": "Something a pack prints or must print in a market, such as the name of the food or the date mark, with whether the market requires it.",
+      "held_as": [
+        "SBJ007",
+        "LKP004",
+        "ATR105"
+      ],
+      "defined_by": [
+        "REQ054"
+      ],
+      "data_requirements": [
+        "DRQ007",
+        "DRQ025"
+      ]
+    },
+    {
+      "id": "TRM014",
+      "term": "Allergen",
+      "meaning": "A food that causes allergies, as each market's list names it. A product contains it or only may have it present.",
+      "held_as": [
+        "SBJ005",
+        "LKP001",
+        "LKP017",
+        "LKP018"
+      ],
+      "defined_by": [
+        "REQ040",
+        "REQ045",
+        "REQ047"
+      ],
+      "data_requirements": [
+        "DRQ008",
+        "DRQ029",
+        "DRQ031"
+      ]
+    },
+    {
+      "id": "TRM015",
+      "term": "Nutrition value",
+      "meaning": "The amount of a nutrient or of energy that a pack declares, for a stated amount of food, with how the value was arrived at.",
+      "held_as": [
+        "SBJ006",
+        "LKP003",
+        "LKP002"
+      ],
+      "defined_by": [
+        "REQ014",
+        "REQ055"
+      ],
+      "data_requirements": [
+        "DRQ009"
+      ]
+    },
+    {
+      "id": "TRM016",
+      "term": "Added sugars",
+      "meaning": "The sugars put into a food during making or packaged as such, within the total sugars. Sugars naturally in the food are not part of them. The United States defines them for its nutrition label; the European Union and the United Kingdom use them to decide the wording that names sugars and sweeteners and whether a pack may claim to have none. Whether a product or ingredient has any is held as a substance, like an allergen, and how much is a nutrition value.",
+      "held_as": [
+        "SBJ005",
+        "LKP001",
+        "LKP003",
+        "SBJ006"
+      ],
+      "defined_by": [
+        "REQ057",
+        "REQ059"
+      ],
+      "data_requirements": [
+        "DRQ009",
+        "DRQ034"
+      ]
+    },
+    {
+      "id": "TRM017",
+      "term": "Claim and its kind",
+      "meaning": "A statement on a pack about the food, of one of five kinds: about what it contains, a comparison, a relationship to health, a lower risk of disease, or the absence of a substance.",
+      "held_as": [
+        "SBJ008",
+        "LKP006"
+      ],
+      "defined_by": [
+        "REQ017",
+        "REQ018",
+        "REQ048",
+        "REQ056"
+      ],
+      "data_requirements": [
+        "DRQ010",
+        "DRQ033"
+      ]
+    },
+    {
+      "id": "TRM018",
+      "term": "Claiming product and comparator",
+      "meaning": "The product whose pack makes a comparison claim, and the product the claim is measured against.",
+      "held_as": [
+        "ROL007",
+        "ROL008",
+        "REL004"
+      ],
+      "defined_by": [
+        "REQ018"
+      ],
+      "data_requirements": [
+        "DRQ010"
+      ]
+    },
+    {
+      "id": "TRM019",
+      "term": "Authorised supplier",
+      "meaning": "An organisation cleared to supply a particular ingredient or packaging item, for a stated period.",
+      "held_as": [
+        "ROL010",
+        "REL005"
+      ],
+      "defined_by": [
+        "REQ027",
+        "REQ028"
+      ],
+      "data_requirements": [
+        "DRQ014"
+      ]
+    },
+    {
+      "id": "TRM020",
+      "term": "Certification",
+      "meaning": "A statement by another party, held by a product for a stated period, that the product meets a scheme's standard. It can be revoked.",
+      "held_as": [
+        "ROL011",
+        "ROL012",
+        "REL006"
+      ],
+      "defined_by": [
+        "REQ033"
+      ],
+      "data_requirements": [
+        "DRQ016"
+      ]
+    },
+    {
+      "id": "TRM021",
+      "term": "Responsible business",
+      "meaning": "The business a pack names as answerable for the product in a market: the business it is marketed under or, where that is not established in the market, the importer.",
+      "held_as": [
+        "ROL013",
+        "ROL014",
+        "REL007"
+      ],
+      "defined_by": [
+        "REQ042"
+      ],
+      "data_requirements": [
+        "DRQ026"
+      ]
+    },
+    {
+      "id": "TRM022",
+      "term": "Declared properties",
+      "meaning": "What a supplier's document states about what it supplied, with who issued it and whether the organisation checked each statement.",
+      "held_as": [
+        "ROL016",
+        "ROL017",
+        "ROL018",
+        "SBJ017",
+        "REL008",
+        "REL009"
+      ],
+      "defined_by": [
+        "REQ023",
+        "REQ031"
+      ],
+      "data_requirements": [
+        "DRQ012"
+      ]
+    },
+    {
+      "id": "TRM023",
+      "term": "Shelf life and date mark",
+      "meaning": "How long a product lasts under a storage condition, and the kind of date the pack shows for it, a use-by or a best-before date.",
+      "held_as": [
+        "SBJ009",
+        "LKP005"
+      ],
+      "defined_by": [
+        "REQ024",
+        "REQ026"
+      ],
+      "data_requirements": [
+        "DRQ013"
+      ]
+    },
+    {
+      "id": "TRM024",
+      "term": "Net quantity",
+      "meaning": "How much food is in the pack, as the pack states it.",
+      "held_as": [
+        "ATR019"
+      ],
+      "defined_by": [
+        "REQ052"
+      ],
+      "data_requirements": [
+        "DRQ007"
+      ]
+    },
+    {
+      "id": "TRM025",
+      "term": "Flagged substance",
+      "meaning": "Something in a food, other than an allergen, whose presence a market asks the pack to flag, such as added sugars, a sweetener, aspartame, polyols, liquorice, caffeine, plant sterols or a protective gas. A product contains it, and only an allergen can be recorded as merely possibly present. The wording the pack carries is given in the meaning of its list value.",
+      "held_as": [
+        "SBJ005",
+        "LKP001",
+        "LKP018"
+      ],
+      "defined_by": [
+        "REQ059",
+        "REQ060",
+        "REQ061"
+      ],
+      "data_requirements": [
+        "DRQ034"
+      ]
+    }
+  ],
+  "terms_of_art": [
+    {
+      "term": "added sugars",
+      "reason": "The legal term for sugars put into a food during making, used on the United States nutrition label and in the claim no added sugars."
+    },
+    {
+      "term": "no sugar added",
+      "reason": "One of the claim wordings the United States allows for a food with no added sugars."
+    },
+    {
+      "term": "certification",
+      "reason": "Product certification, and the marks and documents that show it, is subject matter of this design, not a statement about its own approval."
+    }
+  ]
+}
