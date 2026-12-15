@@ -3,7 +3,7 @@
     "id": "ROL001",
     "name": "Made Product",
     "plural": "Made Products",
-    "definition": "A product is a Made Product while the organisation makes it. This is how the parts of a finished product are found. It is separate from a Variant, which is only another size or pack of the same product. A product can be both.",
+    "definition": "A product is a Made Product while the organisation makes it. This is how the parts of a finished product are found. It is separate from an Ingredient, which is defined by where a product goes and not by what goes into it.",
     "played_by_domain_ids": [
       "DOM001"
     ],
@@ -28,7 +28,7 @@
     "id": "ROL002",
     "name": "Ingredient",
     "plural": "Ingredients",
-    "definition": "A product is an Ingredient while it goes into another product, or may go into one. This is how every product an ingredient ends up in is found, which ingredients may be replaced by which, which outside organisations may supply them, and which documents declare their properties. Packaging that goes into a product counts as an Ingredient here, though it has no place in the declared list of ingredients. It is separate from a Made Product, which is defined by what goes into it. A product can be both.",
+    "definition": "A product is an Ingredient while it goes into another product, or may go into one. This is how every product an ingredient ends up in is found, which ingredients may be replaced by which, which outside organisations may supply them, and which documents declare their properties. Packaging that goes into a product counts as an Ingredient here, though it has no place in the declared list of ingredients. It is separate from a Made Product, which is defined by what goes into it.",
     "played_by_domain_ids": [
       "DOM001"
     ],
@@ -67,7 +67,7 @@
     "id": "ROL003",
     "name": "Variant",
     "plural": "Variants",
-    "definition": "A product is a Variant while it belongs to a Logical Product that groups related sizes and packs, such as the 200g pack of a biscuit. It is sold and counted on its own. It is separate from a Made Product, which is defined by what goes into it and not by the group it belongs to. A product can be both.",
+    "definition": "A product is a Variant while it belongs to a Logical Product that groups related sizes and packs, such as the 200g pack of a biscuit. It is sold and counted on its own. It is separate from a Logical Product, which groups variants and is never sold itself.",
     "played_by_domain_ids": [
       "DOM001"
     ],
@@ -90,7 +90,7 @@
     "id": "ROL004",
     "name": "Logical Product",
     "plural": "Logical Products",
-    "definition": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what its variants share and is never itself made, bought or sold. It is separate from an Ingredient, which is defined by where a product goes and not by what it groups. A product can be both.",
+    "definition": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what its variants share and is never itself made, bought or sold. It is separate from a Variant, which is one of the products a logical product groups and is sold on its own.",
     "played_by_domain_ids": [
       "DOM001"
     ],
@@ -161,7 +161,7 @@
     "id": "ROL007",
     "name": "Claiming Product",
     "plural": "Claiming Products",
-    "definition": "A product is a Claiming Product while it is compared with another product in a claim on its pack, such as lower in sugar than another. It is separate from a Labelled Product, which is defined by naming a responsible business and not by making a comparison. A product can be both.",
+    "definition": "A product is a Claiming Product while it is compared with another product in a claim on its pack, such as lower in sugar than another. It is separate from a Comparator, which is the product the claim is measured against.",
     "played_by_domain_ids": [
       "DOM001"
     ],
@@ -184,7 +184,7 @@
     "id": "ROL008",
     "name": "Comparator",
     "plural": "Comparators",
-    "definition": "A product is a Comparator while it is named as the reference in a comparison on another product's pack. It is the product the claim is measured against. Where the claim is measured against a range of foods, such as an average of leading brands, no product is the Comparator and the comparison describes the range. It is separate from an Ingredient, which goes into another product and is not measured against. A product can be both.",
+    "definition": "A product is a Comparator while it is named as the reference in a comparison on another product's pack. It is the product the claim is measured against. Where the claim is measured against a range of foods, such as an average of leading brands, no product is the Comparator and the claim holds the range as its basis. It is separate from a Claiming Product, which is the product whose pack makes the claim.",
     "played_by_domain_ids": [
       "DOM001"
     ],
@@ -234,7 +234,7 @@
     "id": "ROL010",
     "name": "Authorised Supplier",
     "plural": "Authorised Suppliers",
-    "definition": "An organisation is an Authorised Supplier while it may supply a product, for a stated period. It is cleared to supply a particular ingredient or packaging item. It is separate from a Certifying Body, which grants certifications and does not supply anything. An organisation can be both.",
+    "definition": "An organisation is an Authorised Supplier while it may supply a product, for a stated period. It is cleared to supply a particular ingredient or packaging item.",
     "played_by_domain_ids": [
       "DOM002"
     ],
@@ -258,7 +258,7 @@
     "id": "ROL011",
     "name": "Certification Holder",
     "plural": "Certification Holders",
-    "definition": "A product is a Certification Holder while it holds a certification from another party. The certification can be revoked. It is separate from a Labelled Product, which is about who is named as answerable on the pack and not about a certification held. A product can be both.",
+    "definition": "A product is a Certification Holder while it holds a certification from another party. The certification can be revoked. It is separate from a Certifying Body, which grants a certification and does not hold it.",
     "played_by_domain_ids": [
       "DOM001"
     ],
@@ -281,7 +281,7 @@
     "id": "ROL012",
     "name": "Certifying Body",
     "plural": "Certifying Bodies",
-    "definition": "An organisation is a Certifying Body while it grants a certification to another party, for a stated period. It stands behind that certification. It is separate from an Authorised Supplier, which supplies goods and does not grant anything. An organisation can be both.",
+    "definition": "An organisation is a Certifying Body while it grants a certification to another party, for a stated period. It stands behind that certification. It is separate from a Certification Holder, which holds the certification a Certifying Body grants.",
     "played_by_domain_ids": [
       "DOM002"
     ],
@@ -304,7 +304,7 @@
     "id": "ROL013",
     "name": "Labelled Product",
     "plural": "Labelled Products",
-    "definition": "A product is a Labelled Product while it is marketed by another party named on its pack. The pack names who is answerable for it. It is separate from a Certification Holder, which holds a certification and does not name a party. A product can be both.",
+    "definition": "A product is a Labelled Product while it is marketed by another party named on its pack. The pack names who is answerable for it. It is separate from a Responsible Business, which is the organisation the pack names and not the product.",
     "played_by_domain_ids": [
       "DOM001"
     ],
@@ -327,7 +327,7 @@
     "id": "ROL014",
     "name": "Responsible Business",
     "plural": "Responsible Businesses",
-    "definition": "An organisation is a Responsible Business while the pack names it as answerable for the product: the business the product is marketed under or, where that business is not established in the market, the importer. It is separate from an Authorised Supplier, which supplies an ingredient to a manufacturer and does not answer for a finished pack. An organisation can be both.",
+    "definition": "An organisation is a Responsible Business while the pack names it as answerable for the product: the business the product is marketed under or, where that business is not established in the market, the importer. It is separate from a Labelled Product, which is the product whose pack names the business.",
     "played_by_domain_ids": [
       "DOM002"
     ],
@@ -375,7 +375,7 @@
     "id": "ROL016",
     "name": "Declaring Document",
     "plural": "Declaring Documents",
-    "definition": "A document is a Declaring Document while it declares properties of something else. It is the evidence for what a supplier says it supplied. It is separate from an Issued Document, which is about who produced a document and not about what it states. A document can be both.",
+    "definition": "A document is a Declaring Document while it declares properties of something else. It is the evidence for what a supplier says it supplied.",
     "played_by_domain_ids": [
       "DOM003"
     ],
@@ -400,7 +400,7 @@
     "id": "ROL017",
     "name": "Issued Document",
     "plural": "Issued Documents",
-    "definition": "A document is an Issued Document while it is issued by another party. It lets a statement be traced to whoever made it. It is separate from a Declaring Document, which is about what a document states about a product. A document can be both.",
+    "definition": "A document is an Issued Document while it is issued by another party. It lets a statement be traced to whoever made it.",
     "played_by_domain_ids": [
       "DOM003"
     ],
@@ -423,7 +423,7 @@
     "id": "ROL018",
     "name": "Issuing Organisation",
     "plural": "Issuing Organisations",
-    "definition": "An organisation is an Issuing Organisation while it issues something to another party. It stands behind the statements in what it issues. It is separate from a Responsible Business, which answers for a finished pack and not for a document. An organisation can be both.",
+    "definition": "An organisation is an Issuing Organisation while it issues something to another party. It stands behind the statements in what it issues.",
     "played_by_domain_ids": [
       "DOM002"
     ],

@@ -133,7 +133,7 @@
     },
     {
       "id": "SCN008",
-      "question": "Which allergens must this product declare, and which ingredient brings each one?",
+      "question": "Which allergens does each ingredient of this product carry, and does the product's declaration in each market include them?",
       "data_requirement_ids": [
         "DRQ008"
       ],
@@ -176,7 +176,7 @@
       "path": [
         "REL004",
         "SBJ008",
-        "ATR008",
+        "ATR107",
         "ATR009"
       ],
       "result": "pass",
@@ -385,7 +385,7 @@
     },
     {
       "id": "SCN023",
-      "question": "We reformulate to cut sugar by 30%. Which claims and labels does that reach?",
+      "question": "If a recipe is reformulated to cut sugar by 30%, which products and claims about sugar does that reach?",
       "data_requirement_ids": [
         "DRQ010",
         "DRQ009"
@@ -399,7 +399,7 @@
         "ATR097"
       ],
       "result": "pass",
-      "reason": "The sugars value, the claims resting on sugars and the label items of the product are found directly, and so are the products that use it as an ingredient. Whether a claim still meets its condition after the change is judged by the person responsible, because the condition is held as wording."
+      "reason": "The sugars value, the claims resting on sugars and the label items of the product are found directly, and so are the products that use it as an ingredient. Whether a claim still meets its condition after the change is judged by the regulatory lead, because the condition is held as wording."
     },
     {
       "id": "SCN024",
@@ -681,7 +681,7 @@
     },
     {
       "id": "SCN045",
-      "question": "Why was this change treated as a different product, or as the same one?",
+      "question": "Why was a change to a product treated as a different product, or as the same one?",
       "data_requirement_ids": [
         "DRQ006"
       ],
@@ -1919,7 +1919,7 @@
   ],
   "converged": false,
   "gate_decision": null,
-  "summary": "This design covers what a food or beverage product is, what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The formulation, meaning the list of what goes into a product and how much, is at its heart. The order ingredients are listed in, the allergens, the nutrition values and the claims on a pack all follow from the formulation, so a change to it shows which labels and claims it reaches. Where an ingredient is bought in already made, the design relies on what the supplier declares is inside it, and records who declared it and whether it was checked.\n\nProducts are held in two layers. Each size, format and pack count is a product in its own right, with its own identifiers, formulation, allergens and label. A recipe change makes a different product only where it changes what the pack must declare and the business expects its customers to notice; any other recipe change is a new formulation version of the same product, and a change of net content, size, pack count or certification mark always makes a different product. A logical product above them groups the variants that belong together and is never made, bought or sold itself. It exists only where there are variants to group, and a product with no variants is simply a product. Product is used by every industry, so the facts only a consumer goods product has sit in its consumer goods definition, which says whether the product is a logical product or a local one, a variant that can be sold. Whether a product is an ingredient is identified from the formulations it appears in. A product is listed in markets, each named by a country or by a wider region, and the items on its pack, the claims it makes and the sales channels it uses belong to that listing. A claim is a nutrition claim, a comparison, a health claim or a claim of lower disease risk, and holds the authorisation it relies on where one is needed. The design covers three markets, the United States, the European Union and the United Kingdom, which includes Northern Ireland, and no others. It holds a market as a value in its lists, so it extends to any other country or wider region without a change of structure, but none is included here by choice.\n\nThe design has these limits. It cannot say what is inside a bought-in ingredient beyond what the supplier declares. It finds every product that uses a recalled ingredient but not which batches. It does not work a product's shelf life out from the shelf lives of its ingredients, because the rule depends on processing, which the sources do not describe. It holds the authorisation a health claim relies on and does not check it against a register. It treats the European Union as one market and does not map its member countries, and it treats the United Kingdom as one market with no entry of its own for Northern Ireland (assumptions SCA012 and SCA014). Batches, factories and the places inside them down to the shop floor, supplier sites and supply chain detail belong to the proposed CPG Manufacturing and Supply Chain model.",
+  "summary": "This design covers what a food or beverage product is, what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack.\n\nThe formulation, also called the recipe, is the list of what goes into a product and how much, and is at the heart of the design. Because every product records what it is made from, a change to an ingredient shows which products use it. A claim that names a nutrient is linked to that nutrient, so a change to the nutrient shows which claims are about it. Which labels and other claims are affected remains a judgement for the regulatory lead. Where an ingredient is bought in already made, the design relies on what the supplier declares is inside it, and records who declared it and whether it was checked.\n\nProducts are held in two layers. Each size, format and pack count is a product in its own right, with its own identifiers, formulation, allergens and label. A logical product above them groups the variants that belong together and is never made, bought or sold itself. It exists only where there are variants to group, and a product with no variants is simply a product. Product is used by every industry, so the facts only a consumer goods product has sit in its consumer goods definition, which says whether a product that has variants is the logical product or a local one, a variant that can be sold. Whether a product is an ingredient is identified from the formulations it appears in.\n\nA change to a recipe makes a different product only where it alters the list of ingredients, an allergen statement or a declared nutrition value beyond the tolerance the market allows, and the business expects its customers to notice. Any other recipe change is a new formulation version of the same product. A change of net content, size, pack count or a certification mark that matters to the buyer always makes a different product, and so does a recipe that differs between two markets.\n\nA product is listed in markets, each named by a country or by a wider region, and the items on its pack, the claims it makes and the sales channels it uses belong to that listing. A claim is a nutrition claim, a comparison, a health claim, a claim of lower disease risk or a claim that a substance is absent, and holds the authorisation it relies on where one is needed. The design covers three markets, the United States, the European Union and the United Kingdom, which includes Northern Ireland, and no others. It holds a market as a value in its lists, so it extends to any other country or wider region without a change of structure.\n\nThe design has these limits. It cannot say what is inside a bought-in ingredient beyond what the supplier declares. It finds every product that uses a recalled ingredient but not which batches. It does not work a product's shelf life out from the shelf lives of its ingredients, because the rule depends on processing, which the sources do not describe. It holds the authorisation a health claim relies on and does not check it against a register. It treats the European Union as one market and does not map its member countries, and it treats the United Kingdom as one market with no entry of its own for Northern Ireland (assumptions SCA012 and SCA014). Batches, factories and the places inside them down to the shop floor, supplier sites and supply chain detail belong to the proposed CPG Manufacturing and Supply Chain model.",
   "editorial": {
     "document_sha256": "7e1636521c3810fb47a203966d00bbe57caf8ce912de15890e0c84892ac5f812",
     "reviewed_on": "2026-12-14",

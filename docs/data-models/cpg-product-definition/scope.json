@@ -47,15 +47,31 @@
     },
     {
       "id": "SCI011",
-      "statement": "The markets covered: the United States, the European Union and the United Kingdom. For each, what a product must declare on pack, which allergens it must name, the language of the pack and who is named on it as responsible, and the dates and channels it is sold through there"
+      "statement": "The markets covered: the United States, the European Union and the United Kingdom, and for each the allergens a product must name, the language of its pack and who is named on it as responsible"
     },
     {
       "id": "SCI012",
-      "statement": "The product itself, and what goes into what: which products and ingredients make up each product, to any depth. This design holds both, and other models, including CPG Manufacturing and Supply Chain, refer to them and do not hold their own"
+      "statement": "The products and ingredients that make up each product, to any depth. Other models, including CPG Manufacturing and Supply Chain, refer to them and do not hold their own"
     },
     {
       "id": "SCI013",
-      "statement": "The kinds of claim a pack can make, nutrition content, comparison, health, reduction of disease risk and absence of a substance, and the authorisation a health claim relies on"
+      "statement": "The kinds of claim a pack can make (nutrition content, comparison, health, reduction of disease risk and absence of a substance) and the authorisation a health claim relies on"
+    },
+    {
+      "id": "SCI014",
+      "statement": "The certifications a product holds, who granted each and for how long"
+    },
+    {
+      "id": "SCI015",
+      "statement": "Which ingredients may stand in for which, under what conditions, and what a swap does to the label"
+    },
+    {
+      "id": "SCI016",
+      "statement": "Each change that makes a product a different product, or only a new version of its formulation, with the reason for the decision"
+    },
+    {
+      "id": "SCI017",
+      "statement": "Whether an ingredient was assessed for fraud, and when"
     }
   ],
   "out_of_scope": [
@@ -116,7 +132,7 @@
     },
     {
       "id": "SCO013",
-      "statement": "Every market other than the United States, the European Union and the United Kingdom, and the labelling rules of those markets. The design holds a country or a wider region as a value in its lists, so it extends to another market without a change of structure, but none is included here by choice.",
+      "statement": "Every market other than the United States, the European Union and the United Kingdom, and the labelling rules of those markets. The design holds a country or a wider region as a value in its lists, so it extends to another market without a change of structure, but none is included in this design.",
       "owned_by": "Not owned by another model. Left for a later extension"
     }
   ],
@@ -200,7 +216,7 @@
     },
     {
       "id": "SCA017",
-      "statement": "Whether a claim still meets its condition is judged by the person responsible for the claim, from the nutrition values the claim names. The condition is held as wording, and the design does not evaluate it. The same holds for a claim that a food is free of a substance, which is judged against the allergens and ingredients of the product."
+      "statement": "Whether a claim still meets its condition is judged by the regulatory lead, who owns the labelling and claims rules, from the nutrition values the claim names. The condition is held as wording, and the design does not evaluate it. The same holds for a claim that a food is free of a substance, which is judged against the allergens and ingredients of the product."
     },
     {
       "id": "SCA018",
@@ -208,7 +224,7 @@
     },
     {
       "id": "SCA019",
-      "statement": "Whether a health claim has the authorisation it needs is judged by the person responsible for the claim. The design holds a reference to the authorisation and does not check it against a register. The register that authorises a claim in Northern Ireland has not been read, and the reference is held whichever register it is."
+      "statement": "Whether a health claim has the authorisation it needs is judged by the regulatory lead. The design holds a reference to the authorisation and does not check it against a register. The register that authorises a claim in Northern Ireland has not been read, and the reference is held whichever register it is."
     },
     {
       "id": "SCA020",
@@ -220,15 +236,19 @@
     },
     {
       "id": "SCA022",
-      "statement": "The quantities of what goes into a product are held here and only here. A batch made by the manufacturing model refers to a product, and the formulation it was made to is the version of that product's formulation in force on the date the batch was made. What a batch actually used is held by the manufacturing model, not here. Where a recipe differs by market, each recipe belongs to its own product, so the product a batch refers to settles which recipe it was made to."
+      "statement": "The quantities of what goes into a product are held here and only here. A batch made by the manufacturing model refers to a product, and the formulation it was made to is the version of that product's formulation in force on the date the batch was made. What a batch actually used is held by the manufacturing model, not here. Where a recipe differs by market, each recipe belongs to its own product (requirement REQ009), so the product a batch refers to settles which recipe it was made to."
     },
     {
       "id": "SCA023",
-      "statement": "Which items a market requires on the pack of a product is stated by the person responsible from the published rules, and the design records that answer for each product and market. It does not evaluate the rules or judge whether what a pack prints is correct."
+      "statement": "Which items a market requires on the pack of a product is stated by the regulatory lead from the published rules, and the design records that answer for each product and market. It does not evaluate the rules or judge whether what a pack prints is correct."
     },
     {
       "id": "SCA024",
-      "statement": "Whether the sugars an ingredient brings count as put in, for a given finished product, is judged by the person responsible from the United States rule. The design holds the declared value and how it was arrived at, and does not work it out."
+      "statement": "Whether the sugars an ingredient brings count as put in, for a given finished product, is judged by the regulatory lead from the United States rule. The design holds the declared value and how it was arrived at, and does not work it out."
+    },
+    {
+      "id": "SCA025",
+      "statement": "That a recipe which differs between two markets makes two products is this design's reading of the identity rules, which say a product is distinguished when declared information differs and customers are expected to notice. The sources do not address markets, and the regulatory lead is asked to confirm it."
     }
   ],
   "questions_unanswered": [
@@ -249,7 +269,7 @@
     },
     {
       "id": "SCQ005",
-      "note": "Whether a pack rule that differs for Northern Ireland alone needs an entry of its own, now that Northern Ireland is held within the United Kingdom (assumption SCA014).",
+      "note": "Whether a pack rule that differs for Northern Ireland alone needs an entry of its own (assumption SCA014).",
       "owner": "Regulatory lead"
     }
   ],
@@ -283,7 +303,7 @@
     "dda_id": "DMM000000005",
     "code": "CPGFoodBeverageProducts",
     "name": "CPG - Product Definition",
-    "description": "The CPG - Product Definition model holds what a food and beverage manufacturer needs to define a product, what goes into it, who may supply it and who stands behind it. A Made Product is made from Ingredients, and each Ingredient is itself a product. Product is used across industries, so what only a consumer goods product has, including whether it is a Logical or a Local product, is held in its consumer goods definition. A Logical Product groups the Variants that are its sizes and packs, and is never made, bought or sold itself. An Ingredient may be replaced by another Ingredient, and a Claiming Product is compared with a Comparator when its pack makes a claim against another product. An Ingredient may be sourced from an Authorised Supplier, which is held only as a company. A Certification Holder holds its certification from a Certifying Body. A Labelled Product names a Responsible Business on its pack. A Declaring Document states properties of an Ingredient, and an Issuing Organisation issues the Issued Document. Which labels and claims a change to a recipe reaches and which suppliers may supply an ingredient on a given date are worked out from these arrangements and not kept as facts of their own. The allergens a product declares are kept for each market, and the ingredient that brings each one is worked out from the formulation. Factories and the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong to a separate, proposed CPG Manufacturing and Supply Chain model."
+    "description": "The CPG - Product Definition model holds what a food and beverage manufacturer needs to define a product, what goes into it, who may supply it and who stands behind it. A Made Product is made from Ingredients, and each Ingredient is itself a product. Product is used across industries, so what only a consumer goods product has, including whether a product that has variants is a Logical or a Local product, is held in its consumer goods definition. A Logical Product groups the Variants that are its sizes and packs, and is never made, bought or sold itself. An Ingredient may be replaced by another Ingredient, and a Claiming Product is compared with a Comparator when its pack makes a claim against another product. An Ingredient may be sourced from an Authorised Supplier, which is held only as a company. A Certification Holder holds its certification from a Certifying Body. A Labelled Product names a Responsible Business on its pack. A Declaring Document states properties of an Ingredient, and an Issuing Organisation issues the Issued Document. Which products use a given ingredient, which claims are about a given nutrient, and which suppliers may supply an ingredient on a given date are worked out from these arrangements and not kept as facts of their own. The allergens a product declares are kept for each market, and the ingredient that brings each one is worked out from the formulation. Factories and the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong to a separate, proposed CPG Manufacturing and Supply Chain model."
   },
   "withdrawn_items": [
     {

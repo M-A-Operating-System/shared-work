@@ -2,15 +2,15 @@
 
 This **Data Model Design Document** by **M&A Operating System** provides a single traceable review of one scoped area of a business: the business requirements that area works to, how those requirements translate into data requirements, and how those data requirements translate into a data model design. Every part of the design traces back to the requirement that made it necessary and to the source that evidences it, so that each statement can be followed in either direction. It is written in plain English for the business audience accountable for the area — the people best placed to say whether what it describes is true of their business, and who decide whether this design is recorded in a centralised Data Design Authority as the governed definition the organisation builds and reports on.
 
-## Version
+## Document details
 
 |  |  |
 |---|---|
-| Domain | CPG - Product Definition |
+| Subject | CPG - Product Definition |
 | Document date | 15 December 2026 |
 | Prepared by | M&A Operating System |
 
-**In brief.** This version is built from published sources alone: the owner named beside each requirement is proposed, and has not yet confirmed it. The questions the design answers and the counts are in section 1.3. In this document, DDA means the Data Design Authority, the central register where the company's data model is kept. This is the lite edition. The full edition adds the source validation, the findings on what DDA already holds, the conformance of the design to DDA's standards, the exceptions and the data dictionary, and is available on request.
+**In brief.** This edition is built from published sources alone: the owner named beside each requirement is proposed, and has not yet confirmed it. The questions the design answers and the counts are in section 1.3. In this document, DDA means the Data Design Authority, the central register where the company's data model is kept. This is the lite edition; the full edition, which adds the source validation, the findings on what DDA already holds and the conformance of the design to DDA's standards, is available on request.
 
 **Identifiers.** REQ is a business requirement, DRQ a data requirement, SCI, SCO, SCS, SCA and SCQ an item in scope, out of scope, shared, an assumption and an open question, DOM an area (domain), ROL a role, REL a relationship, SBJ a concept (DDA's prefix, from "subject"), LKP a list of values, ATR an attribute and SRC a source. Identifiers are not reused, so a gap in a sequence is an item the design does not hold.
 
@@ -19,7 +19,7 @@ This **Data Model Design Document** by **M&A Operating System** provides a singl
 - [1 Introduction](#1-introduction)
   - [1.1 About M&A Operating System](#11-about-ma-operating-system)
   - [1.2 About the MAOS Practical Data Modelling Approach](#12-about-the-maos-practical-data-modelling-approach)
-  - [1.3 Summary of Findings](#13-summary-of-findings)
+  - [1.3 Summary](#13-summary)
   - [1.4 A worked example](#14-a-worked-example)
 - [2 Scope](#2-scope)
   - [2.1 The business](#21-the-business)
@@ -35,8 +35,8 @@ This **Data Model Design Document** by **M&A Operating System** provides a singl
     - [5.1.1 Roles Data Model](#511-roles-data-model)
     - [5.1.2 Concept Models by Domain](#512-concept-models-by-domain)
   - [5.2 Areas](#52-areas)
-  - [5.3 Canonical Roles](#53-canonical-roles)
-  - [5.4 Role–Verb–Role Relationships](#54-roleverbrole-relationships)
+  - [5.3 Roles](#53-roles)
+  - [5.4 Relationships Between Roles](#54-relationships-between-roles)
   - [5.5 Concepts](#55-concepts)
   - [5.6 Lists of Values](#56-lists-of-values)
   - [5.7 Attributes](#57-attributes)
@@ -54,27 +54,32 @@ The approach turns business requirements into data requirements and then into a 
 
 | Part | What it does | Where in this document |
 |---|---|---|
-| Business requirements | States what the business needs. In this version they are drawn from published sources, and the owner named beside each requirement is proposed. | Section 3 and Appendix A |
+| Business requirements | States what the business needs. | Section 3 and Appendix A |
 | Areas and roles | Groups what the business keeps facts about into areas, and names the part each plays in a relationship. | 5.2 and 5.3 |
 | Relationships | Expresses how they relate, as business verbs. | 5.4 |
 | Lifecycle | Says when a role is taken on or ends, and keeps what varies over time with dates. There is no separate lifecycle model. | The note at the head of 5.3, the dates kept in 5.4 and assumption SCA005 |
 | Logical data model | Sets out the concepts, the lists of values and the attributes. | 5.5, 5.6 and 5.7 |
 
-Because the requirements here come from published sources and not from the business's own stakeholders, the owners named in section 3 are asked to confirm that each applies.
+### 1.3 Summary
 
-### 1.3 Summary of Findings
+This design covers what a food or beverage product is, what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack.
 
-This design covers what a food or beverage product is, what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The formulation, meaning the list of what goes into a product and how much, is at its heart. The order ingredients are listed in, the allergens, the nutrition values and the claims on a pack all follow from the formulation, so a change to it shows which labels and claims it reaches. Where an ingredient is bought in already made, the design relies on what the supplier declares is inside it, and records who declared it and whether it was checked.
+The formulation, also called the recipe, is the list of what goes into a product and how much, and is at the heart of the design. Because every product records what it is made from, a change to an ingredient shows which products use it. A claim that names a nutrient is linked to that nutrient, so a change to the nutrient shows which claims are about it. Which labels and other claims are affected remains a judgement for the regulatory lead. Where an ingredient is bought in already made, the design relies on what the supplier declares is inside it, and records who declared it and whether it was checked.
 
-Products are held in two layers. Each size, format and pack count is a product in its own right, with its own identifiers, formulation, allergens and label. A recipe change makes a different product only where it changes what the pack must declare and the business expects its customers to notice; any other recipe change is a new formulation version of the same product, and a change of net content, size, pack count or certification mark always makes a different product. A logical product above them groups the variants that belong together and is never made, bought or sold itself. It exists only where there are variants to group, and a product with no variants is simply a product. Product is used by every industry, so the facts only a consumer goods product has sit in its consumer goods definition, which says whether the product is a logical product or a local one, a variant that can be sold. Whether a product is an ingredient is identified from the formulations it appears in. A product is listed in markets, each named by a country or by a wider region, and the items on its pack, the claims it makes and the sales channels it uses belong to that listing. A claim is a nutrition claim, a comparison, a health claim or a claim of lower disease risk, and holds the authorisation it relies on where one is needed. The design covers three markets, the United States, the European Union and the United Kingdom, which includes Northern Ireland, and no others. It holds a market as a value in its lists, so it extends to any other country or wider region without a change of structure, but none is included here by choice.
+Products are held in two layers. Each size, format and pack count is a product in its own right, with its own identifiers, formulation, allergens and label. A logical product above them groups the variants that belong together and is never made, bought or sold itself. It exists only where there are variants to group, and a product with no variants is simply a product. Product is used by every industry, so the facts only a consumer goods product has sit in its consumer goods definition, which says whether a product that has variants is the logical product or a local one, a variant that can be sold. Whether a product is an ingredient is identified from the formulations it appears in.
+
+A change to a recipe makes a different product only where it alters the list of ingredients, an allergen statement or a declared nutrition value beyond the tolerance the market allows, and the business expects its customers to notice. Any other recipe change is a new formulation version of the same product. A change of net content, size, pack count or a certification mark that matters to the buyer always makes a different product, and so does a recipe that differs between two markets.
+
+A product is listed in markets, each named by a country or by a wider region, and the items on its pack, the claims it makes and the sales channels it uses belong to that listing. A claim is a nutrition claim, a comparison, a health claim, a claim of lower disease risk or a claim that a substance is absent, and holds the authorisation it relies on where one is needed. The design covers three markets, the United States, the European Union and the United Kingdom, which includes Northern Ireland, and no others. It holds a market as a value in its lists, so it extends to any other country or wider region without a change of structure.
 
 The design has these limits. It cannot say what is inside a bought-in ingredient beyond what the supplier declares. It finds every product that uses a recalled ingredient but not which batches. It does not work a product's shelf life out from the shelf lives of its ingredients, because the rule depends on processing, which the sources do not describe. It holds the authorisation a health claim relies on and does not check it against a register. It treats the European Union as one market and does not map its member countries, and it treats the United Kingdom as one market with no entry of its own for Northern Ireland (assumptions SCA012 and SCA014). Batches, factories and the places inside them down to the shop floor, supplier sites and supply chain detail belong to the proposed CPG Manufacturing and Supply Chain model.
 
 **What the business can answer with this design**
 
-- We reformulate to cut sugar by 30%. Which claims and labels does that reach?
+- If a recipe is reformulated to cut sugar by 30%, which products and claims about sugar does that reach?
+- Why was a change to a product treated as a different product, or as the same one?
 - A supplier changes what is inside an ingredient. Which of our labels does that reach?
-- Which allergens must this product declare, and which ingredient brings each one?
+- Which allergens does each ingredient of this product carry, and does the declaration in each market include them?
 - Which suppliers may supply this ingredient today, and which could on a past date?
 - Which of this ingredient's stated properties did we check, and which did we take on the supplier's word?
 - Where and through which channels is this product sold, and what must its pack say there?
@@ -96,24 +101,28 @@ This design creates seventeen concepts, fourteen roles, nine relationships and f
 
 The example follows one question from the business, through the requirements and data requirement behind it, to the facts the design keeps. The product and the values are an illustration, and are not data held by the design.
 
-**The question.** Why was this change treated as a different product, or as the same one? A company reduces the sugar in its oat biscuit by 30%.
+**The question.** Why was a change to a product treated as a different product, or as the same one? A company reduces the sugar in its oat biscuit, a 200 g pack sold in the United Kingdom and the United States, by 30% from 1 March 2027.
 
-**The requirements behind it.** A change to the recipe makes a different product only when both of these are true: the change alters what the law requires the pack to declare, and the business expects its customers or shoppers to tell the difference. A small change that alters neither, such as a little less salt, is the same product. ([REQ009](#req009)) A change to the declared net content, the size, the number of units in the pack or a certification mark that matters to the buyer makes a different product, whatever the recipe. ([REQ052](#req052)) Whether customers are expected to notice a change is the business's own decision, so each decision on whether a change made a different product is recorded with its reason. ([REQ053](#req053))
+**The requirements behind it.** A change to the recipe of a product makes a different product only when both of these are true: the change alters something the pack must show, which is the list of ingredients, an allergen statement or a declared nutrition value by more than the market's tolerance allows, and the business expects its customers or shoppers to tell the difference. A small change that alters neither, such as a little less salt that stays within the tolerance, is the same product. Where the recipes a product has in two markets differ, they are different products whether or not those two tests are met, because each market's pack declares its own recipe; the two tests decide only changes made over time to the recipe of one product. ([REQ009](#req009)) A change to the declared net content, the size, the number of units in the pack or a certification mark that matters to the buyer makes a different product, whatever the recipe. ([REQ052](#req052)) Whether customers are expected to notice a change is the business's own decision, so each decision on whether a change made a different product is recorded with its reason. ([REQ053](#req053))
 
-**The data requirement.** [DRQ006](#drq006) says the design must keep, for each change to a product, whether it altered what the pack must declare, whether customers were expected to notice, and the reason.
+**The data requirement.** [DRQ006](#drq006) says the design must keep, for each change to a product, whether it altered the ingredient list, an allergen statement or a declared nutrition value beyond the market's tolerance, whether customers were expected to notice, and the reason.
 
-**What the design then holds for the oat biscuit, a 200 g pack sold in the United Kingdom and the United States.**
+**The outcome.** The cut altered the declared sugars well beyond the tolerance, and the business expected shoppers to notice, so the reduced-sugar biscuit is a different product from the original. A small change to the salt that stayed within the tolerance would instead be a new version of the same product's formulation.
 
-| Concept | What is kept for the example |
+**What the design then holds.**
+
+| Kept in | What is kept |
 |---|---|
-| [Product](#sbj001) | The oat biscuit, 200 g pack, a variant of the logical product Oat Biscuit. |
-| [Product Composition](#rel001) | One line for each ingredient, such as wheat flour, with the quantity used and its unit, and the place of each food ingredient in the declared list. |
-| [Product Formulation Versions](#sbj003) | The recipe in force from 1 March 2027. |
-| [Product Allergens](#sbj005) | Wheat, which the product contains, named in the United Kingdom list and in the United States list. |
+| [Product](#sbj001) | The reduced-sugar biscuit as a product of its own, a variant of the logical product Oat Biscuit, as the original is. |
+| [Product Identifiers](#sbj002) | Its own trade item number, because it is a different product. |
+| [Product Formulation Versions](#sbj003) | Its own formulation: version 1, in force from 1 March 2027. |
+| [Product Composition](#rel001) (relationship) | One line for each ingredient, such as wheat flour, with the quantity used and its unit, and the place of each food ingredient in the declared list. |
+| [Product Nutrition Values](#sbj006) | The new declared sugars value for 100 g, with how it was arrived at and how far it may vary. |
+| [Product Allergens](#sbj005) | In the United Kingdom, Cereals containing gluten (GB), which covers the oats and the wheat; in the United States, Wheat (US). |
 | [Product Markets](#sbj019) | The United Kingdom from 1 March 2027, and the United States from the same day. |
 | [Product Label Items](#sbj007) | The date mark in the United Kingdom, which the market requires, with what the pack prints. In the United States the date mark is not required. |
-| [Product Claims](#sbj008) | In the United Kingdom, a claim that the biscuit is a source of fibre, with the condition it rests on. |
-| [Product Identity Changes](#sbj012) | The sugar reduction. It altered the declared nutrition and customers were expected to notice, so it made a different product, and the reason is recorded. A small change to the salt that altered neither would instead be a new version of the same product's formulation. |
+| [Product Claims](#sbj008) | In the United Kingdom, a claim of reduced sugar that compares the biscuit with the original, with the difference worked out from the two declared sugars values. |
+| [Product Identity Changes](#sbj012) | The sugar reduction, recorded against the original product: it altered a declared nutrition value beyond the tolerance and customers were expected to notice, so it made a different product, and the reason is recorded. |
 
 ## 2 Scope
 
@@ -134,9 +143,13 @@ Consumer packaged goods are products that a company makes and sells in packs to 
 | SCI007 | How long a product lasts, and under what storage conditions |
 | SCI009 | Where each product is sold — the markets, the sales channels and the dates |
 | SCI010 | The pictures that show each product |
-| SCI011 | The markets covered: the United States, the European Union and the United Kingdom. For each, what a product must declare on pack, which allergens it must name, the language of the pack and who is named on it as responsible, and the dates and channels it is sold through there |
-| SCI012 | The product itself, and what goes into what: which products and ingredients make up each product, to any depth. This design holds both, and other models, including CPG Manufacturing and Supply Chain, refer to them and do not hold their own |
-| SCI013 | The kinds of claim a pack can make, nutrition content, comparison, health, reduction of disease risk and absence of a substance, and the authorisation a health claim relies on |
+| SCI011 | The markets covered: the United States, the European Union and the United Kingdom, and for each the allergens a product must name, the language of its pack and who is named on it as responsible |
+| SCI012 | The products and ingredients that make up each product, to any depth. Other models, including CPG Manufacturing and Supply Chain, refer to them and do not hold their own |
+| SCI013 | The kinds of claim a pack can make (nutrition content, comparison, health, reduction of disease risk and absence of a substance) and the authorisation a health claim relies on |
+| SCI014 | The certifications a product holds, who granted each and for how long |
+| SCI015 | Which ingredients may stand in for which, under what conditions, and what a swap does to the label |
+| SCI016 | Each change that makes a product a different product, or only a new version of its formulation, with the reason for the decision |
+| SCI017 | Whether an ingredient was assessed for fraud, and when |
 
 ### 2.3 Out of scope
 
@@ -155,11 +168,11 @@ What this design leaves out, and the model that is intended to own it. The CPG M
 | SCO010 | Packing, and the levels a product is packed in for handling, such as case and pallet. | CPG Manufacturing and Supply Chain model |
 | SCO011 | A named successor: which product takes over from another when it is discontinued. This is a general capability for any record and not product information. It is held on the general Master record as a Successor field, which must be given when a record has been merged into another or replaced by one. | Master data (general) |
 | SCO012 | Placing each country in a region of the world, and each region on a continent. | Universal core data model |
-| SCO013 | Every market other than the United States, the European Union and the United Kingdom, and the labelling rules of those markets. The design holds a country or a wider region as a value in its lists, so it extends to another market without a change of structure, but none is included here by choice. | Not owned by another model. Left for a later extension |
+| SCO013 | Every market other than the United States, the European Union and the United Kingdom, and the labelling rules of those markets. The design holds a country or a wider region as a value in its lists, so it extends to another market without a change of structure, but none is included in this design. | Not owned by another model. Left for a later extension |
 
 ### 2.4 Shared with other models
 
-Legal Entities and Documents are used as DDA holds them. Products is held in DDA as an area but has no concepts yet, and this design adds them.
+Legal Entities is used as DDA holds it. Documents is used as DDA holds it, with a document type, a name, an issue date, and links to the organisation that issues each document and to what it declares. Products is held in DDA as an area but has no concepts yet, and this design adds them.
 
 | ID | Shared area | In DDA |
 |---|---|---|
@@ -186,14 +199,15 @@ Legal Entities and Documents are used as DDA holds them. Products is held in DDA
 | SCA014 | The United Kingdom is one market and includes Northern Ireland. It keeps one allergen list of fourteen foods, under the country code GB, which applies in Northern Ireland as in Great Britain. The law differs: Northern Ireland applies Regulation (EU) No 1169/2011 and Great Britain its own rules. The design holds no separate entry for Northern Ireland, so a pack rule that differs for Northern Ireland alone is not held. |
 | SCA015 | Nutrition values belong to the product itself, whether it is playing the part of an ingredient, a variant or a finished product. Each value names how it was arrived at from a governed list, so any number of ways can be supported by adding values to the list. |
 | SCA016 | All allergen information about a product is held in one concept. A universal list holds each food once, and each market's list names the food each of its allergens is. A market allergen has one food, or one group of foods, above it. How an allergen came to be associated with a product is held as plain text. |
-| SCA017 | Whether a claim still meets its condition is judged by the person responsible for the claim, from the nutrition values the claim names. The condition is held as wording, and the design does not evaluate it. The same holds for a claim that a food is free of a substance, which is judged against the allergens and ingredients of the product. |
+| SCA017 | Whether a claim still meets its condition is judged by the regulatory lead, who owns the labelling and claims rules, from the nutrition values the claim names. The condition is held as wording, and the design does not evaluate it. The same holds for a claim that a food is free of a substance, which is judged against the allergens and ingredients of the product. |
 | SCA018 | Product is used by every industry, so the facts only a consumer goods product has are held in its consumer goods definition. The kind recorded there, Logical or Local, says what the product is in the business. The roles Logical Product and Variant come from how products are arranged with one another, and the two are expected to agree; the design does not enforce it. A logical product exists only where a product has variants, and a product with no variants is simply a product with no kind recorded. That a product is an Ingredient is a role found from the formulations it appears in, and is not recorded as a kind. |
-| SCA019 | Whether a health claim has the authorisation it needs is judged by the person responsible for the claim. The design holds a reference to the authorisation and does not check it against a register. The register that authorises a claim in Northern Ireland has not been read, and the reference is held whichever register it is. |
+| SCA019 | Whether a health claim has the authorisation it needs is judged by the regulatory lead. The design holds a reference to the authorisation and does not check it against a register. The register that authorises a claim in Northern Ireland has not been read, and the reference is held whichever register it is. |
 | SCA020 | The design treats the claim the United States calls a structure/function claim as a health claim, and the claim it calls a health claim as a reduction of disease risk claim, because each says what its counterpart in the European Union and the United Kingdom says. |
 | SCA021 | The general Master record holds one successor for a record. A product that is split into two would need a general link between records, which is held neither here nor on that record. |
-| SCA022 | The quantities of what goes into a product are held here and only here. A batch made by the manufacturing model refers to a product, and the formulation it was made to is the version of that product's formulation in force on the date the batch was made. What a batch actually used is held by the manufacturing model, not here. Where a recipe differs by market, each recipe belongs to its own product, so the product a batch refers to settles which recipe it was made to. |
-| SCA023 | Which items a market requires on the pack of a product is stated by the person responsible from the published rules, and the design records that answer for each product and market. It does not evaluate the rules or judge whether what a pack prints is correct. |
-| SCA024 | Whether the sugars an ingredient brings count as put in, for a given finished product, is judged by the person responsible from the United States rule. The design holds the declared value and how it was arrived at, and does not work it out. |
+| SCA022 | The quantities of what goes into a product are held here and only here. A batch made by the manufacturing model refers to a product, and the formulation it was made to is the version of that product's formulation in force on the date the batch was made. What a batch actually used is held by the manufacturing model, not here. Where a recipe differs by market, each recipe belongs to its own product (requirement REQ009), so the product a batch refers to settles which recipe it was made to. |
+| SCA023 | Which items a market requires on the pack of a product is stated by the regulatory lead from the published rules, and the design records that answer for each product and market. It does not evaluate the rules or judge whether what a pack prints is correct. |
+| SCA024 | Whether the sugars an ingredient brings count as put in, for a given finished product, is judged by the regulatory lead from the United States rule. The design holds the declared value and how it was arrived at, and does not work it out. |
+| SCA025 | That a recipe which differs between two markets makes two products is this design's reading of the identity rules, which say a product is distinguished when declared information differs and customers are expected to notice. The sources do not address markets, and the regulatory lead is asked to confirm it. |
 
 ### 2.6 What we need you to confirm
 
@@ -202,7 +216,7 @@ Legal Entities and Documents are used as DDA holds them. Products is held in DDA
 | SCQ002 | Whether this design is recorded in DDA as the governed definition of a consumer goods product. DDA's own review decides the change, and this is the business's agreement that it should be proposed. | Data steward |
 | SCQ003 | Whether the commercial and digital marketing models named in section 2.3 exist, and whether they own what this design leaves out (assumption SCA006). | Data steward |
 | SCQ004 | Which register authorises a health claim in Northern Ireland. The reference is held whichever register it is (assumption SCA019). | Regulatory lead |
-| SCQ005 | Whether a pack rule that differs for Northern Ireland alone needs an entry of its own, now that Northern Ireland is held within the United Kingdom (assumption SCA014). | Regulatory lead |
+| SCQ005 | Whether a pack rule that differs for Northern Ireland alone needs an entry of its own (assumption SCA014). | Regulatory lead |
 
 ## 3 Business Requirements
 
@@ -219,7 +233,7 @@ These are the requirements the business is subject to, and the owner named besid
 
 | ID | Category | Business requirement | Proposed owner | Sources |
 |---|---|---|---|---|
-| <a id="req001"></a>REQ001 | Product | A product is either something the organisation sells, or an ingredient or packaging item it buys in order to make one. | Technical lead | [SRC002](https://www.gs1nz.org/assets/Resources/Services/GS1NZ_Fact-sheet-gtin-allocation-rules.-V2.pdf), [SRC015](https://www.bsigroup.com/globalassets/localfiles/vi-vn/news/CE%20Marking/bsi_supplier_management_food_assessment_a4_brochure_en_in_092019_web.pdf) |
+| <a id="req001"></a>REQ001 | Product | A product is something the organisation sells, something it buys in order to make another product, or both. A logical product only groups other products, and is neither. | Technical lead | [SRC002](https://www.gs1nz.org/assets/Resources/Services/GS1NZ_Fact-sheet-gtin-allocation-rules.-V2.pdf), [SRC015](https://www.bsigroup.com/globalassets/localfiles/vi-vn/news/CE%20Marking/bsi_supplier_management_food_assessment_a4_brochure_en_in_092019_web.pdf) |
 | <a id="req002"></a>REQ002 | Product | A product is made from a defined set of ingredients and packaging items in defined quantities, and that definition changes over time. | Technical lead | [SRC002](https://www.gs1nz.org/assets/Resources/Services/GS1NZ_Fact-sheet-gtin-allocation-rules.-V2.pdf), [SRC004](https://library.regask.com/docs/4-labeling-requirements-78) |
 | <a id="req003"></a>REQ003 | Product | An ingredient may itself be made from other ingredients. The parts of such an ingredient must still be declared on the pack of the product that uses it. | Regulatory lead | [SRC003](https://www.bromley.gov.uk/leaflet/323910/3/733/d) |
 | <a id="req004"></a>REQ004 | Product | Ingredients are declared heaviest first, by the weight used. Ingredients under 2%, and spice mixes where no single spice stands out, may go last. | Regulatory lead | [SRC056](https://www.legislation.gov.uk/eur/2011/1169/annex/VII), [SRC003](https://www.bromley.gov.uk/leaflet/323910/3/733/d), [SRC004](https://library.regask.com/docs/4-labeling-requirements-78), [SRC010](https://foodlabelmaker.com/gb/regulatory-hub/fda/food-labeling-packaging/) |
@@ -227,7 +241,7 @@ These are the requirements the business is subject to, and the owner named besid
 | <a id="req006"></a>REQ006 | Product | When an alternative ingredient is used in place of a specified one, the change must carry through the specification, the recipe, the product information and the label. | Technical lead | [SRC042](https://www.legislation.gov.uk/eur/2011/1169/article/8/data.htm), [SRC020](https://humanfocus.co.uk/blog/supplier-change-control-failures-during-food-substitutions/) |
 | <a id="req007"></a>REQ007 | Product | Where an ingredient is itself a made product, what is inside it must still be known well enough to declare it, and where the organisation did not make it, that knowledge comes from the supplier. | Technical lead | [SRC003](https://www.bromley.gov.uk/leaflet/323910/3/733/d), [SRC019](https://www.cleverence.com/amp/articles/business-blogs/guide-batch-tracking-5829/) |
 | <a id="req008"></a>REQ008 | Identity | The same product is sold in several sizes and pack formats, related to each other but identified and counted separately. | Commercial lead | [SRC001](https://www.gs1uk.org/sites/default/files/The_GTIN_management_handbook.pdf), [SRC002](https://www.gs1nz.org/assets/Resources/Services/GS1NZ_Fact-sheet-gtin-allocation-rules.-V2.pdf), [SRC030](https://schema.org/ProductGroup) |
-| <a id="req009"></a>REQ009 | Identity | A change to the recipe makes a different product only when both of these are true: the change alters what the law requires the pack to declare, and the business expects its customers or shoppers to tell the difference. A small change that alters neither, such as a little less salt, is the same product. | Regulatory lead | [SRC065](https://gs1.org/1/gtinrules/en/rule/263/declared-formulation-or-functionality), [SRC066](https://ref.gs1.org/standards/gtin-management), [SRC001](https://www.gs1uk.org/sites/default/files/The_GTIN_management_handbook.pdf), [SRC002](https://www.gs1nz.org/assets/Resources/Services/GS1NZ_Fact-sheet-gtin-allocation-rules.-V2.pdf) |
+| <a id="req009"></a>REQ009 | Identity | A change to the recipe of a product makes a different product only when both of these are true: the change alters something the pack must show, which is the list of ingredients, an allergen statement or a declared nutrition value by more than the market's tolerance allows, and the business expects its customers or shoppers to tell the difference. A small change that alters neither, such as a little less salt that stays within the tolerance, is the same product. Where the recipes a product has in two markets differ, they are different products whether or not those two tests are met, because each market's pack declares its own recipe; the two tests decide only changes made over time to the recipe of one product. | Regulatory lead | [SRC065](https://gs1.org/1/gtinrules/en/rule/263/declared-formulation-or-functionality), [SRC066](https://ref.gs1.org/standards/gtin-management), [SRC001](https://www.gs1uk.org/sites/default/files/The_GTIN_management_handbook.pdf), [SRC002](https://www.gs1nz.org/assets/Resources/Services/GS1NZ_Fact-sheet-gtin-allocation-rules.-V2.pdf), [SRC011](https://www.eurofir.org/wp-admin/wp-content/uploads/2015/12/EUROFIR-RECIPE-GUIDELINE_FINAL.pdf) |
 | <a id="req010"></a>REQ010 | Identity | A change to the recipe that does not make a different product is a new version of what goes into the same product, applying from a stated date. The product keeps its identity and its history. | Technical lead | [SRC001](https://www.gs1uk.org/sites/default/files/The_GTIN_management_handbook.pdf), [SRC066](https://ref.gs1.org/standards/gtin-management), [SRC068](https://www.gs1.org/1/gtinrules/en/rule/144/specifications-vary-within-parameters) |
 | <a id="req011"></a>REQ011 | Identity | An identifier issued by an outside authority, such as a trade item number, is the strongest evidence of which product something is. | Data steward | [SRC001](https://www.gs1uk.org/sites/default/files/The_GTIN_management_handbook.pdf), [SRC002](https://www.gs1nz.org/assets/Resources/Services/GS1NZ_Fact-sheet-gtin-allocation-rules.-V2.pdf) |
 | <a id="req035"></a>REQ035 | Identity | Variants of one product, which differ only in size, format or pack count, are grouped under a single logical product that is never sold itself. Each variant is identified, formulated and labelled in its own right. | Commercial lead | [SRC030](https://schema.org/ProductGroup), [SRC001](https://www.gs1uk.org/sites/default/files/The_GTIN_management_handbook.pdf), [SRC002](https://www.gs1nz.org/assets/Resources/Services/GS1NZ_Fact-sheet-gtin-allocation-rules.-V2.pdf) |
@@ -256,7 +270,7 @@ These are the requirements the business is subject to, and the owner named besid
 | <a id="req049"></a>REQ049 | Declaration | In the European Union and the United Kingdom a health claim may only be made where it is authorised and on the register of authorised claims, and under the conditions of that authorisation. | Regulatory lead | [SRC051](https://www.legislation.gov.uk/eur/2006/1924/chapter/IV), [SRC052](https://www.gov.uk/government/publications/nutrition-and-health-claims-from-1-january-2021) |
 | <a id="req050"></a>REQ050 | Declaration | In the United States a claim that a food may reduce the risk of a disease must be authorised by FDA. A claim about how a nutrient affects the structure or function of the body is not authorised in advance and cannot be a claim about a disease. | Regulatory lead | [SRC054](https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/structurefunction-claims), [SRC055](https://www.fda.gov/food/food-labeling-nutrition/authorized-health-claims-meet-significant-scientific-agreement-ssa-standard) |
 | <a id="req051"></a>REQ051 | Declaration | A health claim must be accompanied by statements: the value of a varied diet and healthy lifestyle, the amount and pattern of consumption needed, a note to those who should avoid the food, and a warning where excess could be a risk. A claim of reduced disease risk must also say that the disease has several risk factors. | Regulatory lead | [SRC051](https://www.legislation.gov.uk/eur/2006/1924/chapter/IV) |
-| <a id="req054"></a>REQ054 | Declaration | The items a pre-packed food must show on its pack are set for each market and are not the same in each. The European Union names twelve, including a date mark, storage conditions and a nutrition declaration. The United States names, among others, the identity of the food, its ingredients, the business, the net quantity and the nutrition facts, and requires a date mark only for infant formula. | Regulatory lead | [SRC046](https://www.legislation.gov.uk/eur/2011/1169/chapter/IV/adopted), [SRC071](https://www.law.cornell.edu/cfr/text/21/part-101/subpart-A), [SRC072](https://www.fda.gov/news-events/fda-voices-perspectives-fda-leadership-and-experts/working-food-industry-reduce-confusion-over-date-labels/) |
+| <a id="req054"></a>REQ054 | Declaration | The items a pre-packed food must show on its pack are set for each market and are not the same in each. The European Union names twelve: the name of the food, the list of ingredients, the allergens, the quantity of certain ingredients, the net quantity, a date mark, storage conditions or conditions of use, the name and address of the business, the country of origin where required, instructions for use where the food is hard to use without them, the alcoholic strength of drinks above 1.2%, and a nutrition declaration. The United Kingdom keeps the same regulation in its own law. The United States names, among others, the identity of the food, its ingredients, the business, the net quantity and the nutrition facts, and requires a date mark only for infant formula. | Regulatory lead | [SRC046](https://www.legislation.gov.uk/eur/2011/1169/chapter/IV/adopted), [SRC071](https://www.law.cornell.edu/cfr/text/21/part-101/subpart-A), [SRC072](https://www.fda.gov/news-events/fda-voices-perspectives-fda-leadership-and-experts/working-food-industry-reduce-confusion-over-date-labels/) |
 | <a id="req055"></a>REQ055 | Declaration | The nutrients a nutrition declaration must show, and the quantity they are stated for, differ by market. The European Union and the United Kingdom require energy, fat, saturates, carbohydrate, sugars, protein and salt, per 100 g or 100 ml, and allow others. The United States requires calories, total and saturated fat, trans fat, cholesterol, sodium, total carbohydrate, fibre, total sugars and the sugars put in during making, protein, vitamin D, calcium, iron and potassium, per serving. | Regulatory lead | [SRC069](https://www.legislation.gov.uk/eur/2011/1169/chapter/IV/section/3/data.html), [SRC070](https://www.law.cornell.edu/cfr/text/21/101.9), [SRC005](https://library.regask.com/docs/4-labeling-requirements-49) |
 | <a id="req056"></a>REQ056 | Declaration | A claim that a food is free of a substance may be made only where the food meets the limit the market sets. For gluten the limit is no more than 20 mg/kg of gluten in the European Union, the United Kingdom and the United States. | Regulatory lead | [SRC073](https://www.legislation.gov.uk/eur/2014/828/data.html), [SRC074](https://www.fda.gov/food/allergens/questions-and-answers-gluten-free-food-labeling-final-rule) |
 | <a id="req057"></a>REQ057 | Declaration | In the United States the sugars a food declares as put in are those put in during processing or packaged as such, such as sugar, syrups, honey and juice concentrated beyond its own sugar. Sugars that are naturally in the food, such as milk sugar, are counted in the total sugars only. Some juice concentrate is left out, according to how the finished product uses it. Where a food holds both natural and put-in sugars, the manufacturer keeps records to verify the amount declared. | Regulatory lead | [SRC070](https://www.law.cornell.edu/cfr/text/21/101.9) |
@@ -274,20 +288,20 @@ These are the requirements the business is subject to, and the owner named besid
 
 ## 4 Data Requirements
 
-What the business must keep, the questions it must be able to answer, and the mistakes the design prevents. Each links back to the requirements it serves.
+What the business must keep, the questions it must be able to answer, and the mistakes the design guards against. *When* says whether the answer is needed for today only, for any past date, or both. The rules in the column headed Rule the design keeps are kept by how many of a concept may sit under another (5.5), by the dates kept on a relationship (5.4) and by the rules stated beside a fact in 5.7. Each row links back to the requirements it serves.
 
-| ID | The business must keep | It must be able to answer | When | Mistakes it must prevent | How the design prevents them | Requirements |
+| ID | The business must keep | It must be able to answer | When | Mistakes it must prevent | Rule the design keeps | Requirements |
 |---|---|---|---|---|---|---|
-| <a id="drq001"></a>DRQ001 | Every line of a product's formulation: the product, the ingredient or packaging item, and how much of it is used<br>Which version of the formulation each line belongs to | What goes into this product, and what is inside each of those ingredients? | Today and on any past date | A product that ends up containing itself, however many steps away<br>A formulation put together from lines that belong to two different versions | A product cannot be listed as an ingredient of itself, directly or through other products, because the link between a product and what it is made from cannot loop back on itself.<br>Every line of a formulation carries the one version number it belongs to. | [REQ001](#req001) · [REQ002](#req002) · [REQ003](#req003) · [REQ005](#req005) |
+| <a id="drq001"></a>DRQ001 | Every line of a product's formulation: the product, the ingredient or packaging item, and how much of it is used<br>Which version of the formulation each line belongs to | What goes into this product, and what is inside each of those ingredients? | Today and on any past date | A product that ends up containing itself, however many steps away<br>A formulation put together from lines that belong to two different versions | A product cannot be listed as an ingredient of itself, directly or through other products: the arrangement between a product and what it is made from is not allowed to loop back on itself.<br>Every line of a formulation carries the one version number it belongs to. | [REQ001](#req001) · [REQ002](#req002) · [REQ003](#req003) · [REQ005](#req005) |
 | <a id="drq002"></a>DRQ002 | The same information, read starting from an ingredient | Which products contain this ingredient, by any route? | Today | — | — | [REQ005](#req005) |
 | <a id="drq003"></a>DRQ003 | How much of each ingredient is used, and whether it may go at the end of the list | In what order must this product's ingredients be declared, and which may go at the end? | On any past date | — | — | [REQ004](#req004) |
 | <a id="drq004"></a>DRQ004 | Which alternatives may stand in for an ingredient, the conditions for using each, and what using it changes on the label | Which alternatives are permitted for this ingredient, and what does using one change on the label? | On any past date | An alternative recorded without saying what it changes on the label | Every permitted alternative must state what using it changes on the label. | [REQ006](#req006) |
 | <a id="drq005"></a>DRQ005 | Where an ingredient is bought in already made, who supplies it and what the supplier says is inside it | Which of our products rest on an ingredient whose contents only the supplier can declare? | Today | — | — | [REQ007](#req007) |
-| <a id="drq006"></a>DRQ006 | Each size, format and pack count as its own product, linked to its family, with what makes it differ<br>Each change to a product, whether it made a different product or a new version of the same one<br>For each change, whether it altered what the pack must declare, whether customers were expected to notice, and the reason | Which packs of this product exist, and did this change make a different product?<br>Why was this change treated as a different product, or as the same one? | On any past date | — | — | [REQ008](#req008) · [REQ009](#req009) · [REQ010](#req010) · [REQ035](#req035) · [REQ052](#req052) · [REQ053](#req053) |
+| <a id="drq006"></a>DRQ006 | Each size, format and pack count as its own product, linked to its logical product, with what makes it differ<br>Each change to a product, whether it made a different product or a new version of the same one<br>For each change, whether it altered the ingredient list, an allergen statement or a declared nutrition value beyond the market's tolerance, whether customers were expected to notice, and the reason | Which packs of this product exist, and did this change make a different product?<br>Why was a change to a product treated as a different product, or as the same one? | On any past date | — | — | [REQ008](#req008) · [REQ009](#req009) · [REQ010](#req010) · [REQ035](#req035) · [REQ052](#req052) · [REQ053](#req053) |
 | <a id="drq007"></a>DRQ007 | Every item that a market requires, or a product carries, on the pack for a product in that market, whether the market requires it, the provision it comes from, and what the pack says<br>The business named on the pack as answerable for the product | What does each market require this pack to show, is everything it requires present, and what does each item say? | On any past date | A pack item recorded for a market the product is not sold in | Every pack item belongs to a market the product is sold in. | [REQ012](#req012) · [REQ020](#req020) · [REQ041](#req041) · [REQ042](#req042) · [REQ054](#req054) |
-| <a id="drq008"></a>DRQ008 | Each allergen an ingredient carries, named by the food it comes from and by the market whose list it belongs to | Which allergens must this product declare, and which ingredient brings each one? | Today and on any past date | A product declared free of an allergen one of its ingredients carries | A product's allergens are worked out from everything in its formulation, so an allergen that an ingredient carries cannot be left off. | [REQ013](#req013) |
-| <a id="drq009"></a>DRQ009 | Each nutrition value shown on pack, the amount and unit it is stated for, how it was arrived at, and how far it may vary<br>For a calculated value, the allowance made for the edible part, for weight change in preparation and for nutrient loss<br>For a United States declaration, how much of the sugars were put in, for each product and ingredient | What are this product's nutrition values, how was each arrived at, and how far may each vary?<br>Which nutrients must this market's declaration show?<br>How much of this product's sugars were put in, and which ingredients bring them? | On any past date | A nutrition value shown without saying how it was arrived at | Every nutrition value must say how it was arrived at. | [REQ014](#req014) · [REQ015](#req015) · [REQ016](#req016) · [REQ055](#req055) · [REQ057](#req057) |
-| <a id="drq010"></a>DRQ010 | Each claim made, the market it is made in, the nutrient and condition it rests on, and the product it is compared with where it compares | Which claims does this pack make, and what does each rest on? | On any past date | A claim made without the condition it rests on being stated | Every claim must state the condition it rests on. | [REQ017](#req017) · [REQ018](#req018) · [REQ019](#req019) · [REQ056](#req056) |
+| <a id="drq008"></a>DRQ008 | Each allergen an ingredient carries, named by the food it comes from and by the market whose list it belongs to<br>Each allergen a product declares in a market, and whether it is contained or only may be present | Which allergens does each ingredient of this product carry, and does the product's declaration in each market include them? | Today and on any past date | A product declared free of an allergen one of its ingredients carries | The allergens a product declares are entered for each market. The design lists the allergens each of its ingredients carries, so an allergen that the declaration leaves off can be seen. | [REQ013](#req013) |
+| <a id="drq009"></a>DRQ009 | Each nutrition value shown on pack, the amount and unit it is stated for, the unit the value itself is stated in, how it was arrived at, and how far it may vary<br>For a calculated value, the allowance made for the edible part, for weight change in preparation and for nutrient loss<br>For a United States declaration, how much of the sugars were put in, for each product and ingredient | What are this product's nutrition values, how was each arrived at, and how far may each vary?<br>Which nutrients does the declaration of each market show?<br>How much of this product's sugars were put in, and which ingredients bring them? | On any past date | A nutrition value shown without saying how it was arrived at | Every nutrition value must say how it was arrived at. | [REQ014](#req014) · [REQ015](#req015) · [REQ016](#req016) · [REQ055](#req055) · [REQ057](#req057) |
+| <a id="drq010"></a>DRQ010 | Each claim made, the market it is made in, the nutrient and condition it rests on, and what it is compared with where it compares: a named product, or a range of foods | Which claims does this pack make, and what does each rest on? | On any past date | A claim made without the condition it rests on being stated | Every claim must state the condition it rests on. | [REQ017](#req017) · [REQ018](#req018) · [REQ019](#req019) · [REQ056](#req056) |
 | <a id="drq011"></a>DRQ011 | Each version of what a product or ingredient must be, with its limits | What must this ingredient be, and what did it have to be on a past date? | On any past date | — | — | [REQ022](#req022) |
 | <a id="drq012"></a>DRQ012 | What a supplier's document says about what it supplied, who issued it and when, and for each statement whether the organisation checked it | Which of this ingredient's stated properties did we check, and which did we take on the supplier's word?<br>Which supplier documents about an ingredient are newer than the formulation of a product that uses it? | On any past date | A supplier's statement shown as though the organisation had checked it | Every statement a supplier makes must say whether the organisation checked it. | [REQ023](#req023) · [REQ031](#req031) · [REQ032](#req032) |
 | <a id="drq013"></a>DRQ013 | How long a product, ingredient or part-made good lasts under each storage condition, and which date mark it carries | How long does this last under each storage condition, and which date mark does it carry? | On any past date | — | — | [REQ024](#req024) · [REQ025](#req025) · [REQ026](#req026) |
@@ -297,15 +311,15 @@ What the business must keep, the questions it must be able to answer, and the mi
 | <a id="drq017"></a>DRQ017 | The identifiers a product carries, who issued each, and the period each was in use | Which product is this, whatever identifier the retailer or supplier used? | Today | — | — | [REQ011](#req011) |
 | <a id="drq018"></a>DRQ018 | Where a country of origin is declared, which country and what it rests on | Where does this ingredient or product come from, as declared? | On any past date | — | — | [REQ021](#req021) |
 | <a id="drq019"></a>DRQ019 | Which products are the sizes, formats and pack counts of one logical product<br>Which products are only groupings, never made, bought or sold | Which products are sold as variants of this logical product, and how does each differ? | Today | A product that belongs to two logical products | A product belongs to at most one logical product. | [REQ035](#req035) · [REQ008](#req008) |
-| <a id="drq023"></a>DRQ023 | Each market a product is intended for, named by country or by a wider region, and the dates it is sold there<br>The sales channels a product is sold through in each market, and the dates | Where, and through which channels, is this product sold today? | On any past date | A market named by neither a country nor a region, or by both<br>The same product listed twice in the same market for overlapping dates | Every market names a country or a region, and not both.<br>A product has one listing for each market and period. | [REQ039](#req039) |
-| <a id="drq024"></a>DRQ024 | Which of the fourteen allergens listed for the United Kingdom a product declares | Which allergens must this pack declare in the United Kingdom? | Today | — | — | [REQ040](#req040) |
+| <a id="drq023"></a>DRQ023 | Each market a product is intended for, named by country or by a wider region, and the dates it is sold there<br>The sales channels a product is sold through in each market, and the dates | Where, and through which channels, is this product sold today? | On any past date | A market named by neither a country nor a region, or by both<br>The same product listed twice in the same market for overlapping dates | Each market entry gives a country or a region, exactly one of the two (the rule is stated with the two facts in 5.7).<br>A product has one entry for each market and period. | [REQ039](#req039) |
+| <a id="drq024"></a>DRQ024 | Which of the fourteen allergens listed for the United Kingdom a product declares | Which of the fourteen United Kingdom allergens must this pack declare? | Today | — | — | [REQ040](#req040) |
 | <a id="drq025"></a>DRQ025 | The language each label item is printed in | In which language is each mandatory item printed for each market? | On any past date | A label item with no language stated | Every label item states its language. | [REQ041](#req041) |
-| <a id="drq026"></a>DRQ026 | Which business a pack names as responsible in each market, and from when | Which business does this pack name as responsible in this market? | On any past date | Two businesses named as responsible for the same product in the same market at the same time | A product names one responsible business for each market and period. | [REQ042](#req042) |
+| <a id="drq026"></a>DRQ026 | Which business a pack names as responsible in each market, and from when | Which business does this pack name as responsible in this market? | On any past date | Two businesses named as responsible for the same product in the same market at the same time | The arrangement between a product and its responsible business carries its dates and its country or region, so two businesses named for the same place at the same time can be seen as a conflict. | [REQ042](#req042) |
 | <a id="drq027"></a>DRQ027 | Each picture of a product: which side it shows, where the file is held, its file type and the date from which it is current | Which pictures show this product, and which is the current front view? | On any past date | Two current pictures of the same side of one product | A product has one picture of each side for each period. | [REQ043](#req043) |
 | <a id="drq029"></a>DRQ029 | For each allergen a product declares in a market, whether the product contains it or it may be present<br>How the allergen came to be associated with the product, in plain words | Which allergens does this product contain, and which may it contain, in this market?<br>Why does this product carry this allergen? | Today | The same allergen shown as both contained and possibly present for one product in one market | A product has one entry for each allergen in a market, and each entry has one status. | [REQ045](#req045) |
 | <a id="drq030"></a>DRQ030 | The lowest and highest temperature a product may be kept at under each storage condition | At what temperature must this product be kept? | Today | — | — | [REQ046](#req046) |
 | <a id="drq031"></a>DRQ031 | Each food that causes allergies, held once for all markets<br>For each allergen in a market's list, the food it is, or the group of foods it names | Is the celery declared in one market the same food as the celery declared in another?<br>Which allergens in the markets' lists are this food? | Today | A market allergen that is two foods at once | Each market allergen names one food, and where a market groups several foods it names the group. | [REQ047](#req047) |
-| <a id="drq032"></a>DRQ032 | For each consumer goods product, whether it is a grouping of related sizes and packs or a variant that can be sold | Which of our products are groupings, and which are variants that can be sold? | On any past date | — | — | [REQ035](#req035) · [REQ008](#req008) |
+| <a id="drq032"></a>DRQ032 | For each product that groups variants, or is one, whether it is the grouping or the variant that can be sold | Which of the products that have variants are the groupings, and which are the variants? | On any past date | — | — | [REQ035](#req035) · [REQ008](#req008) |
 | <a id="drq033"></a>DRQ033 | The kind of each claim: nutrition content, comparison, health, reduction of disease risk or absence of a substance<br>For a health claim, the authorisation it relies on and the statements that must accompany it | Which health claims does this pack make, and what authorisation does each rely on? | On any past date | — | — | [REQ048](#req048) · [REQ049](#req049) · [REQ050](#req050) · [REQ051](#req051) · [REQ056](#req056) |
 
 ## 5 Data Model
@@ -314,7 +328,7 @@ What the business must keep, the questions it must be able to answer, and the mi
 
 **The model.** DDA already holds a model for this field, **CPG - Product Definition** (DMM000000005), with nothing yet in it. The design gathers the nine relationships in 5.4 into it, and the fourteen roles in 5.3 are reached through them. Its description reads:
 
-> The CPG - Product Definition model holds what a food and beverage manufacturer needs to define a product, what goes into it, who may supply it and who stands behind it. A Made Product is made from Ingredients, and each Ingredient is itself a product. Product is used across industries, so what only a consumer goods product has, including whether it is a Logical or a Local product, is held in its consumer goods definition. A Logical Product groups the Variants that are its sizes and packs, and is never made, bought or sold itself. An Ingredient may be replaced by another Ingredient, and a Claiming Product is compared with a Comparator when its pack makes a claim against another product. An Ingredient may be sourced from an Authorised Supplier, which is held only as a company. A Certification Holder holds its certification from a Certifying Body. A Labelled Product names a Responsible Business on its pack. A Declaring Document states properties of an Ingredient, and an Issuing Organisation issues the Issued Document. Which labels and claims a change to a recipe reaches and which suppliers may supply an ingredient on a given date are worked out from these arrangements and not kept as facts of their own. The allergens a product declares are kept for each market, and the ingredient that brings each one is worked out from the formulation. Factories and the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong to a separate, proposed CPG Manufacturing and Supply Chain model.
+> The CPG - Product Definition model holds what a food and beverage manufacturer needs to define a product, what goes into it, who may supply it and who stands behind it. A Made Product is made from Ingredients, and each Ingredient is itself a product. Product is used across industries, so what only a consumer goods product has, including whether a product that has variants is a Logical or a Local product, is held in its consumer goods definition. A Logical Product groups the Variants that are its sizes and packs, and is never made, bought or sold itself. An Ingredient may be replaced by another Ingredient, and a Claiming Product is compared with a Comparator when its pack makes a claim against another product. An Ingredient may be sourced from an Authorised Supplier, which is held only as a company. A Certification Holder holds its certification from a Certifying Body. A Labelled Product names a Responsible Business on its pack. A Declaring Document states properties of an Ingredient, and an Issuing Organisation issues the Issued Document. Which products use a given ingredient, which claims are about a given nutrient, and which suppliers may supply an ingredient on a given date are worked out from these arrangements and not kept as facts of their own. The allergens a product declares are kept for each market, and the ingredient that brings each one is worked out from the formulation. Factories and the places inside them down to the shop floor, supplier sites, batches and supply chain detail belong to a separate, proposed CPG Manufacturing and Supply Chain model.
 
 ### 5.1 Diagrams
 
@@ -359,7 +373,7 @@ flowchart LR
 
 #### 5.1.2 Concept Models by Domain
 
-One diagram per area: its main concept and the concepts beneath it. An arrow means the upper concept may have many of the lower one, or none, unless the arrow says otherwise. Only the concepts this design uses are shown.
+One diagram for each area that has four or more concepts: its main concept and the concepts beneath it. An arrow means the upper concept may have many of the lower one, or none, unless the arrow says otherwise. Areas with fewer concepts are described in 5.5.
 
 **Products**
 
@@ -398,58 +412,38 @@ flowchart LR
   SBJ001 -->|"may have one, or none"| SBJ022
 ```
 
-**Documents**
-
-```mermaid
-flowchart LR
-  SBJ016("Document")
-  SBJ017("Document Declarations")
-  SBJ016 --> SBJ017
-```
-
-**Legal Entities**
-
-```mermaid
-flowchart LR
-  SBJ013("Legal Entity")
-  SBJ014("Legal Entity Identifiers")
-  SBJ015("Legal Entity Address")
-  SBJ013 --> SBJ014
-  SBJ013 -->|"may have one, or none"| SBJ015
-```
-
 ### 5.2 Areas
 
 An area is what DDA calls a domain: a group of things the business keeps facts about.
 
 | Area | In DDA | Main concept | What it covers | Roles | Concepts |
 |---|---|---|---|---|---|
-| <a id="dom001"></a>DOM001<br>**Products** | [DMD000000032](https://datadesign.maoperatingsystem.com/models/domains/DMD000000032) | Product | Everything an organisation makes, buys or sells, including ingredients, packaging, sizes and packs. This design uses it for what each product is, what it is made from, what it must be, how long it lasts and what its pack says. The domain has no concepts in DDA yet, so this design adds them. | [8](#53-canonical-roles) | [16](#55-concepts) |
-| <a id="dom003"></a>DOM003<br>**Documents** | [DMD000000016](https://datadesign.maoperatingsystem.com/models/domains/DMD000000016) | Document | Documents that give evidence for business processes. This design uses it for supplier certificates of analysis, change notices, certification documents and specification sheets. | [2](#53-canonical-roles) | [2](#55-concepts) |
-| <a id="dom002"></a>DOM002<br>**Legal Entities** | [DMD000000012](https://datadesign.maoperatingsystem.com/models/domains/DMD000000012) | Legal Entity | Organisations of every kind. This design uses it for suppliers, certifying bodies, the business named on a pack and the organisations that issue supplier documents. | [4](#53-canonical-roles) | [3](#55-concepts) |
+| <a id="dom001"></a>DOM001<br>**Products** | [DMD000000032](https://datadesign.maoperatingsystem.com/models/domains/DMD000000032) | Product | Everything an organisation makes, buys or sells, including ingredients, packaging, sizes and packs. This design uses it for what each product is, what it is made from, what it must be, how long it lasts and what its pack says. The domain has no concepts in DDA yet, so this design adds them. | [8](#53-roles) | [16](#55-concepts) |
+| <a id="dom003"></a>DOM003<br>**Documents** | [DMD000000016](https://datadesign.maoperatingsystem.com/models/domains/DMD000000016) | Document | Documents that give evidence for business processes. This design uses it for supplier certificates of analysis, change notices, certification documents and specification sheets. | [2](#53-roles) | [2](#55-concepts) |
+| <a id="dom002"></a>DOM002<br>**Legal Entities** | [DMD000000012](https://datadesign.maoperatingsystem.com/models/domains/DMD000000012) | Legal Entity | Organisations of every kind. This design uses it for suppliers, certifying bodies, the business named on a pack and the organisations that issue supplier documents. | [4](#53-roles) | [3](#55-concepts) |
 
-### 5.3 Canonical Roles
+### 5.3 Roles
 
 A role describes what something is while it is in a relationship. The same product can play several roles at once, so where a definition says a role is separate from another, the two are different things and one product can be both. Something takes on a role when the relationship behind it starts and stops playing it when the relationship ends, and what it did while it played the role remains on record.
 
 | Area | Role | What it means | Requirements |
 |---|---|---|---|
-| Products | <a id="rol001"></a>ROL001<br>**Made Product** | A product is a Made Product while the organisation makes it. This is how the parts of a finished product are found. It is separate from a Variant, which is only another size or pack of the same product. A product can be both. | [REQ002](#req002) · [REQ003](#req003) |
-| Products | <a id="rol002"></a>ROL002<br>**Ingredient** | A product is an Ingredient while it goes into another product, or may go into one. This is how every product an ingredient ends up in is found, which ingredients may be replaced by which, which outside organisations may supply them, and which documents declare their properties. Packaging that goes into a product counts as an Ingredient here, though it has no place in the declared list of ingredients. It is separate from a Made Product, which is defined by what goes into it. A product can be both. | [REQ002](#req002) · [REQ005](#req005) · [REQ006](#req006) · [REQ007](#req007) · [REQ027](#req027) · [REQ028](#req028) · [REQ031](#req031) · [REQ023](#req023) |
-| Products | <a id="rol003"></a>ROL003<br>**Variant** | A product is a Variant while it belongs to a Logical Product that groups related sizes and packs, such as the 200g pack of a biscuit. It is sold and counted on its own. It is separate from a Made Product, which is defined by what goes into it and not by the group it belongs to. A product can be both. | [REQ008](#req008) |
-| Products | <a id="rol004"></a>ROL004<br>**Logical Product** | A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what its variants share and is never itself made, bought or sold. It is separate from an Ingredient, which is defined by where a product goes and not by what it groups. A product can be both. | [REQ008](#req008) · [REQ035](#req035) |
-| Products | <a id="rol007"></a>ROL007<br>**Claiming Product** | A product is a Claiming Product while it is compared with another product in a claim on its pack, such as lower in sugar than another. It is separate from a Labelled Product, which is defined by naming a responsible business and not by making a comparison. A product can be both. | [REQ018](#req018) |
-| Products | <a id="rol008"></a>ROL008<br>**Comparator** | A product is a Comparator while it is named as the reference in a comparison on another product's pack. It is the product the claim is measured against. Where the claim is measured against a range of foods, such as an average of leading brands, no product is the Comparator and the comparison describes the range. It is separate from an Ingredient, which goes into another product and is not measured against. A product can be both. | [REQ018](#req018) |
-| Legal Entities | <a id="rol010"></a>ROL010<br>**Authorised Supplier** | An organisation is an Authorised Supplier while it may supply a product, for a stated period. It is cleared to supply a particular ingredient or packaging item. It is separate from a Certifying Body, which grants certifications and does not supply anything. An organisation can be both. | [REQ027](#req027) · [REQ028](#req028) |
-| Products | <a id="rol011"></a>ROL011<br>**Certification Holder** | A product is a Certification Holder while it holds a certification from another party. The certification can be revoked. It is separate from a Labelled Product, which is about who is named as answerable on the pack and not about a certification held. A product can be both. | [REQ033](#req033) |
-| Legal Entities | <a id="rol012"></a>ROL012<br>**Certifying Body** | An organisation is a Certifying Body while it grants a certification to another party, for a stated period. It stands behind that certification. It is separate from an Authorised Supplier, which supplies goods and does not grant anything. An organisation can be both. | [REQ033](#req033) |
-| Products | <a id="rol013"></a>ROL013<br>**Labelled Product** | A product is a Labelled Product while it is marketed by another party named on its pack. The pack names who is answerable for it. It is separate from a Certification Holder, which holds a certification and does not name a party. A product can be both. | [REQ012](#req012) |
-| Legal Entities | <a id="rol014"></a>ROL014<br>**Responsible Business** | An organisation is a Responsible Business while the pack names it as answerable for the product: the business the product is marketed under or, where that business is not established in the market, the importer. It is separate from an Authorised Supplier, which supplies an ingredient to a manufacturer and does not answer for a finished pack. An organisation can be both. | [REQ012](#req012) |
-| Documents | <a id="rol016"></a>ROL016<br>**Declaring Document** | A document is a Declaring Document while it declares properties of something else. It is the evidence for what a supplier says it supplied. It is separate from an Issued Document, which is about who produced a document and not about what it states. A document can be both. | [REQ031](#req031) · [REQ023](#req023) |
-| Documents | <a id="rol017"></a>ROL017<br>**Issued Document** | A document is an Issued Document while it is issued by another party. It lets a statement be traced to whoever made it. It is separate from a Declaring Document, which is about what a document states about a product. A document can be both. | [REQ031](#req031) |
-| Legal Entities | <a id="rol018"></a>ROL018<br>**Issuing Organisation** | An organisation is an Issuing Organisation while it issues something to another party. It stands behind the statements in what it issues. It is separate from a Responsible Business, which answers for a finished pack and not for a document. An organisation can be both. | [REQ031](#req031) |
+| Products | <a id="rol001"></a>ROL001<br>**Made Product** | A product is a Made Product while the organisation makes it. This is how the parts of a finished product are found. It is separate from an Ingredient, which is defined by where a product goes and not by what goes into it. | [REQ002](#req002) · [REQ003](#req003) |
+| Products | <a id="rol002"></a>ROL002<br>**Ingredient** | A product is an Ingredient while it goes into another product, or may go into one. This is how every product an ingredient ends up in is found, which ingredients may be replaced by which, which outside organisations may supply them, and which documents declare their properties. Packaging that goes into a product counts as an Ingredient here, though it has no place in the declared list of ingredients. It is separate from a Made Product, which is defined by what goes into it. | [REQ002](#req002) · [REQ005](#req005) · [REQ006](#req006) · [REQ007](#req007) · [REQ027](#req027) · [REQ028](#req028) · [REQ031](#req031) · [REQ023](#req023) |
+| Products | <a id="rol003"></a>ROL003<br>**Variant** | A product is a Variant while it belongs to a Logical Product that groups related sizes and packs, such as the 200g pack of a biscuit. It is sold and counted on its own. It is separate from a Logical Product, which groups variants and is never sold itself. | [REQ008](#req008) |
+| Products | <a id="rol004"></a>ROL004<br>**Logical Product** | A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what its variants share and is never itself made, bought or sold. It is separate from a Variant, which is one of the products a logical product groups and is sold on its own. | [REQ008](#req008) · [REQ035](#req035) |
+| Products | <a id="rol007"></a>ROL007<br>**Claiming Product** | A product is a Claiming Product while it is compared with another product in a claim on its pack, such as lower in sugar than another. It is separate from a Comparator, which is the product the claim is measured against. | [REQ018](#req018) |
+| Products | <a id="rol008"></a>ROL008<br>**Comparator** | A product is a Comparator while it is named as the reference in a comparison on another product's pack. It is the product the claim is measured against. Where the claim is measured against a range of foods, such as an average of leading brands, no product is the Comparator and the claim holds the range as its basis. It is separate from a Claiming Product, which is the product whose pack makes the claim. | [REQ018](#req018) |
+| Legal Entities | <a id="rol010"></a>ROL010<br>**Authorised Supplier** | An organisation is an Authorised Supplier while it may supply a product, for a stated period. It is cleared to supply a particular ingredient or packaging item. | [REQ027](#req027) · [REQ028](#req028) |
+| Products | <a id="rol011"></a>ROL011<br>**Certification Holder** | A product is a Certification Holder while it holds a certification from another party. The certification can be revoked. It is separate from a Certifying Body, which grants a certification and does not hold it. | [REQ033](#req033) |
+| Legal Entities | <a id="rol012"></a>ROL012<br>**Certifying Body** | An organisation is a Certifying Body while it grants a certification to another party, for a stated period. It stands behind that certification. It is separate from a Certification Holder, which holds the certification a Certifying Body grants. | [REQ033](#req033) |
+| Products | <a id="rol013"></a>ROL013<br>**Labelled Product** | A product is a Labelled Product while it is marketed by another party named on its pack. The pack names who is answerable for it. It is separate from a Responsible Business, which is the organisation the pack names and not the product. | [REQ012](#req012) |
+| Legal Entities | <a id="rol014"></a>ROL014<br>**Responsible Business** | An organisation is a Responsible Business while the pack names it as answerable for the product: the business the product is marketed under or, where that business is not established in the market, the importer. It is separate from a Labelled Product, which is the product whose pack names the business. | [REQ012](#req012) |
+| Documents | <a id="rol016"></a>ROL016<br>**Declaring Document** | A document is a Declaring Document while it declares properties of something else. It is the evidence for what a supplier says it supplied. | [REQ031](#req031) · [REQ023](#req023) |
+| Documents | <a id="rol017"></a>ROL017<br>**Issued Document** | A document is an Issued Document while it is issued by another party. It lets a statement be traced to whoever made it. | [REQ031](#req031) |
+| Legal Entities | <a id="rol018"></a>ROL018<br>**Issuing Organisation** | An organisation is an Issuing Organisation while it issues something to another party. It stands behind the statements in what it issues. | [REQ031](#req031) |
 
-### 5.4 Role–Verb–Role Relationships
+### 5.4 Relationships Between Roles
 
 Each relationship reads as two sentences, one in each direction. *How many* says how many on one side can link to the other. *Dates kept* says whether each link records when it starts and stops; those dates belong to the link and are not listed among its attributes in 5.7. The name under each ID is the link's own name, used in 5.6 and 5.7 where a link holds a list or facts.
 
@@ -469,24 +463,24 @@ Each relationship reads as two sentences, one in each direction. *How many* says
 
 Every concept the design uses, whether DDA already has it or the design adds it. The code beneath each name is its DDA name.
 
-| Area | Concept | In DDA | What it is | Sits under | How many | Why it is needed |
+| Area | Concept | In DDA | What it is | Belongs under | How many | Why it is needed |
 |---|---|---|---|---|---|---|
 | Products | <a id="sbj001"></a>SBJ001<br>**Product**<br>Product | New | There is one of these for each product the business sells, for each ingredient or packaging item it buys to make one, and for each logical product that only groups related sizes and packs. Everything else about a product refers back to it: what it is made from, what it must be, how long it lasts and what its pack says are each kept in their own concept. It is not a batch, which is one production run of a product, and it is not the facts that only a consumer goods product has, which the product's consumer goods definition holds. | — | — | [DRQ001](#drq001) · [DRQ002](#drq002) · [DRQ005](#drq005) · [DRQ019](#drq019) |
 | Products | <a id="sbj002"></a>SBJ002<br>**Product Identifiers**<br>ProductIdentifiers | New | There is one of these for each identifier a product is known by, in each scheme, such as a trade item number or the organisation's own material number. You can rely on it to say which identifiers belong to which product and who issued each. It is not the name of the product, which belongs to the product itself, and it is not an identifier of an organisation, which belongs to the legal entity identifiers. | Product | Each product may have many, or none | [DRQ017](#drq017) |
-| Products | <a id="sbj003"></a>SBJ003<br>**Product Formulation Versions**<br>ProductFormulationVersions | New | There is one of these for each version of a product's formulation, with the date it applies from. You can rely on it to say which version of what goes into a product is in force, so that every ingredient line belongs to exactly one version. A recipe that differs from one market to another is not held as a version that applies in one market: the business decides whether each is a different product, and a different product has its own formulation. It is not the ingredient lines themselves, which are the relationship between a product and what it is made from. | Product | Each product may have many, or none | [DRQ001](#drq001) · [DRQ006](#drq006) |
+| Products | <a id="sbj003"></a>SBJ003<br>**Product Formulation Versions**<br>ProductFormulationVersions | New | There is one of these for each version of a product's formulation, with the date it applies from. You can rely on it to say which version of what goes into a product is in force, so that every ingredient line belongs to exactly one version. A recipe that differs from one market to another is not held as a version that applies in one market: each is a different product, with its own formulation. It is not the ingredient lines themselves, which are the relationship between a product and what it is made from. | Product | Each product may have many, or none | [DRQ001](#drq001) · [DRQ006](#drq006) |
 | Products | <a id="sbj004"></a>SBJ004<br>**Product Specifications**<br>ProductSpecifications | New | There is one of these for each limit on one characteristic of a product or ingredient, in each version of its specification. You can rely on it for what a product or ingredient must be on any past date. It is not what a supplier says it delivered, which comes from the supplier's documents, and it is not the testing of a delivery, which belongs to the manufacturing model. | Product | Each product may have many, or none | [DRQ011](#drq011) · [DRQ012](#drq012) |
-| Products | <a id="sbj005"></a>SBJ005<br>**Product Allergens**<br>ProductAllergens | New | There is one of these for each allergen a product declares in a market, either because it contains the allergen or because the allergen may be present. The allergen is a value from the list for that market, so a product sold in two markets has an entry for each. You can rely on it to say which allergens are declared, whether each is contained or only may be present, how each came to be associated with the product, and whether it is known only because a supplier said so; for a product made from other products, the contained allergens come from its formulation. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model. | Product | Each product may have many, or none | [DRQ008](#drq008) · [DRQ029](#drq029) |
+| Products | <a id="sbj005"></a>SBJ005<br>**Product Allergens**<br>ProductAllergens | New | There is one of these for each allergen a product declares in a market, either because it contains the allergen or because the allergen may be present. The allergen is a value from the list for that market, so a product sold in two markets has an entry for each. You can rely on it to say which allergens are declared, whether each is contained or only may be present, how each came to be associated with the product, and whether it is known only because a supplier said so. The entries are made by the business; the allergens each ingredient carries can be listed from the formulation, so an allergen left off can be seen. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model. | Product | Each product may have many, or none | [DRQ008](#drq008) · [DRQ029](#drq029) |
 | Products | <a id="sbj006"></a>SBJ006<br>**Product Nutrition Values**<br>ProductNutritionValues | New | There is one of these for each nutrient value shown on a pack, for each way it was arrived at. It belongs to the product itself, whether the product is playing the part of an ingredient, a variant or a finished product. You can rely on it for the value, how it was arrived at and how far it may vary. It is not the ingredient lines a calculated value rests on, which are the product's formulation, and it is not the claims made from a value, which are kept as claims. | Product | Each product may have many, or none | [DRQ009](#drq009) |
-| Products | <a id="sbj007"></a>SBJ007<br>**Product Label Items**<br>ProductLabelItems | New | There is one of these for each item a pack prints, or must print, in a market, with whether the market requires it, such as the name of the food or the storage instructions. You can rely on it for what the pack actually prints and the language it prints it in, which can differ from what the formulation says it should print, so a pack that is out of step can be seen. It is not the allergen or nutrition facts, which are kept in their own concepts. | Product Markets | Each product market may have many, or none | [DRQ007](#drq007) · [DRQ025](#drq025) |
-| Products | <a id="sbj008"></a>SBJ008<br>**Product Claims**<br>ProductClaims | New | There is one of these for each claim a pack makes in a market. You can rely on it for the kind of claim, the wording, the nutrient it is about where it is about one, the condition it rests on, and the authorisation it relies on where one is needed. It is not the nutrition values a condition rests on, which are kept as nutrition values, and the product a claim compares with is named through the comparison relationship. | Product Markets | Each product market may have many, or none | [DRQ010](#drq010) · [DRQ033](#drq033) |
+| Products | <a id="sbj007"></a>SBJ007<br>**Product Label Items**<br>ProductLabelItems | New | There is one of these for each item a pack prints, or must print, in a market, with whether the market requires it, such as the name of the food or the storage instructions. You can rely on it for what the pack prints and the language it prints it in, kept as text apart from the facts it repeats, such as the allergens or the nutrition values, so that a pack that disagrees with those facts can be seen. It is not the allergen or nutrition facts themselves, which are kept in their own concepts. | Product Markets | Each product market may have many, or none | [DRQ007](#drq007) · [DRQ025](#drq025) |
+| Products | <a id="sbj008"></a>SBJ008<br>**Product Claims**<br>ProductClaims | New | There is one of these for each claim a pack makes in a market. You can rely on it for the kind of claim, the wording, the nutrient it is about where it is about one, the condition it rests on, what a comparison is made against, and the authorisation it relies on where one is needed. It is not the nutrition values a condition rests on, which are kept as nutrition values, and the product a claim compares with is named through the comparison relationship. | Product Markets | Each product market may have many, or none | [DRQ010](#drq010) · [DRQ033](#drq033) |
 | Products | <a id="sbj009"></a>SBJ009<br>**Product Shelf Lives**<br>ProductShelfLives | New | There is one of these for each storage condition under which a product, ingredient or part-made good has a stated shelf life. You can rely on it for how long the item lasts under that storage, which date mark it carries, and the lowest and highest temperature it may be kept at. It is not the date on a particular batch, which is a manufacturing matter. | Product | Each product may have many, or none | [DRQ013](#drq013) · [DRQ030](#drq030) |
 | Products | <a id="sbj010"></a>SBJ010<br>**Product Origins**<br>ProductOrigins | New | There is one of these for each country of origin declared for a product or ingredient. You can rely on it for which country is declared and what the statement rests on. It is not the wording printed on the pack, which is a label item, and it is not who supplies the ingredient, which comes from its authorised suppliers. | Product | Each product may have many, or none | [DRQ018](#drq018) |
 | Products | <a id="sbj011"></a>SBJ011<br>**Product Fraud Assessments**<br>ProductFraudAssessments | New | There is one of these for each assessment of an ingredient's exposure to tampering or substitution. You can rely on it for how likely the ingredient is judged to be swapped for something cheaper, what that rested on, and what extra checks it calls for. It is not the checks made on a delivery, which are a manufacturing matter. | Product | Each product may have many, or none | [DRQ015](#drq015) |
-| Products | <a id="sbj012"></a>SBJ012<br>**Product Identity Changes**<br>ProductIdentityChanges | New | There is one of these for each change made to a product that affects what it is. You can rely on it to say whether the change made a different product or only a new formulation version of the same one, which of the two tests for a recipe change it met, and why. It is not the new formulation version itself, which is kept with the formulation, and a different product is a product of its own. | Product | Each product may have many, or none | [DRQ006](#drq006) |
+| Products | <a id="sbj012"></a>SBJ012<br>**Product Identity Changes**<br>ProductIdentityChanges | New | There is one of these for each change made to a product that affects what it is. You can rely on it to say whether the change made a different product or only a new formulation version of the same one, which of the two tests for a recipe change it met, and why. It is not the new formulation version itself, which is kept with the formulation, and a different product that results is a product of its own. A change is recorded against the product as it was before the change. | Product | Each product may have many, or none | [DRQ006](#drq006) |
 | Products | <a id="sbj019"></a>SBJ019<br>**Product Markets**<br>ProductMarkets | New | There is one of these for each market, a country or a wider region, in which a product is intended to be sold during a stated period. You can rely on it for where the product is sold and from when to when, and the pack items and claims it carries in that market belong to it. It is not the way the product is sold there, which is the sales channel, and it is not the rules of the market, which are applied through the label items and claims. | Product | Each product may have many, or none | [DRQ023](#drq023) |
 | Products | <a id="sbj020"></a>SBJ020<br>**Product Channels**<br>ProductChannels | New | There is one of these for each sales channel, such as grocery, food service or online, through which a product is sold in a market during a stated period. You can rely on it for how the product reaches buyers in that market. It is not a named customer, and it is not a price. | Product Markets | Each product market may have many, or none | [DRQ023](#drq023) |
-| Products | <a id="sbj021"></a>SBJ021<br>**Product Images**<br>ProductImages | New | There is one of these for each picture of a product taken from one side, for each period in which it is the current picture. You can rely on it for which side it shows and where the file is held. It is not the artwork printed on the pack, which is kept as label items, and it is not a document that gives evidence, which is a document. | Product | Each product may have many, or none | [DRQ027](#drq027) |
-| Products | <a id="sbj022"></a>SBJ022<br>**Product CPG Definition**<br>ProductCPGDefinition | New | There is one of these for each product that the consumer goods business makes, buys or sells; a product of another industry has none. You can rely on it for the facts only a consumer goods product has: whether it is a Logical or a Local product, the name the law requires on its pack, and how much its pack contains. It is not the product's own name and identity, which every industry shares, and it is not what the product is made from, its allergens or its labels, which are kept separately. | Product | Each product may have one, or none | [DRQ032](#drq032) · [DRQ019](#drq019) · [DRQ007](#drq007) |
+| Products | <a id="sbj021"></a>SBJ021<br>**Product Images**<br>ProductImages | New | There is one of these for each picture of a product taken from one side, for each period in which it is the current picture. You can rely on it for which side it shows and where the file is held. It is not the wording printed on the pack, which is kept as label items, and it is not a document that gives evidence, which is a document. | Product | Each product may have many, or none | [DRQ027](#drq027) |
+| Products | <a id="sbj022"></a>SBJ022<br>**Product CPG Definition**<br>ProductCPGDefinition | New | There is one of these for each product that has a consumer goods fact to record, such as the name the law requires on its pack and how much its pack contains; a product of another industry has none. You can rely on it for those facts and for whether the product is a Logical or a Local product, which is recorded only for a product that groups variants or is one. It is not the product's own name and identity, which every industry shares, and it is not what the product is made from, its allergens or its labels, which are kept separately. | Product | Each product may have one, or none | [DRQ032](#drq032) · [DRQ019](#drq019) · [DRQ007](#drq007) |
 | Documents | <a id="sbj016"></a>SBJ016<br>**Document**<br>Document | [DMC000000142](https://datadesign.maoperatingsystem.com/models/concepts/DMC000000142) | One document. This design uses it for supplier certificates of analysis, change notices, certification documents and specification sheets. | — | — | [DRQ012](#drq012) |
 | Documents | <a id="sbj017"></a>SBJ017<br>**Document Declarations**<br>DocumentDeclarations | New | There is one of these for each property a document states about a product or ingredient. You can rely on it for what the document says, one property at a time, and for whether the organisation checked that statement or took it on the supplier's word. It is not who issued the document or which product it is about, which come from the document's relationships. | Document | Each document may have many, or none | [DRQ012](#drq012) |
 | Legal Entities | <a id="sbj013"></a>SBJ013<br>**Legal Entity**<br>LegalEntity | [DMC000000106](https://datadesign.maoperatingsystem.com/models/concepts/DMC000000106) | One organisation of any kind. This design uses it for suppliers, certifying bodies, the business named on a pack and the organisations that issue supplier documents. | — | — | [DRQ014](#drq014) · [DRQ017](#drq017) · [DRQ007](#drq007) |
@@ -514,7 +508,7 @@ The kinds of document that state facts about a product or an ingredient: a certi
 
 #### Kinds of claim
 
-The five kinds of claim a pack can make, which decide the conditions it must meet: a claim about what the food contains, a claim that compares it with other foods, a claim of a relationship to health, a claim of a lower risk of disease, and a claim that the food is free of a substance. The names differ between markets: the European Union and the United Kingdom call the second and third kinds a health claim and a reduction of disease risk claim, and the United States calls them a structure/function claim and a health claim. You can rely on it to say which kind a claim is. It is not the nutrient a claim is about or the authorisation it relies on, which the claim holds separately.
+The five kinds of claim a pack can make, which decide the conditions it must meet: a claim about what the food contains, a claim that compares it with other foods, a claim of a relationship to health, a claim of a lower risk of disease, and a claim that the food is free of a substance. The names differ between markets: the European Union and the United Kingdom call the third and fourth kinds a health claim and a reduction of disease risk claim, and the United States calls them a structure/function claim and a health claim. You can rely on it to say which kind a claim is. It is not the nutrient a claim is about or the authorisation it relies on, which the claim holds separately.
 
 | List | In DDA | Used for |
 |---|---|---|
@@ -559,7 +553,7 @@ The foods that cause allergies, held once for all markets, with a group above th
 
 #### Allergens by market
 
-The food allergens a product must declare, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for the United Kingdom, Northern Ireland included, which is the country code of the United Kingdom, so the same food appears once for each market. Each value is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The United States list has nine allergens, the European Union list fourteen and the United Kingdom list fourteen.
+The food allergens a product must declare, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for the United Kingdom, Northern Ireland included, so the same food appears once for each market. Each value is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The United States list has nine allergens, the European Union list fourteen and the United Kingdom list fourteen.
 
 | List | In DDA | Used for |
 |---|---|---|
@@ -607,7 +601,7 @@ The food allergens a product must declare, listed for each market that requires 
 
 #### Whether an allergen is contained or may be present
 
-Whether a product contains an allergen or only may be present through cross-contact. You can rely on it to separate an allergen the food is made with from an allergen that could be present without being an ingredient. It is not the reason, which is the explanation held with the allergen.
+Whether a product contains an allergen, because the allergen is in what the product is made from, or only may be present through cross-contact. You can rely on it to separate an allergen the food is made with from an allergen that could be present without being an ingredient. It is not the reason, which is the explanation held with the allergen.
 
 | List | In DDA | Used for |
 |---|---|---|
@@ -615,12 +609,12 @@ Whether a product contains an allergen or only may be present through cross-cont
 
 | Value | Meaning |
 |---|---|
-| **Contains**<br>CONTAINS | The allergen is in the product by design: it comes from an ingredient, and is declared by the food it comes from. |
+| **Contains**<br>CONTAINS | The allergen is in the product by design, as an ingredient or in an ingredient, and is declared by the food it comes from. |
 | **May contain**<br>MAY-CONTAIN | The allergen is not an ingredient but could be present through cross-contact that cannot be avoided. The explanation held with it says how. |
 
 #### Label items
 
-The items that a pre-packed food label must show, such as the name of the food, its ingredients, allergens, net quantity, date mark and the business responsible for it.
+The items that a pre-packed food label must show, taken from the twelve the European Union names, from the items the United States names, and the batch number. The list is open: an item is put on it when a market requires it or the business shows it on pack.
 
 | List | In DDA | Used for |
 |---|---|---|
@@ -638,7 +632,9 @@ The items that a pre-packed food label must show, such as the name of the food, 
 | **Responsible business**<br>OPERATOR | The business answerable for the food, and its address. |
 | **Country of origin**<br>ORIGIN | Where the food, or its main ingredient, comes from, where the market requires it. |
 | **Nutrition declaration**<br>NUTRITION | Energy and the main nutrients, in the form each market sets. |
-| **Batch number**<br>BATCH | The batch or lot the food was made in, which some markets require. |
+| **Batch number**<br>BATCH | The batch or lot the food was made in. It is not one of the twelve the European Union names; it is kept because the business shows it on pack or a market's separate rules require it. |
+| **Instructions for use**<br>INSTRUCTIONS | How to use the food, which the European Union requires where it would be hard to use properly without them. |
+| **Alcoholic strength**<br>ALCOHOL | The alcohol content of a drink above 1.2% alcohol by volume, which the European Union requires. |
 
 #### How a nutrition value was arrived at
 
@@ -696,11 +692,11 @@ The two kinds of date mark a food can carry: use-by for foods that could soon be
 
 #### Ways variants differ
 
-The ways the members of a family of products can differ from one another: in size, in the kind of pack, or in how many units the pack holds.
+What can differ between the variants of one logical product: their size, the kind of pack, or how many units the pack holds.
 
 | List | In DDA | Used for |
 |---|---|---|
-| <a id="lkp007"></a>LKP007 ProductVariantsAxisTypes | New | Product Variants |
+| <a id="lkp007"></a>LKP007 ProductVariantsDifferenceTypes | New | Product Variants |
 
 | Value | Meaning |
 |---|---|
@@ -771,7 +767,7 @@ The values are kept in DDA and are not repeated here.
 
 #### Sales channels
 
-The kinds of trade a food product is sold through, taken from the published trade channel list and limited to those a food business sells through. Every sales channel must name one.
+The kinds of trade a food product is sold through, taken from the published trade channel list and limited to those a food business sells through. Each sales channel names one of these.
 
 | List | In DDA | Used for |
 |---|---|---|
@@ -842,17 +838,17 @@ Values this design contributes to the existing list:
 
 ### 5.7 Attributes
 
-Every fact the design keeps about each concept, and about the links between records where a link carries facts of its own. Each fact is kept in one place only. *Required* says whether the fact must always be given. A fact with a list of values takes one of that list's values, shown in 5.6.
+Every fact the design keeps about each concept, and about the links between records where a link carries facts of its own. A fact is kept once as a fact. What the pack prints is kept separately as label text, so that a pack that disagrees with the fact can be seen. *Required* says whether the fact must always be given. A fact with a list of values takes one of that list's values, shown in 5.6.
 
 #### Product (SBJ001)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr017"></a>ATR017<br>**Name**<br>ProductName | The name the product is known by inside the organisation. | Text | Yes | [DRQ001](#drq001) |
 
 #### Product Identifiers (SBJ002)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr021"></a>ATR021<br>**Type**<br>ProductIdentifiersType | The kind of identifier: a trade item number, an internal material number or a supplier's part number. | One of: Identifier types | Yes | [DRQ017](#drq017) |
 | <a id="atr022"></a>ATR022<br>**Value**<br>ProductIdentifiersValue | The identifier itself, exactly as issued. | Text | Yes | [DRQ017](#drq017) |
@@ -863,14 +859,14 @@ Every fact the design keeps about each concept, and about the links between reco
 
 #### Product Formulation Versions (SBJ003)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr027"></a>ATR027<br>**Version**<br>ProductFormulationVersionsVersion | Which version of the formulation this is, as the organisation numbers its versions. | Text | Yes | [DRQ001](#drq001) · [DRQ006](#drq006) |
 | <a id="atr028"></a>ATR028<br>**Effective From**<br>ProductFormulationVersionsEffectiveFrom | The date from which this version of the formulation applies. | Date | Yes | [DRQ001](#drq001) · [DRQ006](#drq006) |
 
 #### Product Specifications (SBJ004)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr030"></a>ATR030<br>**Version**<br>ProductSpecificationsVersion | Which version of the specification this is. | Text | Yes | [DRQ011](#drq011) |
 | <a id="atr031"></a>ATR031<br>**Characteristic**<br>ProductSpecificationsCharacteristic | The property being specified, such as moisture, fat content or origin. | Text | Yes | [DRQ011](#drq011) |
@@ -879,17 +875,17 @@ Every fact the design keeps about each concept, and about the links between reco
 
 #### Product Allergens (SBJ005)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr034"></a>ATR034<br>**Type**<br>ProductAllergensType | The allergen the product declares for a market, named by the food it comes from. The value says which market's list it belongs to. | One of: Allergens by market | Yes | [DRQ008](#drq008) |
-| <a id="atr035"></a>ATR035<br>**Is From Ingredient**<br>ProductAllergensIsFromIngredient | Whether the allergen comes into the product through an ingredient rather than being put in directly, worked out from the formulation. It is worked out from the facts it names and is never typed in. | Yes or no | Yes | [DRQ008](#drq008) |
+| <a id="atr035"></a>ATR035<br>**Is From Ingredient**<br>ProductAllergensIsFromIngredient | Whether the allergen is carried into the product by one of its ingredients, worked out from the allergens its ingredients carry. For example, a biscuit declares wheat and milk and its flour carries wheat, so wheat is from an ingredient and milk, which no ingredient carries, is not, and can be checked. It is worked out from the facts it names and is never typed in. | Yes or no | Yes | [DRQ008](#drq008) |
 | <a id="atr036"></a>ATR036<br>**Is Supplier Declared**<br>ProductAllergensIsSupplierDeclared | Whether the allergen is known only because a supplier declared it, rather than worked out from what the organisation holds. | Yes or no | Yes | [DRQ008](#drq008) · [DRQ005](#drq005) |
 | <a id="atr093"></a>ATR093<br>**Presence**<br>ProductAllergensPresence | Whether the product contains the allergen or it may be present through cross-contact that cannot be avoided. | One of: Whether an allergen is contained or may be present | Yes | [DRQ029](#drq029) |
 | <a id="atr094"></a>ATR094<br>**Explanation**<br>ProductAllergensExplanation | How the allergen came to be associated with the product, in plain words: for example, that it comes from the lecithin in the coating, or that a production line is shared with a nut product. | Text | No | [DRQ029](#drq029) |
 
 #### Product Nutrition Values (SBJ006)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr037"></a>ATR037<br>**Nutrient Type**<br>ProductNutritionValuesNutrientType | The nutrient or energy value being declared. | One of: Nutrients | Yes | [DRQ009](#drq009) |
 | <a id="atr038"></a>ATR038<br>**Value**<br>ProductNutritionValuesValue | The declared value, for the amount and unit stated beside it, in the unit for that nutrient. | Number | Yes | [DRQ009](#drq009) · [DRQ010](#drq010) |
@@ -901,30 +897,32 @@ Every fact the design keeps about each concept, and about the links between reco
 | <a id="atr044"></a>ATR044<br>**Is As Prepared**<br>ProductNutritionValuesIsAsPrepared | Whether the value is for the food as prepared according to its instructions, rather than as sold. | Yes or no | Yes | [DRQ009](#drq009) |
 | <a id="atr103"></a>ATR103<br>**Reference Amount**<br>ProductNutritionValuesReferenceAmount | The amount of food the value is stated for, such as 100 or 55. | Number | Yes | [DRQ009](#drq009) |
 | <a id="atr104"></a>ATR104<br>**Reference Unit**<br>ProductNutritionValuesReferenceUnit | The unit the reference amount is measured in, such as grams or millilitres. | One of: Units of measure | Yes | [DRQ009](#drq009) |
+| <a id="atr108"></a>ATR108<br>**Value Unit**<br>ProductNutritionValuesValueUnit | The unit the declared value itself is stated in, such as kilojoules, kilocalories, grams, milligrams or micrograms, according to the nutrient and the market. | Text | Yes | [DRQ009](#drq009) |
 
 #### Product Label Items (SBJ007)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr045"></a>ATR045<br>**Type**<br>ProductLabelItemsType | Which required label item this is. | One of: Label items | Yes | [DRQ007](#drq007) |
 | <a id="atr047"></a>ATR047<br>**Text**<br>ProductLabelItemsText | What the pack prints for this item, exactly as printed. It is empty where the market requires the item and the pack does not yet print it. | Long text | No | [DRQ007](#drq007) |
 | <a id="atr090"></a>ATR090<br>**Language**<br>ProductLabelItemsLanguage | The language the item is printed in. | One of: Languages | Yes | [DRQ025](#drq025) |
-| <a id="atr105"></a>ATR105<br>**Required**<br>ProductLabelItemsRequired | Whether the market requires this item on the pack of this product, as the person responsible reads the market's published rules. | Yes or no | Yes | [DRQ007](#drq007) |
+| <a id="atr105"></a>ATR105<br>**Required**<br>ProductLabelItemsRequired | Whether the market requires this item on the pack of this product, as the regulatory lead reads the market's published rules. | Yes or no | Yes | [DRQ007](#drq007) |
 | <a id="atr106"></a>ATR106<br>**Provision**<br>ProductLabelItemsProvision | The article or section of the market's law that requires the item, where it is required. | Text | No | [DRQ007](#drq007) |
 
 #### Product Claims (SBJ008)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr048"></a>ATR048<br>**Type**<br>ProductClaimsType | What kind of claim this is: a content claim, a comparison, a health claim, a reduction of disease risk claim or an absence claim. | One of: Kinds of claim | Yes | [DRQ010](#drq010) · [DRQ033](#drq033) |
 | <a id="atr050"></a>ATR050<br>**Wording**<br>ProductClaimsWording | The claim as it appears on the pack, word for word. | Text | Yes | [DRQ010](#drq010) |
 | <a id="atr051"></a>ATR051<br>**Condition**<br>ProductClaimsCondition | The condition the claim rests on and the figure it requires, such as at least a set share of the daily intake in a serving, or, for a health claim, its conditions of use and the statements that must accompany it. | Long text | Yes | [DRQ010](#drq010) · [DRQ033](#drq033) |
 | <a id="atr097"></a>ATR097<br>**Nutrient Type**<br>ProductClaimsNutrientType | The nutrient the claim is about, where it is about one, such as sugars for a claim of reduced sugar. It lets the claims that a change to a nutrient reaches be found. | One of: Nutrients | No | [DRQ010](#drq010) · [DRQ009](#drq009) |
 | <a id="atr099"></a>ATR099<br>**Authorisation**<br>ProductClaimsAuthorisation | The authorisation the claim relies on where one is needed: its entry on the register of authorised claims, the regulation under which FDA authorises it, or the notice given to FDA. | Text | No | [DRQ033](#drq033) |
+| <a id="atr107"></a>ATR107<br>**Comparison Basis**<br>ProductClaimsComparisonBasis | What a comparison claim is measured against: the named product, or the range of foods taken into account, such as the average of leading brands, and the category of foods the comparison is made within. | Text | No | [DRQ010](#drq010) |
 
 #### Product Shelf Lives (SBJ009)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr053"></a>ATR053<br>**Days**<br>ProductShelfLivesDays | How many days the product, ingredient or part-made good lasts under the stated storage condition. | Whole number | Yes | [DRQ013](#drq013) |
 | <a id="atr054"></a>ATR054<br>**Storage Condition**<br>ProductShelfLivesStorageCondition | The storage the figure assumes, such as chilled or ambient, and whether the pack is open. | Text | Yes | [DRQ013](#drq013) |
@@ -934,14 +932,14 @@ Every fact the design keeps about each concept, and about the links between reco
 
 #### Product Origins (SBJ010)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr056"></a>ATR056<br>**Country**<br>ProductOriginsCountry | The country the product or ingredient is declared to come from. | One of: Country codes | Yes | [DRQ018](#drq018) |
 | <a id="atr057"></a>ATR057<br>**Basis**<br>ProductOriginsBasis | What the origin statement rests on, such as a supplier's declaration or an audit. | Text | No | [DRQ018](#drq018) |
 
 #### Product Fraud Assessments (SBJ011)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr058"></a>ATR058<br>**Assessed On**<br>ProductFraudAssessmentsAssessedOn | The date the ingredient was assessed for fraud risk. | Date | Yes | [DRQ015](#drq015) |
 | <a id="atr059"></a>ATR059<br>**Outcome**<br>ProductFraudAssessmentsOutcome | What the assessment found: how likely the ingredient is to be tampered with or swapped. | Long text | Yes | [DRQ015](#drq015) |
@@ -950,17 +948,17 @@ Every fact the design keeps about each concept, and about the links between reco
 
 #### Product Identity Changes (SBJ012)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr062"></a>ATR062<br>**Made On**<br>ProductIdentityChangesMadeOn | The date the change was made to the product. | Date | Yes | [DRQ006](#drq006) |
-| <a id="atr063"></a>ATR063<br>**Made New Product**<br>ProductIdentityChangesMadeNewProduct | Whether the change made a different product, rather than a new version of what goes into the same one. A recipe change makes a different product only when it altered what the pack must declare and customers were expected to notice; a change of net content, size, pack count or certification mark always does. | Yes or no | Yes | [DRQ006](#drq006) |
+| <a id="atr063"></a>ATR063<br>**Made New Product**<br>ProductIdentityChangesMadeNewProduct | Whether the change made a different product, rather than a new version of what goes into the same one. A recipe change makes a different product only when it altered the list of ingredients, an allergen statement or a declared nutrition value beyond the market's tolerance and customers were expected to notice; a change of net content, size, pack count or a certification mark that matters to the buyer always does. | Yes or no | Yes | [DRQ006](#drq006) |
 | <a id="atr064"></a>ATR064<br>**Reason**<br>ProductIdentityChangesReason | What the change was and which rule decided that it made a different product or did not. | Long text | Yes | [DRQ006](#drq006) |
-| <a id="atr100"></a>ATR100<br>**Altered Declared Information**<br>ProductIdentityChangesAlteredDeclaredInformation | Whether the change altered what the law requires the pack to declare, such as the ingredients, the allergens or the nutrition. It is the first of the two tests for a recipe change and is not the decision itself, which is recorded separately. | Yes or no | Yes | [DRQ006](#drq006) |
+| <a id="atr100"></a>ATR100<br>**Altered Declared Information**<br>ProductIdentityChangesAlteredDeclaredInformation | Whether the change altered something the pack must show: the list of ingredients, an allergen statement or a declared nutrition value by more than the market's tolerance allows. It is the first of the two tests for a recipe change and is not the decision itself, which is recorded separately. | Yes or no | Yes | [DRQ006](#drq006) |
 | <a id="atr101"></a>ATR101<br>**Customers Expected To Notice**<br>ProductIdentityChangesCustomersExpectedToNotice | Whether the business expected its customers or shoppers to tell the difference after the change. It is the second of the two tests for a recipe change, and the business decides it. | Yes or no | Yes | [DRQ006](#drq006) |
 
 #### Document (SBJ016)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr065"></a>ATR065<br>**Name**<br>DocumentName | The name or reference the document is known by. | Text | Yes | [DRQ012](#drq012) |
 | <a id="atr066"></a>ATR066<br>**Type**<br>DocumentType | What kind of document it is: a certificate of analysis, a change notice, a certification document or a specification sheet. | One of: Kinds of document | Yes | [DRQ012](#drq012) |
@@ -968,7 +966,7 @@ Every fact the design keeps about each concept, and about the links between reco
 
 #### Document Declarations (SBJ017)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr068"></a>ATR068<br>**Property**<br>DocumentDeclarationsProperty | The property the document states, such as an allergen content or a moisture level. | Text | Yes | [DRQ012](#drq012) |
 | <a id="atr069"></a>ATR069<br>**Value**<br>DocumentDeclarationsValue | The value the document states for that property, exactly as stated, with its unit. | Text | Yes | [DRQ012](#drq012) |
@@ -976,16 +974,16 @@ Every fact the design keeps about each concept, and about the links between reco
 
 #### Product Markets (SBJ019)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
-| <a id="atr079"></a>ATR079<br>**Region**<br>ProductMarketsRegion | The region of the world the product is intended to be sold in, when the market is a region and not a single country. | One of: Wider markets | No | [DRQ023](#drq023) |
-| <a id="atr080"></a>ATR080<br>**Nation**<br>ProductMarketsNation | The country the product is intended to be sold in, when the market is a single country. | One of: Country codes | No | [DRQ023](#drq023) |
+| <a id="atr079"></a>ATR079<br>**Region**<br>ProductMarketsRegion | The region of the world the product is intended to be sold in, when the market is a region and not a single country. Exactly one of the region and the country is given. | One of: Wider markets | No | [DRQ023](#drq023) |
+| <a id="atr080"></a>ATR080<br>**Nation**<br>ProductMarketsNation | The country the product is intended to be sold in, when the market is a single country. Exactly one of the country and the region is given. | One of: Country codes | No | [DRQ023](#drq023) |
 | <a id="atr081"></a>ATR081<br>**Sold From**<br>ProductMarketsSoldFrom | The first day the product is on sale in the market, from which its pack items and claims for that market apply. | Date | Yes | [DRQ023](#drq023) |
 | <a id="atr082"></a>ATR082<br>**Sold Until**<br>ProductMarketsSoldUntil | The last day the product is sold in the market, after which nothing is sold there. | Date | No | [DRQ023](#drq023) |
 
 #### Product Channels (SBJ020)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr083"></a>ATR083<br>**Type**<br>ProductChannelsType | The kind of trade the product is sold through: grocery, food service, online and so on. | One of: Sales channels | Yes | [DRQ023](#drq023) |
 | <a id="atr084"></a>ATR084<br>**Sold From**<br>ProductChannelsSoldFrom | The day the channel opens for the product in the market, so that buying through it can begin. | Date | Yes | [DRQ023](#drq023) |
@@ -993,7 +991,7 @@ Every fact the design keeps about each concept, and about the links between reco
 
 #### Product Images (SBJ021)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr086"></a>ATR086<br>**Side**<br>ProductImagesSide | The side of the product the picture shows. | One of: Sides of a product picture | Yes | [DRQ027](#drq027) |
 | <a id="atr087"></a>ATR087<br>**File Reference**<br>ProductImagesFileReference | Where the picture file is held. | Text | Yes | [DRQ027](#drq027) |
@@ -1002,68 +1000,67 @@ Every fact the design keeps about each concept, and about the links between reco
 
 #### Product CPG Definition (SBJ022)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr018"></a>ATR018<br>**Legal Name**<br>ProductCPGDefinitionLegalName | The name the food must be given by law on the pack, where it differs from the name it is sold under. | Text | No | [DRQ007](#drq007) |
 | <a id="atr019"></a>ATR019<br>**Net Quantity**<br>ProductCPGDefinitionNetQuantity | How much food the pack contains, as declared on the pack, in the unit stated with it. | Number | No | [DRQ006](#drq006) · [DRQ007](#drq007) |
 | <a id="atr020"></a>ATR020<br>**Unit Of Measure**<br>ProductCPGDefinitionUnitOfMeasure | The unit the declared net quantity is measured in. | One of: Units of measure | No | [DRQ006](#drq006) · [DRQ007](#drq007) |
-| <a id="atr098"></a>ATR098<br>**CPG Product Type**<br>ProductCPGDefinitionCPGProductType | Whether the product is a Logical product, a grouping of related sizes and packs that is never sold, or a Local product, a variant of a logical product that can be sold, chosen from a list. A product with no variants is simply a product and has neither, and that a product is an ingredient is identified from the formulations it appears in. | One of: Kinds of consumer goods product | No | [DRQ032](#drq032) · [DRQ019](#drq019) |
+| <a id="atr098"></a>ATR098<br>**CPG Product Type**<br>ProductCPGDefinitionCPGProductType | Whether the product is a Logical product, a grouping of related sizes and packs that is never sold, or a Local product, a variant of a logical product that can be sold, chosen from a list. It is recorded only for a product that groups variants or is one; a product with no variants is simply a product and has no kind. | One of: Kinds of consumer goods product | No | [DRQ032](#drq032) · [DRQ019](#drq019) |
 
-#### Product Composition (the link) (REL001)
+#### Product Composition (relationship) (REL001)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr001"></a>ATR001<br>**Quantity Used**<br>ProductCompositionQuantityUsed | How much of the ingredient or packaging item is used to make one of the product, in the unit given beside it, as measured at the time of use. | Number | Yes | [DRQ001](#drq001) · [DRQ003](#drq003) · [DRQ009](#drq009) |
 | <a id="atr002"></a>ATR002<br>**Unit Of Measure**<br>ProductCompositionUnitOfMeasure | The unit the quantity used is measured in. | One of: Units of measure | Yes | [DRQ001](#drq001) |
-| <a id="atr003"></a>ATR003<br>**Formulation Version**<br>ProductCompositionFormulationVersion | The version of the formulation this line belongs to. | Text | Yes | [DRQ001](#drq001) |
+| <a id="atr003"></a>ATR003<br>**Formulation Version**<br>ProductCompositionFormulationVersion | The version of the formulation this line belongs to, as kept on the product's formulation versions. | Text | Yes | [DRQ001](#drq001) |
 | <a id="atr004"></a>ATR004<br>**Declaration Order**<br>ProductCompositionDeclarationOrder | Where a food ingredient falls in the declared list for the product, heaviest first. A packaging item has no place in the list. It is worked out from the quantities used where they are weights, and stated by the organisation where they are not. | Whole number | No | [DRQ003](#drq003) |
 | <a id="atr005"></a>ATR005<br>**May Be Listed Last**<br>ProductCompositionMayBeListedLast | Whether the ingredient may be listed at the end of the ingredient list, because it is under two per cent or a spice mix where none stands out. | Yes or no | No | [DRQ003](#drq003) |
 
-#### Product Variants (the link) (REL002)
+#### Product Variants (relationship) (REL002)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
-| <a id="atr015"></a>ATR015<br>**Axis Type**<br>ProductVariantsAxisType | The way the variant differs from the rest of its family: size, format or pack count. | One of: Ways variants differ | Yes | [DRQ006](#drq006) |
-| <a id="atr016"></a>ATR016<br>**Axis Value**<br>ProductVariantsAxisValue | The value on that dimension for this variant, such as 200 grams or a pack of six. | Text | Yes | [DRQ006](#drq006) |
+| <a id="atr015"></a>ATR015<br>**Difference Type**<br>ProductVariantsDifferenceType | What makes the variant differ from the other variants of its logical product: its size, its format or its pack count. | One of: Ways variants differ | Yes | [DRQ006](#drq006) |
+| <a id="atr016"></a>ATR016<br>**Difference Value**<br>ProductVariantsDifferenceValue | The value on that dimension for this variant, such as 200 grams or a pack of six. | Text | Yes | [DRQ006](#drq006) |
 
-#### Product Alternatives (the link) (REL003)
+#### Product Alternatives (relationship) (REL003)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr006"></a>ATR006<br>**Conditions**<br>ProductAlternativesConditions | The conditions under which the alternative may stand in for the ingredient. | Long text | No | [DRQ004](#drq004) |
 | <a id="atr007"></a>ATR007<br>**Label Consequence**<br>ProductAlternativesLabelConsequence | What using the alternative changes on the label, such as an extra allergen or a different order of ingredients. | Long text | Yes | [DRQ004](#drq004) |
 
-#### Product Claim Comparators (the link) (REL004)
+#### Product Claim Comparators (relationship) (REL004)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
-| <a id="atr008"></a>ATR008<br>**Basis**<br>ProductClaimComparatorsBasis | What the claim is compared against: the named product, or the range of foods taken into account, such as the average of leading brands. The basis also says the category of foods the comparison is made within. | Text | Yes | [DRQ010](#drq010) |
-| <a id="atr009"></a>ATR009<br>**Difference**<br>ProductClaimComparatorsDifference | The relative difference between the claiming product and the comparator, as a percentage, worked out from their declared values. It is worked out from the facts it names and is never typed in. | Number | Yes | [DRQ010](#drq010) |
+| <a id="atr009"></a>ATR009<br>**Difference**<br>ProductClaimComparatorsDifference | The relative difference between the claiming product and a named comparator, as a percentage, worked out from their declared values. It is worked out from the facts it names and is never typed in. | Number | No | [DRQ010](#drq010) |
 
-#### Product Authorised Sources (the link) (REL005)
+#### Product Authorised Sources (relationship) (REL005)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr010"></a>ATR010<br>**Programme**<br>ProductAuthorisedSourcesProgramme | The programme under which the supplier is authorised to supply this ingredient or packaging item. | Text | Yes | [DRQ014](#drq014) |
 | <a id="atr011"></a>ATR011<br>**Suspended On**<br>ProductAuthorisedSourcesSuspendedOn | The date the authorisation was suspended, where it has been. | Date | No | [DRQ014](#drq014) |
 
-#### Product Certifications (the link) (REL006)
+#### Product Certifications (relationship) (REL006)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
 | <a id="atr012"></a>ATR012<br>**Scheme**<br>ProductCertificationsScheme | The certification scheme the certification is held under. | Text | Yes | [DRQ016](#drq016) |
 | <a id="atr013"></a>ATR013<br>**Certificate Number**<br>ProductCertificationsCertificateNumber | The number the certifying body gave the certification. | Text | No | [DRQ016](#drq016) |
 
-#### Product Responsible Businesses (the link) (REL007)
+#### Product Responsible Businesses (relationship) (REL007)
 
-| Attribute | What it holds | Kind of answer | Required | Why it is needed |
+| Attribute | What it holds | Type of answer | Required | Why it is needed |
 |---|---|---|---|---|
-| <a id="atr091"></a>ATR091<br>**Region**<br>ProductResponsibleBusinessesRegion | The region the named business is responsible in, when the pack serves a region and not a single country. | One of: Wider markets | No | [DRQ026](#drq026) |
-| <a id="atr092"></a>ATR092<br>**Country**<br>ProductResponsibleBusinessesCountry | The country the named business is responsible in, when the pack serves a single country. | One of: Country codes | No | [DRQ026](#drq026) |
+| <a id="atr091"></a>ATR091<br>**Region**<br>ProductResponsibleBusinessesRegion | The region the named business is responsible in, when the pack serves a region and not a single country. Exactly one of the region and the country is given. | One of: Wider markets | No | [DRQ026](#drq026) |
+| <a id="atr092"></a>ATR092<br>**Country**<br>ProductResponsibleBusinessesCountry | The country the named business is responsible in, when the pack serves a single country. Exactly one of the country and the region is given. | One of: Country codes | No | [DRQ026](#drq026) |
 
 ## Appendix A — Sources
 
-Every statement in this design rests on at least one of these. Each title links to the source.
+Every requirement rests on at least one of these. Each title links to the source.
 
 | ID | Source | Organisation | Type | Why it is included | Supports |
 |---|---|---|---|---|---|
@@ -1077,7 +1074,7 @@ Every statement in this design rests on at least one of these. Each title links 
 | SRC008 | [FDA Releases Draft Compliance Policy Guide for Major Food Allergen Labeling and Cross-contact](https://www.hoganlovells.com/en/publications/fda-releases-draft-compliance-policy-guide-for-major-food-allergen-labeling-and-cross-contact) | Hogan Lovells | Industry practice | Establishes that an allergen is declared by its source food, including where it arrives inside another ingredient. | [REQ013](#req013) |
 | SRC009 | [CPG Sec. 555.250 Labeling and Preventing Cross-contact of Common Food Allergens](https://www.fda.gov/regulatory-information/search-fda-guidance-documents/cpg-sec-555250-statement-policy-labeling-and-preventing-cross-contact-common-food-allergens) | US Food and Drug Administration | Regulator or law | The US regulator's own statement of the allergen declaration duty. | [REQ013](#req013) |
 | SRC010 | [The Fundamentals of Food Product Labeling and Packaging](https://foodlabelmaker.com/gb/regulatory-hub/fda/food-labeling-packaging/) | Food Label Maker | Industry practice | Confirms the same ordering rule applies in the United States, so the model's structure is not tied to one market. | [REQ004](#req004) · [REQ020](#req020) |
-| SRC011 | [EuroFIR recipe calculation guideline](https://www.eurofir.org/wp-admin/wp-content/uploads/2015/12/EUROFIR-RECIPE-GUIDELINE_FINAL.pdf) | European Food Information Resource Association | Industry standard | The source for nutrition having three possible bases rather than one, and for declared values being averages within tolerance. | [REQ014](#req014) · [REQ015](#req015) · [REQ016](#req016) |
+| SRC011 | [EuroFIR recipe calculation guideline](https://www.eurofir.org/wp-admin/wp-content/uploads/2015/12/EUROFIR-RECIPE-GUIDELINE_FINAL.pdf) | European Food Information Resource Association | Industry standard | The source for nutrition having three possible bases rather than one, and for declared values being averages within tolerance. | [REQ009](#req009) · [REQ014](#req014) · [REQ015](#req015) · [REQ016](#req016) |
 | SRC015 | [Supplier management and food safety](https://www.bsigroup.com/globalassets/localfiles/vi-vn/news/CE%20Marking/bsi_supplier_management_food_assessment_a4_brochure_en_in_092019_web.pdf) | BSI | Industry standard | Establishes that supplier authorisation is per material rather than per supplier, and that packaging counts. | [REQ001](#req001) · [REQ022](#req022) · [REQ027](#req027) · [REQ028](#req028) · [REQ033](#req033) |
 | SRC016 | [Vulnerability Assessment for Food Fraud](https://www.nsf.org/za/en/training/series/brcgs-vulnerability-assessment-for-food-fraud) | NSF | Industry standard | The obligation to assess each ingredient for fraud, which the model must hold per ingredient rather than per supplier. | [REQ023](#req023) · [REQ029](#req029) · [REQ030](#req030) |
 | SRC017 | [Food Fraud: Vulnerability Assessment Checklist](https://www.highspeedtraining.co.uk/hub/food-vulnerability-assessment-checklist/) | High Speed Training | Industry practice | Confirms the assessment is per ingredient and produces controls, not just a score. | [REQ029](#req029) · [REQ030](#req030) |
@@ -1129,7 +1126,7 @@ Every statement in this design rests on at least one of these. Each title links 
 | SRC069 | [Regulation (EU) No 1169/2011, Articles 30 to 33: the nutrition declaration](https://www.legislation.gov.uk/eur/2011/1169/chapter/IV/section/3/data.html) | European Union and United Kingdom (retained law) | Regulator or law | The nutrients and the quantity they are stated for in the European Union and the United Kingdom. | [REQ055](#req055) |
 | SRC070 | [21 CFR 101.9: nutrition labeling of food](https://www.law.cornell.edu/cfr/text/21/101.9) | United States | Regulator or law | The nutrients and the quantity they are stated for in the United States. | [REQ055](#req055) · [REQ057](#req057) |
 | SRC071 | [21 CFR Part 101, Subpart A: general provisions of food labeling](https://www.law.cornell.edu/cfr/text/21/part-101/subpart-A) | United States | Regulator or law | The items a pack must show in the United States. | [REQ054](#req054) |
-| SRC072 | [Working with the food industry to reduce confusion over date labels](https://www.fda.gov/news-events/fda-voices-perspectives-fda-leadership-and-experts/working-food-industry-reduce-confusion-over-date-labels/) | United States Food and Drug Administration | Regulator or law | That a date mark is not among the items the United States requires on a pack, so the items differ by market. | [REQ054](#req054) |
+| SRC072 | [Working with the food industry to reduce confusion over date labels](https://www.fda.gov/news-events/fda-voices-perspectives-fda-leadership-and-experts/working-food-industry-reduce-confusion-over-date-labels/) | United States Food and Drug Administration | Regulator or law | That a date mark is required in the United States only for infant formula, so the items a pack must show differ by market. | [REQ054](#req054) |
 | SRC073 | [Commission Implementing Regulation (EU) No 828/2014: requirements for the provision of information on the absence or reduced presence of gluten in food](https://www.legislation.gov.uk/eur/2014/828/data.html) | European Union and United Kingdom (retained law) | Regulator or law | The condition an absence claim rests on in the European Union and the United Kingdom. | [REQ048](#req048) · [REQ056](#req056) |
 | SRC074 | [Questions and answers: gluten-free food labeling final rule](https://www.fda.gov/food/allergens/questions-and-answers-gluten-free-food-labeling-final-rule) | United States Food and Drug Administration | Regulator or law | The condition an absence claim rests on in the United States. | [REQ048](#req048) · [REQ056](#req056) |
 

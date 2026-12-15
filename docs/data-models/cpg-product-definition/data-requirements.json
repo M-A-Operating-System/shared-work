@@ -22,7 +22,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "A product cannot be listed as an ingredient of itself, directly or through other products, because the link between a product and what it is made from cannot loop back on itself.",
+      "A product cannot be listed as an ingredient of itself, directly or through other products: the arrangement between a product and what it is made from is not allowed to loop back on itself.",
       "Every line of a formulation carries the one version number it belongs to."
     ],
     "prevent_resolution": [
@@ -131,13 +131,13 @@
       "REQ053"
     ],
     "must_record": [
-      "Each size, format and pack count as its own product, linked to its family, with what makes it differ",
+      "Each size, format and pack count as its own product, linked to its logical product, with what makes it differ",
       "Each change to a product, whether it made a different product or a new version of the same one",
-      "For each change, whether it altered what the pack must declare, whether customers were expected to notice, and the reason"
+      "For each change, whether it altered the ingredient list, an allergen statement or a declared nutrition value beyond the market's tolerance, whether customers were expected to notice, and the reason"
     ],
     "must_answer": [
       "Which packs of this product exist, and did this change make a different product?",
-      "Why was this change treated as a different product, or as the same one?"
+      "Why was a change to a product treated as a different product, or as the same one?"
     ],
     "temporality": "as-at",
     "must_prevent": [],
@@ -185,10 +185,11 @@
       "REQ013"
     ],
     "must_record": [
-      "Each allergen an ingredient carries, named by the food it comes from and by the market whose list it belongs to"
+      "Each allergen an ingredient carries, named by the food it comes from and by the market whose list it belongs to",
+      "Each allergen a product declares in a market, and whether it is contained or only may be present"
     ],
     "must_answer": [
-      "Which allergens must this product declare, and which ingredient brings each one?"
+      "Which allergens does each ingredient of this product carry, and does the product's declaration in each market include them?"
     ],
     "temporality": "both",
     "must_prevent": [
@@ -197,7 +198,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "A product's allergens are worked out from everything in its formulation, so an allergen that an ingredient carries cannot be left off."
+      "The allergens a product declares are entered for each market. The design lists the allergens each of its ingredients carries, so an allergen that the declaration leaves off can be seen."
     ],
     "prevent_resolution": [
       {
@@ -217,13 +218,13 @@
       "REQ057"
     ],
     "must_record": [
-      "Each nutrition value shown on pack, the amount and unit it is stated for, how it was arrived at, and how far it may vary",
+      "Each nutrition value shown on pack, the amount and unit it is stated for, the unit the value itself is stated in, how it was arrived at, and how far it may vary",
       "For a calculated value, the allowance made for the edible part, for weight change in preparation and for nutrient loss",
       "For a United States declaration, how much of the sugars were put in, for each product and ingredient"
     ],
     "must_answer": [
       "What are this product's nutrition values, how was each arrived at, and how far may each vary?",
-      "Which nutrients must this market's declaration show?",
+      "Which nutrients does the declaration of each market show?",
       "How much of this product's sugars were put in, and which ingredients bring them?"
     ],
     "temporality": "as-at",
@@ -252,7 +253,7 @@
       "REQ056"
     ],
     "must_record": [
-      "Each claim made, the market it is made in, the nutrient and condition it rests on, and the product it is compared with where it compares"
+      "Each claim made, the market it is made in, the nutrient and condition it rests on, and what it is compared with where it compares: a named product, or a range of foods"
     ],
     "must_answer": [
       "Which claims does this pack make, and what does each rest on?"
@@ -592,8 +593,8 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "Every market names a country or a region, and not both.",
-      "A product has one listing for each market and period."
+      "Each market entry gives a country or a region, exactly one of the two (the rule is stated with the two facts in 5.7).",
+      "A product has one entry for each market and period."
     ],
     "prevent_resolution": [
       {
@@ -617,7 +618,7 @@
       "Which of the fourteen allergens listed for the United Kingdom a product declares"
     ],
     "must_answer": [
-      "Which allergens must this pack declare in the United Kingdom?"
+      "Which of the fourteen United Kingdom allergens must this pack declare?"
     ],
     "temporality": "current",
     "must_prevent": [],
@@ -672,7 +673,7 @@
     "status": "active",
     "withdrawn_reason": null,
     "prevent_how": [
-      "A product names one responsible business for each market and period."
+      "The arrangement between a product and its responsible business carries its dates and its country or region, so two businesses named for the same place at the same time can be seen as a conflict."
     ],
     "prevent_resolution": [
       {
@@ -823,10 +824,10 @@
       "REQ008"
     ],
     "must_record": [
-      "For each consumer goods product, whether it is a grouping of related sizes and packs or a variant that can be sold"
+      "For each product that groups variants, or is one, whether it is the grouping or the variant that can be sold"
     ],
     "must_answer": [
-      "Which of our products are groupings, and which are variants that can be sold?"
+      "Which of the products that have variants are the groupings, and which are the variants?"
     ],
     "temporality": "as-at",
     "must_prevent": [],

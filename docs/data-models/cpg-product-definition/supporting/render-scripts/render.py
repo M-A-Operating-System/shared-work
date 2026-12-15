@@ -30,13 +30,13 @@ LOOKUP_TITLE = {
     "DocumentTypes": "Kinds of document", "ProductClaimsTypes": "Kinds of claim", "ProductFoodBevAllergens": "Allergens by market", "UniversalAllergens": "Universal allergens", "ProductAllergensPresenceTypes": "Whether an allergen is contained or may be present",
     "ProductLabelItemsTypes": "Label items", "ProductNutritionValuesBasisTypes": "How a nutrition value was arrived at",
     "ProductNutritionValuesNutrientTypes": "Nutrients", "ProductShelfLivesDateMarkTypes": "Date marks",
-    "ProductVariantsAxisTypes": "Ways variants differ", "MasterCrossRefTypes": "Identifier types",
+    "ProductVariantsDifferenceTypes": "Ways variants differ", "MasterCrossRefTypes": "Identifier types",
     "UniversalCountryCodes": "Country codes", "UniversalUnitOfMeasureCodes": "Units of measure", "UniversalRegions": "Wider markets",
     "UniversalLanguageCodes": "Languages", "ProductChannelsTypes": "Sales channels", "ProductImagesSides": "Sides of a product picture",
     "ProductImagesFileTypes": "Picture file types", "ProductCPGDefinitionCPGProductTypes": "Kinds of consumer goods product",
 }
 LOOKUP_ORDER = ["DocumentTypes", "ProductClaimsTypes", "UniversalAllergens", "ProductFoodBevAllergens", "ProductAllergensPresenceTypes", "ProductLabelItemsTypes", "ProductNutritionValuesBasisTypes",
-                "ProductNutritionValuesNutrientTypes", "ProductShelfLivesDateMarkTypes", "ProductVariantsAxisTypes", "ProductCPGDefinitionCPGProductTypes", "MasterCrossRefTypes",
+                "ProductNutritionValuesNutrientTypes", "ProductShelfLivesDateMarkTypes", "ProductVariantsDifferenceTypes", "ProductCPGDefinitionCPGProductTypes", "MasterCrossRefTypes",
                 "UniversalCountryCodes", "UniversalRegions", "UniversalLanguageCodes", "ProductChannelsTypes", "ProductImagesSides",
                 "ProductImagesFileTypes", "UniversalUnitOfMeasureCodes"]
 
@@ -230,7 +230,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     lines = prev_text.split("\n")
 
     # ---- cover, version, contents, introduction (static, with the dated rows replaced)
-    start_13 = lines.index("### 1.3 Summary of Findings")
+    start_13 = lines.index("### 1.3 Summary")
     head = "\n".join(lines[:start_13])
     today = datetime.date.today()
     head = re.sub(r"\| Document date \| [^|]+ \|", f"| Document date | {today.day} {today.strftime('%B %Y')} |", head)
@@ -251,16 +251,17 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     n_dom_re = sum(1 for d in doms if d["dda_action"] == "reuse")
     n_con_re = sum(1 for s in subjects if s["dda_action"] == "reuse")
     n_lk_re = sum(1 for l in lookups if l["dda_action"] == "reuse")
-    w("### 1.3 Summary of Findings")
+    w("### 1.3 Summary")
     w("")
     for para in str(state["summary"]).split("\n\n"):
         w(para.strip())
         w("")
     w("**What the business can answer with this design**")
     w("")
-    for q in ("We reformulate to cut sugar by 30%. Which claims and labels does that reach?",
+    for q in ("If a recipe is reformulated to cut sugar by 30%, which products and claims about sugar does that reach?",
+              "Why was a change to a product treated as a different product, or as the same one?",
               "A supplier changes what is inside an ingredient. Which of our labels does that reach?",
-              "Which allergens must this product declare, and which ingredient brings each one?",
+              "Which allergens does each ingredient of this product carry, and does the declaration in each market include them?",
               "Which suppliers may supply this ingredient today, and which could on a past date?",
               "Which of this ingredient's stated properties did we check, and which did we take on the supplier's word?",
               "Where and through which channels is this product sold, and what must its pack say there?"):
@@ -289,26 +290,30 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("The example follows one question from the business, through the requirements and data requirement behind it, to the facts the design keeps. The product and the values are an illustration, and are not data held by the design.")
     w("")
-    sc_id = next(s for s in state["scenarios"] if s["question"].startswith("Why was this change treated"))
-    drq6 = next(d for d in drqs if d["id"] == "DRQ006")
-    w(f"**The question.** {sc_id['question']} A company reduces the sugar in its oat biscuit by 30%.")
+    sc_id = next(s for s in state["scenarios"] if s["question"].startswith("Why was a change to a product treated"))
+    w(f"**The question.** {sc_id['question']} A company reduces the sugar in its oat biscuit, a 200 g pack sold in the United Kingdom and the United States, by 30% from 1 March 2027.")
     w("")
     w("**The requirements behind it.** " + " ".join(f"{req_by[i]['statement']} ({link(i)})" for i in ("REQ009", "REQ052", "REQ053") if i in req_by))
     w("")
-    w(f"**The data requirement.** {link('DRQ006')} says the design must keep, for each change to a product, whether it altered what the pack must declare, whether customers were expected to notice, and the reason.")
+    w(f"**The data requirement.** {link('DRQ006')} says the design must keep, for each change to a product, whether it altered the ingredient list, an allergen statement or a declared nutrition value beyond the market's tolerance, whether customers were expected to notice, and the reason.")
     w("")
-    w("**What the design then holds for the oat biscuit, a 200 g pack sold in the United Kingdom and the United States.**")
+    w("**The outcome.** The cut altered the declared sugars well beyond the tolerance, and the business expected shoppers to notice, so the reduced-sugar biscuit is a different product from the original. "
+      "A small change to the salt that stayed within the tolerance would instead be a new version of the same product's formulation.")
     w("")
-    w("| Concept | What is kept for the example |")
+    w("**What the design then holds.**")
+    w("")
+    w("| Kept in | What is kept |")
     w("|---|---|")
-    w(f"| [Product]({'#sbj001'}) | The oat biscuit, 200 g pack, a variant of the logical product Oat Biscuit. |")
-    w("| [Product Composition](#rel001) | One line for each ingredient, such as wheat flour, with the quantity used and its unit, and the place of each food ingredient in the declared list. |")
-    w("| [Product Formulation Versions](#sbj003) | The recipe in force from 1 March 2027. |")
-    w("| [Product Allergens](#sbj005) | Wheat, which the product contains, named in the United Kingdom list and in the United States list. |")
+    w("| [Product](#sbj001) | The reduced-sugar biscuit as a product of its own, a variant of the logical product Oat Biscuit, as the original is. |")
+    w("| [Product Identifiers](#sbj002) | Its own trade item number, because it is a different product. |")
+    w("| [Product Formulation Versions](#sbj003) | Its own formulation: version 1, in force from 1 March 2027. |")
+    w("| [Product Composition](#rel001) (relationship) | One line for each ingredient, such as wheat flour, with the quantity used and its unit, and the place of each food ingredient in the declared list. |")
+    w("| [Product Nutrition Values](#sbj006) | The new declared sugars value for 100 g, with how it was arrived at and how far it may vary. |")
+    w("| [Product Allergens](#sbj005) | In the United Kingdom, Cereals containing gluten (GB), which covers the oats and the wheat; in the United States, Wheat (US). |")
     w("| [Product Markets](#sbj019) | The United Kingdom from 1 March 2027, and the United States from the same day. |")
     w("| [Product Label Items](#sbj007) | The date mark in the United Kingdom, which the market requires, with what the pack prints. In the United States the date mark is not required. |")
-    w("| [Product Claims](#sbj008) | In the United Kingdom, a claim that the biscuit is a source of fibre, with the condition it rests on. |")
-    w("| [Product Identity Changes](#sbj012) | The sugar reduction. It altered the declared nutrition and customers were expected to notice, so it made a different product, and the reason is recorded. A small change to the salt that altered neither would instead be a new version of the same product's formulation. |")
+    w("| [Product Claims](#sbj008) | In the United Kingdom, a claim of reduced sugar that compares the biscuit with the original, with the difference worked out from the two declared sugars values. |")
+    w("| [Product Identity Changes](#sbj012) | The sugar reduction, recorded against the original product: it altered a declared nutrition value beyond the tolerance and customers were expected to notice, so it made a different product, and the reason is recorded. |")
     w("")
 
     w("## 2 Scope")
@@ -335,7 +340,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("### 2.4 Shared with other models")
     w("")
-    w("Legal Entities and Documents are used as DDA holds them. Products is held in DDA as an area but has no concepts yet, and this design adds them.")
+    w("Legal Entities is used as DDA holds it. Documents is used as DDA holds it, with a document type, a name, an issue date, and links to the organisation that issues each document and to what it declares. Products is held in DDA as an area but has no concepts yet, and this design adds them.")
     w("")
     w("| ID | Shared area | In DDA |")
     w("|---|---|---|")
@@ -384,9 +389,9 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # ---- 4 data requirements
     w("## 4 Data Requirements")
     w("")
-    w("What the business must keep, the questions it must be able to answer, and the mistakes the design prevents. Each links back to the requirements it serves.")
+    w("What the business must keep, the questions it must be able to answer, and the mistakes the design guards against. *When* says whether the answer is needed for today only, for any past date, or both. The rules in the column headed Rule the design keeps are kept by how many of a concept may sit under another (5.5), by the dates kept on a relationship (5.4) and by the rules stated beside a fact in 5.7. Each row links back to the requirements it serves.")
     w("")
-    w("| ID | The business must keep | It must be able to answer | When | Mistakes it must prevent | How the design prevents them | Requirements |")
+    w("| ID | The business must keep | It must be able to answer | When | Mistakes it must prevent | Rule the design keeps | Requirements |")
     w("|---|---|---|---|---|---|---|")
     when = {"current": "Today", "as-at": "On any past date", "both": "Today and on any past date"}
 
@@ -432,11 +437,11 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("#### 5.1.2 Concept Models by Domain")
     w("")
-    w("One diagram per area: its main concept and the concepts beneath it. An arrow means the upper concept may have many of the lower one, or none, unless the arrow says otherwise. Only the concepts this design uses are shown.")
+    w("One diagram for each area that has four or more concepts: its main concept and the concepts beneath it. An arrow means the upper concept may have many of the lower one, or none, unless the arrow says otherwise. Areas with fewer concepts are described in 5.5.")
     w("")
     for d in doms:
         ss = [s for s in subjects if s["domain_id"] == d["id"]]
-        if len(ss) < 2:
+        if len(ss) < 4:
             continue
         w(f"**{dname(d['id'])}**")
         w("")
@@ -461,11 +466,11 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     for d in doms:
         nr = len([r for r in roles if d["id"] in r["played_by_domain_ids"]])
         ns = len([s for s in subjects if s["domain_id"] == d["id"]])
-        w(f"| {anchor(d['id'])}{d['id']}<br>**{dname(d['id'])}** | {dda_link('domains', d['dda_id'])} | {plain(sb_by[d['anchor_subject_id']]['code'])} | {d['used_here']} | [{nr}](#53-canonical-roles) | [{ns}](#55-concepts) |")
+        w(f"| {anchor(d['id'])}{d['id']}<br>**{dname(d['id'])}** | {dda_link('domains', d['dda_id'])} | {plain(sb_by[d['anchor_subject_id']]['code'])} | {d['used_here']} | [{nr}](#53-roles) | [{ns}](#55-concepts) |")
     w("")
 
     # 5.3 roles
-    w("### 5.3 Canonical Roles")
+    w("### 5.3 Roles")
     w("")
     w("A role describes what something is while it is in a relationship. The same product can play several roles at once, so where a definition says a role is separate from another, the two are different things and one product can be both. Something takes on a role when the relationship behind it starts and stops playing it when the relationship ends, and what it did while it played the role remains on record.")
     w("")
@@ -477,7 +482,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
 
     # 5.4 relationships
-    w("### 5.4 Role–Verb–Role Relationships")
+    w("### 5.4 Relationships Between Roles")
     w("")
     w("Each relationship reads as two sentences, one in each direction. *How many* says how many on one side can link to the other. *Dates kept* says whether each link records when it starts and stops; those dates belong to the link and are not listed among its attributes in 5.7. The name under each ID is the link's own name, used in 5.6 and 5.7 where a link holds a list or facts.")
     w("")
@@ -506,7 +511,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     w("")
     w("Every concept the design uses, whether DDA already has it or the design adds it. The code beneath each name is its DDA name.")
     w("")
-    w("| Area | Concept | In DDA | What it is | Sits under | How many | Why it is needed |")
+    w("| Area | Concept | In DDA | What it is | Belongs under | How many | Why it is needed |")
     w("|---|---|---|---|---|---|---|")
     singular = {"SBJ019": "product market", "SBJ001": "product", "SBJ013": "legal entity", "SBJ016": "document"}
     for d in doms:
@@ -602,7 +607,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # 5.7 Attributes: every attribute in the design, one table for each concept or link that holds any (lite edition: its own section)
     w("### 5.7 Attributes")
     w("")
-    w("Every fact the design keeps about each concept, and about the links between records where a link carries facts of its own. Each fact is kept in one place only. *Required* says whether the fact must always be given. A fact with a list of values takes one of that list's values, shown in 5.6.")
+    w("Every fact the design keeps about each concept, and about the links between records where a link carries facts of its own. A fact is kept once as a fact. What the pack prints is kept separately as label text, so that a pack that disagrees with the fact can be seen. *Required* says whether the fact must always be given. A fact with a list of values takes one of that list's values, shown in 5.6.")
     w("")
     type_name = {"TEXT": "Text", "LONGTEXT": "Long text", "DATE": "Date", "FLOAT": "Number", "INTEGER": "Whole number", "BOOLEAN": "Yes or no", "LOOKUP": "One of a list"}
     lk_id = {l["id"]: l for l in lookups}
@@ -614,11 +619,11 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     for r in verbs:
         rows = [a for a in attrs if a["relationship_id"] == r["id"]]
         if rows:
-            owners.append((r["id"], plain(r["code"]) + " (the link)", r["code"], rows))
+            owners.append((r["id"], plain(r["code"]) + " (relationship)", r["code"], rows))
     for oid, oname, ocode, rows in owners:
         w(f"#### {oname} ({oid})")
         w("")
-        w("| Attribute | What it holds | Kind of answer | Required | Why it is needed |")
+        w("| Attribute | What it holds | Type of answer | Required | Why it is needed |")
         w("|---|---|---|---|---|")
         for a in rows:
             short = a["code"][len(ocode):] if a["code"].startswith(ocode) else a["code"]
@@ -634,7 +639,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # Appendix A
     w("## Appendix A — Sources")
     w("")
-    w("Every statement in this design rests on at least one of these. Each title links to the source.")
+    w("Every requirement rests on at least one of these. Each title links to the source.")
     w("")
     w("| ID | Source | Organisation | Type | Why it is included | Supports |")
     w("|---|---|---|---|---|---|")

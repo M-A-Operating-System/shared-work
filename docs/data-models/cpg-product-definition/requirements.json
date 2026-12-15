@@ -2,7 +2,7 @@
   {
     "id": "REQ001",
     "category": "Product",
-    "statement": "A product is either something the organisation sells, or an ingredient or packaging item it buys in order to make one.",
+    "statement": "A product is something the organisation sells, something it buys in order to make another product, or both. A logical product only groups other products, and is neither.",
     "owner": "Technical lead",
     "subgroup_id": null,
     "satisfied_by": "model",
@@ -116,7 +116,7 @@
   {
     "id": "REQ009",
     "category": "Identity",
-    "statement": "A change to the recipe makes a different product only when both of these are true: the change alters what the law requires the pack to declare, and the business expects its customers or shoppers to tell the difference. A small change that alters neither, such as a little less salt, is the same product.",
+    "statement": "A change to the recipe of a product makes a different product only when both of these are true: the change alters something the pack must show, which is the list of ingredients, an allergen statement or a declared nutrition value by more than the market's tolerance allows, and the business expects its customers or shoppers to tell the difference. A small change that alters neither, such as a little less salt that stays within the tolerance, is the same product. Where the recipes a product has in two markets differ, they are different products whether or not those two tests are met, because each market's pack declares its own recipe; the two tests decide only changes made over time to the recipe of one product.",
     "owner": "Regulatory lead",
     "subgroup_id": null,
     "satisfied_by": "model",
@@ -124,7 +124,8 @@
       "SRC065",
       "SRC066",
       "SRC001",
-      "SRC002"
+      "SRC002",
+      "SRC011"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -764,7 +765,7 @@
     "satisfied_by": "model",
     "status": "active",
     "withdrawn_reason": null,
-    "statement": "The items a pre-packed food must show on its pack are set for each market and are not the same in each. The European Union names twelve, including a date mark, storage conditions and a nutrition declaration. The United States names, among others, the identity of the food, its ingredients, the business, the net quantity and the nutrition facts, and requires a date mark only for infant formula.",
+    "statement": "The items a pre-packed food must show on its pack are set for each market and are not the same in each. The European Union names twelve: the name of the food, the list of ingredients, the allergens, the quantity of certain ingredients, the net quantity, a date mark, storage conditions or conditions of use, the name and address of the business, the country of origin where required, instructions for use where the food is hard to use without them, the alcoholic strength of drinks above 1.2%, and a nutrition declaration. The United Kingdom keeps the same regulation in its own law. The United States names, among others, the identity of the food, its ingredients, the business, the net quantity and the nutrition facts, and requires a date mark only for infant formula.",
     "source_ids": [
       "SRC046",
       "SRC071",

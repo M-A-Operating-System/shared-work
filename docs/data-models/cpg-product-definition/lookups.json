@@ -132,7 +132,7 @@
   {
     "id": "LKP001",
     "code": "ProductFoodBevAllergens",
-    "definition": "The food allergens a product must declare, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for the United Kingdom, Northern Ireland included, which is the country code of the United Kingdom, so the same food appears once for each market. Each value is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The United States list has nine allergens, the European Union list fourteen and the United Kingdom list fourteen.",
+    "definition": "The food allergens a product must declare, listed for each market that requires them. Every value carries its market as a prefix, US for the United States, EU for the European Union and GB for the United Kingdom, Northern Ireland included, so the same food appears once for each market. Each value is one of the foods in the universal list of allergens, or the group of foods the market names together, so the same food is recognised in every market. The United States list has nine allergens, the European Union list fourteen and the United Kingdom list fourteen.",
     "scope": "concept",
     "values": [
       {
@@ -557,63 +557,86 @@
   {
     "id": "LKP004",
     "code": "ProductLabelItemsTypes",
-    "definition": "The items that a pre-packed food label must show, such as the name of the food, its ingredients, allergens, net quantity, date mark and the business responsible for it.",
+    "definition": "The items that a pre-packed food label must show, taken from the twelve the European Union names, from the items the United States names, and the batch number. The list is open: an item is put on it when a market requires it or the business shows it on pack.",
     "scope": "concept",
     "values": [
       {
         "code": "NAME",
         "name": "Name of the food",
-        "definition": "The name the food is sold under."
+        "definition": "The name the food is sold under.",
+        "parent_code": null
       },
       {
         "code": "INGREDIENTS",
         "name": "Ingredient list",
-        "definition": "Every ingredient, heaviest first."
+        "definition": "Every ingredient, heaviest first.",
+        "parent_code": null
       },
       {
         "code": "ALLERGENS",
         "name": "Allergen information",
-        "definition": "Allergens, named by the food they come from."
+        "definition": "Allergens, named by the food they come from.",
+        "parent_code": null
       },
       {
         "code": "QUID",
         "name": "Quantity of certain ingredients",
-        "definition": "The amount of an ingredient that the name or pack stresses."
+        "definition": "The amount of an ingredient that the name or pack stresses.",
+        "parent_code": null
       },
       {
         "code": "NETQUANTITY",
         "name": "Net quantity",
-        "definition": "How much food is in the pack."
+        "definition": "How much food is in the pack.",
+        "parent_code": null
       },
       {
         "code": "DATEMARK",
         "name": "Date mark",
-        "definition": "The use-by or best-before date. The European Union and the United Kingdom require it, and the United States requires it only for infant formula."
+        "definition": "The use-by or best-before date. The European Union and the United Kingdom require it, and the United States requires it only for infant formula.",
+        "parent_code": null
       },
       {
         "code": "STORAGE",
         "name": "Storage and use conditions",
-        "definition": "How to store and use the food, which the European Union requires where the food needs special conditions."
+        "definition": "How to store and use the food, which the European Union requires where the food needs special conditions.",
+        "parent_code": null
       },
       {
         "code": "OPERATOR",
         "name": "Responsible business",
-        "definition": "The business answerable for the food, and its address."
+        "definition": "The business answerable for the food, and its address.",
+        "parent_code": null
       },
       {
         "code": "ORIGIN",
         "name": "Country of origin",
-        "definition": "Where the food, or its main ingredient, comes from, where the market requires it."
+        "definition": "Where the food, or its main ingredient, comes from, where the market requires it.",
+        "parent_code": null
       },
       {
         "code": "NUTRITION",
         "name": "Nutrition declaration",
-        "definition": "Energy and the main nutrients, in the form each market sets."
+        "definition": "Energy and the main nutrients, in the form each market sets.",
+        "parent_code": null
       },
       {
         "code": "BATCH",
         "name": "Batch number",
-        "definition": "The batch or lot the food was made in, which some markets require."
+        "definition": "The batch or lot the food was made in. It is not one of the twelve the European Union names; it is kept because the business shows it on pack or a market's separate rules require it.",
+        "parent_code": null
+      },
+      {
+        "code": "INSTRUCTIONS",
+        "name": "Instructions for use",
+        "definition": "How to use the food, which the European Union requires where it would be hard to use properly without them.",
+        "parent_code": null
+      },
+      {
+        "code": "ALCOHOL",
+        "name": "Alcoholic strength",
+        "definition": "The alcohol content of a drink above 1.2% alcohol by volume, which the European Union requires.",
+        "parent_code": null
       }
     ],
     "dda_action": "create",
@@ -665,7 +688,7 @@
   {
     "id": "LKP006",
     "code": "ProductClaimsTypes",
-    "definition": "The five kinds of claim a pack can make, which decide the conditions it must meet: a claim about what the food contains, a claim that compares it with other foods, a claim of a relationship to health, a claim of a lower risk of disease, and a claim that the food is free of a substance. The names differ between markets: the European Union and the United Kingdom call the second and third kinds a health claim and a reduction of disease risk claim, and the United States calls them a structure/function claim and a health claim. You can rely on it to say which kind a claim is. It is not the nutrient a claim is about or the authorisation it relies on, which the claim holds separately.",
+    "definition": "The five kinds of claim a pack can make, which decide the conditions it must meet: a claim about what the food contains, a claim that compares it with other foods, a claim of a relationship to health, a claim of a lower risk of disease, and a claim that the food is free of a substance. The names differ between markets: the European Union and the United Kingdom call the third and fourth kinds a health claim and a reduction of disease risk claim, and the United States calls them a structure/function claim and a health claim. You can rely on it to say which kind a claim is. It is not the nutrient a claim is about or the authorisation it relies on, which the claim holds separately.",
     "scope": "concept",
     "values": [
       {
@@ -716,8 +739,8 @@
   },
   {
     "id": "LKP007",
-    "code": "ProductVariantsAxisTypes",
-    "definition": "The ways the members of a family of products can differ from one another: in size, in the kind of pack, or in how many units the pack holds.",
+    "code": "ProductVariantsDifferenceTypes",
+    "definition": "What can differ between the variants of one logical product: their size, the kind of pack, or how many units the pack holds.",
     "scope": "concept",
     "values": [
       {
@@ -929,7 +952,7 @@
   {
     "id": "LKP013",
     "code": "ProductChannelsTypes",
-    "definition": "The kinds of trade a food product is sold through, taken from the published trade channel list and limited to those a food business sells through. Every sales channel must name one.",
+    "definition": "The kinds of trade a food product is sold through, taken from the published trade channel list and limited to those a food business sells through. Each sales channel names one of these.",
     "scope": "concept",
     "values": [
       {
@@ -1101,13 +1124,13 @@
   {
     "id": "LKP018",
     "code": "ProductAllergensPresenceTypes",
-    "definition": "Whether a product contains an allergen or only may be present through cross-contact. You can rely on it to separate an allergen the food is made with from an allergen that could be present without being an ingredient. It is not the reason, which is the explanation held with the allergen.",
+    "definition": "Whether a product contains an allergen, because the allergen is in what the product is made from, or only may be present through cross-contact. You can rely on it to separate an allergen the food is made with from an allergen that could be present without being an ingredient. It is not the reason, which is the explanation held with the allergen.",
     "scope": "concept",
     "values": [
       {
         "code": "CONTAINS",
         "name": "Contains",
-        "definition": "The allergen is in the product by design: it comes from an ingredient, and is declared by the food it comes from.",
+        "definition": "The allergen is in the product by design, as an ingredient or in an ingredient, and is declared by the food it comes from.",
         "parent_code": null
       },
       {

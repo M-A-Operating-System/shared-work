@@ -62,7 +62,7 @@
   {
     "id": "SBJ003",
     "code": "ProductFormulationVersions",
-    "definition": "There is one of these for each version of a product's formulation, with the date it applies from. You can rely on it to say which version of what goes into a product is in force, so that every ingredient line belongs to exactly one version. A recipe that differs from one market to another is not held as a version that applies in one market: the business decides whether each is a different product, and a different product has its own formulation. It is not the ingredient lines themselves, which are the relationship between a product and what it is made from.",
+    "definition": "There is one of these for each version of a product's formulation, with the date it applies from. You can rely on it to say which version of what goes into a product is in force, so that every ingredient line belongs to exactly one version. A recipe that differs from one market to another is not held as a version that applies in one market: each is a different product, with its own formulation. It is not the ingredient lines themselves, which are the relationship between a product and what it is made from.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -120,7 +120,7 @@
   {
     "id": "SBJ005",
     "code": "ProductAllergens",
-    "definition": "There is one of these for each allergen a product declares in a market, either because it contains the allergen or because the allergen may be present. The allergen is a value from the list for that market, so a product sold in two markets has an entry for each. You can rely on it to say which allergens are declared, whether each is contained or only may be present, how each came to be associated with the product, and whether it is known only because a supplier said so; for a product made from other products, the contained allergens come from its formulation. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model.",
+    "definition": "There is one of these for each allergen a product declares in a market, either because it contains the allergen or because the allergen may be present. The allergen is a value from the list for that market, so a product sold in two markets has an entry for each. You can rely on it to say which allergens are declared, whether each is contained or only may be present, how each came to be associated with the product, and whether it is known only because a supplier said so. The entries are made by the business; the allergens each ingredient carries can be listed from the formulation, so an allergen left off can be seen. It is not the production line or the factory that cross-contact arises in, which belong to the manufacturing model.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -185,7 +185,7 @@
   {
     "id": "SBJ007",
     "code": "ProductLabelItems",
-    "definition": "There is one of these for each item a pack prints, or must print, in a market, with whether the market requires it, such as the name of the food or the storage instructions. You can rely on it for what the pack actually prints and the language it prints it in, which can differ from what the formulation says it should print, so a pack that is out of step can be seen. It is not the allergen or nutrition facts, which are kept in their own concepts.",
+    "definition": "There is one of these for each item a pack prints, or must print, in a market, with whether the market requires it, such as the name of the food or the storage instructions. You can rely on it for what the pack prints and the language it prints it in, kept as text apart from the facts it repeats, such as the allergens or the nutrition values, so that a pack that disagrees with those facts can be seen. It is not the allergen or nutrition facts themselves, which are kept in their own concepts.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -218,7 +218,7 @@
   {
     "id": "SBJ008",
     "code": "ProductClaims",
-    "definition": "There is one of these for each claim a pack makes in a market. You can rely on it for the kind of claim, the wording, the nutrient it is about where it is about one, the condition it rests on, and the authorisation it relies on where one is needed. It is not the nutrition values a condition rests on, which are kept as nutrition values, and the product a claim compares with is named through the comparison relationship.",
+    "definition": "There is one of these for each claim a pack makes in a market. You can rely on it for the kind of claim, the wording, the nutrient it is about where it is about one, the condition it rests on, what a comparison is made against, and the authorisation it relies on where one is needed. It is not the nutrition values a condition rests on, which are kept as nutrition values, and the product a claim compares with is named through the comparison relationship.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -339,7 +339,7 @@
   {
     "id": "SBJ012",
     "code": "ProductIdentityChanges",
-    "definition": "There is one of these for each change made to a product that affects what it is. You can rely on it to say whether the change made a different product or only a new formulation version of the same one, which of the two tests for a recipe change it met, and why. It is not the new formulation version itself, which is kept with the formulation, and a different product is a product of its own.",
+    "definition": "There is one of these for each change made to a product that affects what it is. You can rely on it to say whether the change made a different product or only a new formulation version of the same one, which of the two tests for a recipe change it met, and why. It is not the new formulation version itself, which is kept with the formulation, and a different product that results is a product of its own. A change is recorded against the product as it was before the change.",
     "kind": "occurrence",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -591,7 +591,7 @@
   {
     "id": "SBJ021",
     "code": "ProductImages",
-    "definition": "There is one of these for each picture of a product taken from one side, for each period in which it is the current picture. You can rely on it for which side it shows and where the file is held. It is not the artwork printed on the pack, which is kept as label items, and it is not a document that gives evidence, which is a document.",
+    "definition": "There is one of these for each picture of a product taken from one side, for each period in which it is the current picture. You can rely on it for which side it shows and where the file is held. It is not the wording printed on the pack, which is kept as label items, and it is not a document that gives evidence, which is a document.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",
@@ -617,7 +617,7 @@
   {
     "id": "SBJ022",
     "code": "ProductCPGDefinition",
-    "definition": "There is one of these for each product that the consumer goods business makes, buys or sells; a product of another industry has none. You can rely on it for the facts only a consumer goods product has: whether it is a Logical or a Local product, the name the law requires on its pack, and how much its pack contains. It is not the product's own name and identity, which every industry shares, and it is not what the product is made from, its allergens or its labels, which are kept separately.",
+    "definition": "There is one of these for each product that has a consumer goods fact to record, such as the name the law requires on its pack and how much its pack contains; a product of another industry has none. You can rely on it for those facts and for whether the product is a Logical or a Local product, which is recorded only for a product that groups variants or is one. It is not the product's own name and identity, which every industry shares, and it is not what the product is made from, its allergens or its labels, which are kept separately.",
     "kind": "subject",
     "mastery": "mastered",
     "domain_id": "DOM001",

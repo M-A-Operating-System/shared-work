@@ -2,15 +2,15 @@
 
 This **Data Model Design Document** by **M&A Operating System** provides a single traceable review of one scoped area of a business: the business requirements that area works to, how those requirements translate into data requirements, and how those data requirements translate into a data model design. Every part of the design traces back to the requirement that made it necessary and to the source that evidences it, so that each statement can be followed in either direction. It is written in plain English for the business audience accountable for the area — the people best placed to say whether what it describes is true of their business, and who decide whether this design is recorded in a centralised Data Design Authority as the governed definition the organisation builds and reports on.
 
-## Version
+## Document details
 
 |  |  |
 |---|---|
-| Domain | CPG - Product Definition |
+| Subject | CPG - Product Definition |
 | Document date | 17 November 2026 |
 | Prepared by | M&A Operating System |
 
-**In brief.** This version is built from published sources alone: the owner named beside each requirement is proposed, and has not yet confirmed it. The questions the design answers and the counts are in section 1.3. In this document, DDA means the Data Design Authority, the central register where the company's data model is kept. This is the lite edition. The full edition adds the source validation, the findings on what DDA already holds, the conformance of the design to DDA's standards, the exceptions and the data dictionary, and is available on request.
+**In brief.** This edition is built from published sources alone: the owner named beside each requirement is proposed, and has not yet confirmed it. The questions the design answers and the counts are in section 1.3. In this document, DDA means the Data Design Authority, the central register where the company's data model is kept. This is the lite edition; the full edition, which adds the source validation, the findings on what DDA already holds and the conformance of the design to DDA's standards, is available on request.
 
 **Identifiers.** REQ is a business requirement, DRQ a data requirement, SCI, SCO, SCS, SCA and SCQ an item in scope, out of scope, shared, an assumption and an open question, DOM an area (domain), ROL a role, REL a relationship, SBJ a concept (DDA's prefix, from "subject"), LKP a list of values, ATR an attribute and SRC a source. Identifiers are not reused, so a gap in a sequence is an item the design does not hold.
 
@@ -19,7 +19,7 @@ This **Data Model Design Document** by **M&A Operating System** provides a singl
 - [1 Introduction](#1-introduction)
   - [1.1 About M&A Operating System](#11-about-ma-operating-system)
   - [1.2 About the MAOS Practical Data Modelling Approach](#12-about-the-maos-practical-data-modelling-approach)
-  - [1.3 Summary of Findings](#13-summary-of-findings)
+  - [1.3 Summary](#13-summary)
   - [1.4 A worked example](#14-a-worked-example)
 - [2 Scope](#2-scope)
   - [2.1 The business](#21-the-business)
@@ -35,8 +35,8 @@ This **Data Model Design Document** by **M&A Operating System** provides a singl
     - [5.1.1 Roles Data Model](#511-roles-data-model)
     - [5.1.2 Concept Models by Domain](#512-concept-models-by-domain)
   - [5.2 Areas](#52-areas)
-  - [5.3 Canonical Roles](#53-canonical-roles)
-  - [5.4 Role–Verb–Role Relationships](#54-roleverbrole-relationships)
+  - [5.3 Roles](#53-roles)
+  - [5.4 Relationships Between Roles](#54-relationships-between-roles)
   - [5.5 Concepts](#55-concepts)
   - [5.6 Lists of Values](#56-lists-of-values)
 - [Appendix A — Sources](#appendix-a--sources)
@@ -55,15 +55,14 @@ The approach turns business requirements into data requirements and then into a 
 
 | Part | What it does | Where in this document |
 |---|---|---|
-| Business requirements | States what the business needs. In this version they are drawn from published sources, and the owner named beside each requirement is proposed. | Section 3 and Appendix A |
+| Business requirements | States what the business needs. | Section 3 and Appendix A |
 | Areas and roles | Groups what the business keeps facts about into areas, and names the part each plays in a relationship. | 5.2 and 5.3 |
 | Relationships | Expresses how they relate, as business verbs. | 5.4 |
 | Lifecycle | Says when a role is taken on or ends, and keeps what varies over time with dates. There is no separate lifecycle model. | The note at the head of 5.3, the dates kept in 5.4 and assumption SCA005 |
 | Logical data model | Sets out the concepts, the lists of values and the attributes. | 5.5, 5.6 and 5.7 |
 
-Because the requirements here come from published sources and not from the business's own stakeholders, the owners named in section 3 are asked to confirm that each applies.
 
-### 1.3 Summary of Findings
+### 1.3 Summary
 
 This design covers what a food or beverage product is, what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The formulation, meaning the list of what goes into a product and how much, is at its heart. The order ingredients are listed in, the allergens, the nutrition values and the claims on a pack all follow from the formulation, so a change to it shows which labels and claims it reaches. Where an ingredient is bought in already made, the design relies on what the supplier declares is inside it, and records who declared it and whether it was checked.
 
@@ -158,7 +157,7 @@ These are used as DDA already holds them.
 
 ## 3 Business Requirements
 
-Each requirement can be checked against the source beside it. Which rules apply to a product depends on the market it is sold in (assumption SCA008).
+Each requirement can be checked against the source beside it. Which rules apply to a product depends on the market it is sold in (requirement REQ020).
 
 | ID | Category | Business requirement | Proposed owner | Sources |
 |---|---|---|---|---|
@@ -350,11 +349,11 @@ flowchart LR
 
 | Domain | In DDA | Main concept | What it covers | Roles | Concepts |
 |---|---|---|---|---|---|
-| <a id="dom001"></a>DOM001<br>**Products** | [DMD000000032](https://datadesign.maoperatingsystem.com/models/domains/DMD000000032) | Product | Everything an organisation makes, buys or sells, including ingredients, packaging, sizes and packs. This design uses it for what each product is, what it is made from, what it must be, how long it lasts and what its pack says. The domain has no concepts in DDA yet, so this design adds them. | [12](#53-canonical-roles) | [12](#55-concepts) |
-| <a id="dom003"></a>DOM003<br>**Documents** | [DMD000000016](https://datadesign.maoperatingsystem.com/models/domains/DMD000000016) | Document | Documents that give evidence for business processes. This design uses it for supplier certificates of analysis, change notices, certification documents and specification sheets. | [2](#53-canonical-roles) | [2](#55-concepts) |
-| <a id="dom002"></a>DOM002<br>**Legal Entities** | [DMD000000012](https://datadesign.maoperatingsystem.com/models/domains/DMD000000012) | Legal Entity | Organisations of every kind. This design uses it for suppliers, certifying bodies, the business named on a pack and the organisations that issue supplier documents. | [4](#53-canonical-roles) | [3](#55-concepts) |
+| <a id="dom001"></a>DOM001<br>**Products** | [DMD000000032](https://datadesign.maoperatingsystem.com/models/domains/DMD000000032) | Product | Everything an organisation makes, buys or sells, including ingredients, packaging, sizes and packs. This design uses it for what each product is, what it is made from, what it must be, how long it lasts and what its pack says. The domain has no concepts in DDA yet, so this design adds them. | [12](#53-roles) | [12](#55-concepts) |
+| <a id="dom003"></a>DOM003<br>**Documents** | [DMD000000016](https://datadesign.maoperatingsystem.com/models/domains/DMD000000016) | Document | Documents that give evidence for business processes. This design uses it for supplier certificates of analysis, change notices, certification documents and specification sheets. | [2](#53-roles) | [2](#55-concepts) |
+| <a id="dom002"></a>DOM002<br>**Legal Entities** | [DMD000000012](https://datadesign.maoperatingsystem.com/models/domains/DMD000000012) | Legal Entity | Organisations of every kind. This design uses it for suppliers, certifying bodies, the business named on a pack and the organisations that issue supplier documents. | [4](#53-roles) | [3](#55-concepts) |
 
-### 5.3 Canonical Roles
+### 5.3 Roles
 
 A role describes what something is while it is in a relationship. The same product can play several roles at once.
 
@@ -399,7 +398,7 @@ Each relationship reads as two sentences, one in each direction. *How many* says
 
 Every concept the design uses, whether DDA already has it or the design adds it. The code beneath each name is its DDA name.
 
-| Area | Concept | In DDA | What it is | Sits under | How many | Why it is needed |
+| Area | Concept | In DDA | What it is | Belongs under | How many | Why it is needed |
 |---|---|---|---|---|---|---|
 | Products | <a id="sbj001"></a>SBJ001<br>**Product**<br>Product | New | There is one of these for each product the business sells, and for each ingredient or packaging item it buys to make one. Everything else about a product refers back to it: what it is made from, what it must be, how long it lasts and what its pack says are each kept in their own concept. It is not a batch, which is one production run of a product. | — | — | [DRQ001](#drq001) · [DRQ002](#drq002) · [DRQ005](#drq005) |
 | Products | <a id="sbj002"></a>SBJ002<br>**Product Identifiers**<br>ProductIdentifiers | New | There is one of these for each identifier a product is known by, in each scheme, such as a trade item number or the organisation's own material number. You can rely on it to say which identifiers belong to which product and who issued each. It is not the name of the product, which belongs to the product itself, and it is not an identifier of an organisation, which belongs to the legal entity identifiers. | Product | Each product may have many, or none | [DRQ017](#drq017) |

@@ -253,7 +253,8 @@
     "url": "https://www.nsf.org/za/en/training/series/brcgs-vulnerability-assessment-for-food-fraud",
     "retrieved": "2026-09-24",
     "scope_ids": [
-      "SCI005"
+      "SCI005",
+      "SCI017"
     ],
     "type": "standard",
     "establishes": "A vulnerability assessment identifies the raw materials most vulnerable to adulteration or substitution in the supply chain, and is a requirement of the BRCGS Global Standards.",
@@ -269,7 +270,8 @@
     "url": "https://www.highspeedtraining.co.uk/hub/food-vulnerability-assessment-checklist/",
     "retrieved": "2026-09-24",
     "scope_ids": [
-      "SCI005"
+      "SCI005",
+      "SCI017"
     ],
     "type": "practitioner",
     "establishes": "Each ingredient is considered for its vulnerability to fraud, and the assessment sets the preventive actions needed to control it.",
@@ -285,7 +287,8 @@
     "url": "https://www.salsafood.co.uk/news/add0d885-6016-4280-9ce9-820cc152bc39-354",
     "retrieved": "2026-09-28",
     "scope_ids": [
-      "SCI005"
+      "SCI005",
+      "SCI014"
     ],
     "type": "standard",
     "establishes": "The BRCGS food safety standard requires a documented supplier authorisation procedure, so that every supplier of raw materials, including primary packaging, manages risks to quality and safety and runs effective traceability. Authorisation rests on certification, on supplier audits, or on both.",
@@ -319,7 +322,8 @@
     "retrieved": "2026-09-28",
     "scope_ids": [
       "SCI002",
-      "SCI005"
+      "SCI005",
+      "SCI015"
     ],
     "type": "practitioner",
     "establishes": "When an ingredient is substituted, the change has to carry through the specification, the recipe, the product data and the label. Most allergy alerts trace to mislabelling and weak version control inside the business rather than to the supplier.",
@@ -1020,7 +1024,8 @@
     "retrieved": "2026-11-30",
     "scope_ids": [
       "SCI005",
-      "SCI006"
+      "SCI006",
+      "SCI014"
     ],
     "type": "standard",
     "establishes": "Site management must require raw material suppliers to notify the site of changes in product composition where they could affect food sector packaging, design, processing or food safety.",
@@ -1038,7 +1043,8 @@
     "why_included": "The identity rule for a change to what goes into a product.",
     "retrieved": "2026-12-14",
     "scope_ids": [
-      "SCI001"
+      "SCI001",
+      "SCI016"
     ],
     "type": "standard",
     "status": "active",
@@ -1054,7 +1060,8 @@
     "why_included": "The standard that the identity rules come from.",
     "retrieved": "2026-12-14",
     "scope_ids": [
-      "SCI001"
+      "SCI001",
+      "SCI016"
     ],
     "type": "standard",
     "status": "active",
@@ -1152,7 +1159,7 @@
     ],
     "type": "regulatory",
     "establishes": "Date labels are not required by federal regulations, with one exception: infant formula must carry a use-by date.",
-    "why_included": "That a date mark is not among the items the United States requires on a pack, so the items differ by market.",
+    "why_included": "That a date mark is required in the United States only for infant formula, so the items a pack must show differ by market.",
     "status": "active",
     "withdrawn_reason": null,
     "applies": null

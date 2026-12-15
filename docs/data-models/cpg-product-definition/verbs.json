@@ -31,7 +31,7 @@
     ],
     "status": "active",
     "withdrawn_reason": null,
-    "definition": "A product is made from an ingredient for as long as that ingredient is in its formulation. This is the recipe line. While it holds, the ingredient goes into the product in a stated quantity, and the product's declared ingredient list, allergens and label follow from it. A product has many ingredients and an ingredient goes into many products; an ingredient may itself be made from other ingredients. The quantity used, its unit, the formulation version the line belongs to, its place in the declared list and whether it may be listed last belong to the line and are kept here. It does not say who supplies the ingredient, which is the authorised source, and it does not say where the product is made. To tell it apart from other arrangements between two products, ask whether one product physically goes into the other."
+    "definition": "A product is made from an ingredient for as long as that ingredient is in its formulation. This is the recipe line. While it holds, the ingredient goes into the product in a stated quantity, and the product's declared ingredient list follows from it. A product cannot be an ingredient of itself, directly or through other products. A product has many ingredients and an ingredient goes into many products; an ingredient may itself be made from other ingredients. The quantity used, its unit, the formulation version the line belongs to, its place in the declared list and whether it may be listed last belong to the line and are kept here. It does not say who supplies the ingredient, which is the authorised source, and it does not say where the product is made. To tell it apart from other arrangements between two products, ask whether one product physically goes into the other."
   },
   {
     "id": "REL002",
@@ -119,7 +119,7 @@
     ],
     "status": "active",
     "withdrawn_reason": null,
-    "definition": "A product is compared with another for as long as a claim on its pack rests on that comparison, such as lower in sugar than another. This is the comparison behind a claim. While it holds, the other product is the reference the claim is measured against. A claim measured against a range of foods has no such link and says so in its basis. A product may be compared with several references and a reference may be used by several products. What the claim is compared against and the difference between the two belong to the comparison and are kept here. It does not hold the wording of the claim or the values it rests on, which belong to the product. To tell it apart from other arrangements between two products, ask whether the claim would stop being true if the other product changed."
+    "definition": "A product is compared with another for as long as a claim on its pack rests on that comparison, such as lower in sugar than another. This is the comparison behind a claim. While it holds, the other product is the reference the claim is measured against. A claim measured against a range of foods has no such link, and the claim holds its basis. A product may be compared with several references and a reference may be used by several products. The difference between the two, where it is worked out, belongs to the comparison and is kept here. It does not hold the wording of the claim or the values it rests on, which belong to the product. To tell it apart from other arrangements between two products, ask whether the claim would stop being true if the other product changed."
   },
   {
     "id": "REL005",
