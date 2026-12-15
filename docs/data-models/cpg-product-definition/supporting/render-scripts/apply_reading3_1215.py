@@ -91,7 +91,7 @@ A["ATR063"]["definition"] = sub(A["ATR063"]["definition"], "only when it altered
 A["ATR100"]["definition"] = sub(A["ATR100"]["definition"], "something the pack must show: the list of ingredients, an allergen statement or a declared nutrition value by more than the market's tolerance allows.",
                                 "something the pack must show: the list of ingredients or an allergen statement, or a declared nutrition value by more than the market's tolerance allows.")
 A["ATR098"]["definition"] = sub(A["ATR098"]["definition"], "a Local product, a variant of a logical product that can be sold, chosen from a list.",
-                                "a Local product, a variant of a logical product that can be sold, chosen from a list. Local here does not mean a local market.")
+                                "a Local product, a variant of a logical product that can be sold, chosen from a list.")
 A["ATR108"]["definition"] = sub(A["ATR108"]["definition"], "according to the nutrient and the market.", "according to the nutrient and the market. It is text because the shared list of units holds no kilojoules, milligrams or micrograms.")
 pass
 A["ATR080"]["definition"] = A["ATR080"]["definition"]

@@ -2606,7 +2606,7 @@
     "subject_id": "SBJ022",
     "relationship_id": null,
     "code": "ProductCPGDefinitionCPGProductType",
-    "definition": "Whether the product is a Logical product, a grouping of related sizes and packs that is never sold, or a Local product, a variant of a logical product that can be sold, chosen from a list. Local here does not mean a local market. It is recorded only for a product that groups variants or is one; a product with no variants is simply a product and has no kind. This fact is kept in this one place for a product.",
+    "definition": "Whether the product is a Logical product, a grouping of related sizes and packs that is never sold, or a Local product, a variant of a logical product that can be sold, chosen from a list. It is recorded only for a product that groups variants or is one; a product with no variants is simply a product and has no kind. This fact is kept in this one place for a product.",
     "datatype": "LOOKUP",
     "lookup_id": "LKP019",
     "nature": "observed",
