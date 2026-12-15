@@ -180,7 +180,7 @@
     },
     {
       "id": "SCA005",
-      "statement": "What changes over time is kept with dates: formulations, specifications, supplier authorisations, certifications, shelf lives, identifiers, allergen and substance entries, nutrition values, markets, channels and pictures. The items on a pack and the claims it makes are dated through the market period they belong to: where either changes within a market, the market is held as a new period from the day the change applies, and its channels belong to the period they were entered under. The design does not follow a product from launch to discontinuation as a single lifecycle.",
+      "statement": "What changes over time is kept with dates: formulations, specifications, supplier authorisations, certifications, shelf lives, identifiers, allergen and substance entries, nutrition values, markets, channels and pictures. The items on a pack and the claims it makes are dated through the market period they belong to: where either changes within a market, the market is held as a new period from the day the change applies, and each period holds its own label items, claims and channels. A channel keeps its own dates for opening and closing within its period. The design does not follow a product from launch to discontinuation as a single lifecycle.",
       "kind": "Design rule"
     },
     {
@@ -205,7 +205,7 @@
     },
     {
       "id": "SCA010",
-      "statement": "Each variant of a product is a product in its own right. The logical product above them only groups them and is never made, bought or sold. A product that differs in recipe is a different product and is not one of the variants of the original.",
+      "statement": "Each variant of a product is a product in its own right. The logical product above them only groups them and is never made, bought or sold. A product whose recipe differs in a way that makes it a different product (requirements REQ009 and REQ058) is not one of the variants of the original.",
       "kind": "Design rule"
     },
     {
@@ -302,7 +302,7 @@
     },
     {
       "id": "SCQ004",
-      "note": "Which register authorises a health claim in Northern Ireland. The reference is held whichever register it is (assumption SCA019).",
+      "note": "Which register authorises a health claim in Northern Ireland. The reference is held whichever register it is (limit SCA019).",
       "owner": "Regulatory lead"
     },
     {

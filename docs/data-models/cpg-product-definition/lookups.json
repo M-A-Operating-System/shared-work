@@ -1256,7 +1256,7 @@
   {
     "id": "LKP018",
     "code": "ProductAllergensAndSubstancesPresenceTypes",
-    "definition": "Whether a product contains an allergen or substance, because it is in what the product is made from, or only may be present through cross-contact. You can rely on it to separate one the food is made with from one that could be present without being an ingredient. Only an allergen can be only possibly present, and only a contained entry brings a statement. It is not the reason, which is the explanation held with the entry.",
+    "definition": "Whether a product contains an allergen or substance, because it is in what the product is made from, or only may be present through cross-contact. You can rely on it to separate one the food is made with from one that could be present without being an ingredient. Only an allergen can be only possibly present. Only a contained entry brings the wording a market requires for a substance; an allergen that may be present brings only the voluntary precautionary statement. It is not the reason, which is the explanation held with the entry.",
     "scope": "concept",
     "values": [
       {
