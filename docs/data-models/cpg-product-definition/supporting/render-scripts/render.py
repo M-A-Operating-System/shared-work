@@ -372,7 +372,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # ---- 3 business requirements
     w("## 3 Business Requirements")
     w("")
-    w("These are the requirements the business is subject to, and the owner named beside each is the role that answers for it. Most can be checked against the source beside them. REQ053 records a decision the business makes, and REQ058 is the design's own reading, open until SCQ006 is answered. Requirements are grouped by category, so the numbers are not in order. Each owner is a role in the business and not a person, and the table below shows the kinds of requirement each answers for. Which rules apply to a product depends on the market it is sold in (requirement REQ020).")
+    w("These are the requirements the business is subject to, and the owner named beside each is the role that answers for it. Most of these are obligations the business is subject to and can be checked against the source beside them. Two are not: REQ053 records a decision the business makes, and REQ058 is the design's own reading, open until SCQ006 is answered. Requirements are grouped by category, so the numbers are not in order. Each owner is a role in the business and not a person, and the table below shows the kinds of requirement each answers for. Which rules apply to a product depends on the market it is sold in (requirement REQ020).")
     w("")
     by_owner: dict[str, dict[str, int]] = {}
     for q in reqs:
@@ -542,7 +542,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # 5.5 concepts
     w("### 5.5 Concepts")
     w("")
-    w("Every concept the design uses, whether DDA already has it or the design adds it. The code beneath each name is its DDA name. Some facts are kept on the link between two products or organisations and not on a concept: these are the nine relationships in 5.4, and their facts are in 5.7.")
+    w("Every concept the design uses, whether DDA already has it or the design adds it. The code beneath each name is its DDA name. Some facts are kept on the link between two products or organisations and not on a concept: these are the nine relationships in 5.4, of which seven carry facts of their own, and those facts are in 5.7. The attributes of Legal Entity, its identifiers and its address are held in DDA and are not repeated here.")
     w("")
     w("| Area | Concept | DDA record | What it is | Belongs under | How many | Serves |")
     w("|---|---|---|---|---|---|---|")
@@ -640,7 +640,7 @@ def render(pkg: Path, prev: Path, changeset: dict[str, Any]) -> str:
     # 5.7 Attributes: every attribute in the design, one table for each concept or link that holds any (lite edition: its own section)
     w("### 5.7 Attributes")
     w("")
-    w("Every fact the design keeps about each concept, and about the links between records where a link carries facts of its own. A fact is kept once as a fact. What the pack prints is kept separately as label text, so that a pack that disagrees with the fact can be seen. *Required* says whether the fact must always be given. A fact that is worked out is held for every entry but is not typed in. A fact with a list of values takes one of that list's values, shown in 5.6.")
+    w("Every fact the design keeps about each concept, and about the links between records where a link carries facts of its own. A fact is kept once as a fact. What the pack prints is kept separately as label text, so that a pack that disagrees with the fact can be seen. *Required* says whether the fact must always be given. A fact that is worked out is not typed in; where it cannot be worked out for an entry, it is left blank. A fact with a list of values takes one of that list's values, shown in 5.6.")
     w("")
     type_name = {"TEXT": "Text", "LONGTEXT": "Long text", "DATE": "Date", "FLOAT": "Number", "INTEGER": "Whole number", "BOOLEAN": "Yes or no", "LOOKUP": "One of a list"}
     lk_id = {l["id"]: l for l in lookups}

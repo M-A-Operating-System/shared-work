@@ -180,7 +180,7 @@
     },
     {
       "id": "SCA005",
-      "statement": "What changes over time is kept with dates: formulations, specifications, supplier authorisations, certifications, shelf lives, identifiers, allergen and substance entries, nutrition values, markets, channels and pictures. The items on a pack and the claims it makes are dated through the market period they belong to: where either changes within a market, the market is held as a new period from the day the change applies, and each period holds its own label items, claims and channels. A channel keeps its own dates for opening and closing within its period. The design does not follow a product from launch to discontinuation as a single lifecycle.",
+      "statement": "What changes over time is kept with dates: formulations, specifications, supplier authorisations, certifications, shelf lives, identifiers, allergen and substance entries, nutrition values, markets, channels, origins and pictures. Fraud assessments and supplier documents carry the date they were made and not a period of validity. The items on a pack and the claims it makes are dated through the market period they belong to: where either changes within a market, the market is held as a new period from the day the change applies, and each period holds its own label items, claims and channels. A channel keeps its own dates for opening and closing within its period. The design does not follow a product from launch to discontinuation as a single lifecycle.",
       "kind": "Design rule"
     },
     {
