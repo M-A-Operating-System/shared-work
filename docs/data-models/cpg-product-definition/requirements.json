@@ -799,5 +799,18 @@
       "SRC073",
       "SRC074"
     ]
+  },
+  {
+    "id": "REQ057",
+    "category": "Declaration",
+    "owner": "Regulatory lead",
+    "subgroup_id": null,
+    "satisfied_by": "model",
+    "status": "active",
+    "withdrawn_reason": null,
+    "statement": "In the United States the sugars a food declares as put in are those put in during processing or packaged as such, such as sugar, syrups, honey and juice concentrated beyond its own sugar. Sugars that are naturally in the food, such as milk sugar, are counted in the total sugars only. Some juice concentrate is left out, according to how the finished product uses it. Where a food holds both natural and put-in sugars, the manufacturer keeps records to verify the amount declared.",
+    "source_ids": [
+      "SRC070"
+    ]
   }
 ]

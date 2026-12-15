@@ -515,7 +515,7 @@
       {
         "code": "ADDEDSUGARS",
         "name": "Sugars put in",
-        "definition": "The sugars put into the food during making, within the total sugars, which the United States requires."
+        "definition": "The sugars put into the food during making, or packaged as such, within the total sugars, which the United States requires. Sugars naturally in the food, such as milk sugar, are not part of it."
       },
       {
         "code": "VITAMIND",

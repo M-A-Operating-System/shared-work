@@ -213,15 +213,18 @@
       "REQ014",
       "REQ015",
       "REQ016",
-      "REQ055"
+      "REQ055",
+      "REQ057"
     ],
     "must_record": [
       "Each nutrition value shown on pack, the amount and unit it is stated for, how it was arrived at, and how far it may vary",
-      "For a calculated value, the allowance made for the edible part, for weight change in preparation and for nutrient loss"
+      "For a calculated value, the allowance made for the edible part, for weight change in preparation and for nutrient loss",
+      "For a United States declaration, how much of the sugars were put in, for each product and ingredient"
     ],
     "must_answer": [
       "What are this product's nutrition values, how was each arrived at, and how far may each vary?",
-      "Which nutrients must this market's declaration show?"
+      "Which nutrients must this market's declaration show?",
+      "How much of this product's sugars were put in, and which ingredients bring them?"
     ],
     "temporality": "as-at",
     "must_prevent": [

@@ -225,6 +225,10 @@
     {
       "id": "SCA023",
       "statement": "Which items a market requires on the pack of a product is stated by the person responsible from the published rules, and the design records that answer for each product and market. It does not evaluate the rules or judge whether what a pack prints is correct."
+    },
+    {
+      "id": "SCA024",
+      "statement": "Whether the sugars an ingredient brings count as put in, for a given finished product, is judged by the person responsible from the United States rule. The design holds the declared value and how it was arrived at, and does not work it out."
     }
   ],
   "questions_unanswered": [

@@ -562,7 +562,7 @@
           {
             "lookup_code": "ADDEDSUGARS",
             "lookup_name": "Sugars put in",
-            "lookup_description": "The sugars put into the food during making, within the total sugars, which the United States requires."
+            "lookup_description": "The sugars put into the food during making, or packaged as such, within the total sugars, which the United States requires. Sugars naturally in the food, such as milk sugar, are not part of it."
           },
           {
             "lookup_code": "VITAMIND",

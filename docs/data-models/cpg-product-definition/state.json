@@ -734,6 +734,26 @@
       ],
       "result": "pass",
       "reason": ""
+    },
+    {
+      "id": "SCN048",
+      "question": "How much of this product's sugars were put in, and which ingredients bring them?",
+      "data_requirement_ids": [
+        "DRQ009"
+      ],
+      "kind": "designed",
+      "as_at": "as-at",
+      "path": [
+        "REL001",
+        "SBJ006",
+        "ATR037",
+        "ATR038",
+        "ATR103",
+        "ATR104",
+        "ATR039"
+      ],
+      "result": "pass",
+      "reason": ""
     }
   ],
   "document": {
