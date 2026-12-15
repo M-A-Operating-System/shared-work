@@ -116,14 +116,15 @@
   {
     "id": "REQ009",
     "category": "Identity",
-    "statement": "A change to the declared ingredients, the net quantity, a certification mark or the pack count makes a different product. Other changes do not.",
+    "statement": "A change to the recipe makes a different product only when both of these are true: the change alters what the law requires the pack to declare, and the business expects its customers or shoppers to tell the difference. A small change that alters neither, such as a little less salt, is the same product.",
     "owner": "Regulatory lead",
     "subgroup_id": null,
     "satisfied_by": "model",
     "source_ids": [
+      "SRC065",
+      "SRC066",
       "SRC001",
-      "SRC002",
-      "SRC060"
+      "SRC002"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -131,12 +132,14 @@
   {
     "id": "REQ010",
     "category": "Identity",
-    "statement": "What goes into a product changes over time while it remains the same product.",
+    "statement": "A change to the recipe that does not make a different product is a new version of what goes into the same product, applying from a stated date. The product keeps its identity and its history.",
     "owner": "Technical lead",
     "subgroup_id": null,
     "satisfied_by": "model",
     "source_ids": [
-      "SRC001"
+      "SRC001",
+      "SRC066",
+      "SRC068"
     ],
     "status": "active",
     "withdrawn_reason": null
@@ -482,7 +485,7 @@
   {
     "id": "REQ035",
     "category": "Identity",
-    "statement": "Versions of one product that differ only in size, format or pack count are grouped under a single logical product that is never sold itself. Each version is identified, formulated and labelled in its own right.",
+    "statement": "Variants of one product, which differ only in size, format or pack count, are grouped under a single logical product that is never sold itself. Each variant is identified, formulated and labelled in its own right.",
     "owner": "Commercial lead",
     "subgroup_id": null,
     "satisfied_by": "model",
@@ -720,5 +723,35 @@
     ],
     "status": "active",
     "withdrawn_reason": null
+  },
+  {
+    "id": "REQ052",
+    "category": "Identity",
+    "owner": "Regulatory lead",
+    "subgroup_id": null,
+    "satisfied_by": "model",
+    "status": "active",
+    "withdrawn_reason": null,
+    "statement": "A change to the declared net content, the size, the number of units in the pack or a certification mark that matters to the buyer makes a different product, whatever the recipe.",
+    "source_ids": [
+      "SRC060",
+      "SRC067",
+      "SRC001",
+      "SRC002"
+    ]
+  },
+  {
+    "id": "REQ053",
+    "category": "Identity",
+    "owner": "Regulatory lead",
+    "subgroup_id": null,
+    "satisfied_by": "model",
+    "status": "active",
+    "withdrawn_reason": null,
+    "statement": "Whether customers are expected to notice a change is the business's own decision, so each decision on whether a change made a different product is recorded with its reason.",
+    "source_ids": [
+      "SRC065",
+      "SRC068"
+    ]
   }
 ]

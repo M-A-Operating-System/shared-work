@@ -1028,5 +1028,69 @@
     "status": "active",
     "withdrawn_reason": null,
     "applies": "Global SQF certification"
+  },
+  {
+    "id": "SRC065",
+    "title": "GTIN decision support tool: declared formulation or functionality",
+    "organisation": "GS1",
+    "url": "https://gs1.org/1/gtinrules/en/rule/263/declared-formulation-or-functionality",
+    "establishes": "A new GTIN is required for a change to the formulation of a trade item only when the change affects the legally required declared information and the brand owner expects the consumer or supply chain partner to distinguish the difference. Both must be met. Formulation is a list of the ingredients or components used to create a trade item.",
+    "why_included": "The identity rule for a change to what goes into a product.",
+    "retrieved": "2026-12-14",
+    "scope_ids": [
+      "SCI001"
+    ],
+    "type": "standard",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "Global GS1 rules"
+  },
+  {
+    "id": "SRC066",
+    "title": "GTIN Management Standard",
+    "organisation": "GS1",
+    "url": "https://ref.gs1.org/standards/gtin-management",
+    "establishes": "Sets the guiding principles for when a trade item needs a new GTIN, defines formulation as a list of the ingredients or components used to create a trade item, and says a change needs a new GTIN only where at least one guiding principle applies.",
+    "why_included": "The standard that the identity rules come from.",
+    "retrieved": "2026-12-14",
+    "scope_ids": [
+      "SCI001"
+    ],
+    "type": "standard",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "Global GS1 rules"
+  },
+  {
+    "id": "SRC067",
+    "title": "GTIN decision support tool: trade item supplied in new size",
+    "organisation": "GS1",
+    "url": "https://www.gs1.org/1/gtinrules/en/rule/139/trade-item-supplied-in-new-size",
+    "establishes": "Different sized trade items must have different GTINs.",
+    "why_included": "The identity rule for a change of size.",
+    "retrieved": "2026-12-14",
+    "scope_ids": [
+      "SCI001"
+    ],
+    "type": "standard",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "Global GS1 rules"
+  },
+  {
+    "id": "SRC068",
+    "title": "GTIN decision support tool: specifications vary within parameters",
+    "organisation": "GS1",
+    "url": "https://www.gs1.org/1/gtinrules/en/rule/144/specifications-vary-within-parameters",
+    "establishes": "No new GTIN is required where the trade item still falls within the specification defined for trading purposes by the party assigning the GTIN.",
+    "why_included": "Why a change within limits the business has set is still the same product.",
+    "retrieved": "2026-12-14",
+    "scope_ids": [
+      "SCI001"
+    ],
+    "type": "standard",
+    "status": "active",
+    "withdrawn_reason": null,
+    "applies": "Global GS1 rules"
   }
 ]

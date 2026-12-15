@@ -1,6 +1,6 @@
 {
   "domain": "CPG - Product Definition",
-  "business": "Consumer packaged goods are products that a company makes and sells in packs to consumers through shops and online, and this design covers food and beverage products. The design records what each product is: the logical product, its variants (the sizes, packs and recipes that are sold) and the ingredients that go into it. Around that it records what a product must be, who may supply its ingredients, what may be said about it on pack, and where it is sold and how it is pictured. It does not cover how a product is made: factories, production lines, machines, batches and the steps of manufacture belong to the proposed CPG Manufacturing and Supply Chain model.",
+  "business": "Consumer packaged goods are products that a company makes and sells in packs to consumers through shops and online, and this design covers food and beverage products. The design records what each product is: the logical product, its variants (the sizes, formats and pack counts that are sold) and the ingredients that go into it. Around that it records what a product must be, who may supply its ingredients, what may be said about it on pack, and where it is sold and how it is pictured. It does not cover how a product is made: factories, production lines, machines, batches and the steps of manufacture belong to the proposed CPG Manufacturing and Supply Chain model.",
   "subgroups": [
     {
       "id": "SCG001",
@@ -11,7 +11,7 @@
   "in_scope": [
     {
       "id": "SCI001",
-      "statement": "What a product is — how it is identified, how its variants (sizes, packs and recipes) relate to each other, and how they are grouped under one logical product that is not itself sold"
+      "statement": "What a product is — how it is identified, how its variants (sizes, formats and pack counts) relate to each other, and how they are grouped under one logical product that is not itself sold"
     },
     {
       "id": "SCI002",
@@ -176,7 +176,7 @@
     },
     {
       "id": "SCA010",
-      "statement": "Each version of a product is a product in its own right. The logical product above them only groups them and is never made, bought or sold."
+      "statement": "Each variant of a product is a product in its own right. The logical product above them only groups them and is never made, bought or sold."
     },
     {
       "id": "SCA012",

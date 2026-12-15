@@ -433,7 +433,7 @@
     },
     {
       "id": "SCN026",
-      "question": "Which products are sold as versions of this logical product, and how does each differ?",
+      "question": "Which products are sold as variants of this logical product, and how does each differ?",
       "data_requirement_ids": [
         "DRQ019"
       ],
@@ -647,7 +647,7 @@
     },
     {
       "id": "SCN043",
-      "question": "Which products are groupings, and which are the versions that can be sold?",
+      "question": "Which products are groupings, and which are the variants that can be sold?",
       "data_requirement_ids": [
         "DRQ032"
       ],
@@ -676,6 +676,26 @@
         "ATR048",
         "ATR051",
         "ATR099"
+      ],
+      "result": "pass",
+      "reason": ""
+    },
+    {
+      "id": "SCN045",
+      "question": "Why was this change treated as a different product, or as the same one?",
+      "data_requirement_ids": [
+        "DRQ006"
+      ],
+      "kind": "designed",
+      "as_at": "as-at",
+      "path": [
+        "SBJ001",
+        "SBJ012",
+        "ATR062",
+        "ATR063",
+        "ATR100",
+        "ATR101",
+        "ATR064"
       ],
       "result": "pass",
       "reason": ""
@@ -1753,13 +1773,14 @@
       "kind": "conflict",
       "artefact_ids": [
         "REQ009",
+        "REQ052",
         "SBJ012",
         "REL002"
       ],
-      "justification": "An external identity rule makes a change to the declared ingredients, the net quantity, a certification mark or the pack count a different product (requirement REQ009). Principle 1 asks that identity survive changes over time. For these changes it does not. In this conflict the design follows the requirement.",
+      "justification": "External identity rules make a recipe change a different product when it alters what the pack must declare and customers are expected to notice, and make a change of net content, size, pack count or certification mark a different product whatever the recipe (requirements REQ009 and REQ052). Principle 1 asks that identity survive changes over time. For these changes it does not. In this conflict the design follows the requirement.",
       "consequence": "A question about one product over time has to follow a link from the old product to the new one, and cannot rely on a single identity. Anyone counting products before and after such a change will count two.",
       "owner": "Regulatory lead",
-      "route_back": "Restating REQ009 so that such a change is a new version keeps one identity. The identity-changes concept would then be replaced by formulation versions."
+      "route_back": "Restating REQ009 and REQ052 so that such a change is a new version keeps one identity. The identity-changes concept would then be replaced by formulation versions."
     },
     {
       "id": "EXC002",
@@ -1829,7 +1850,7 @@
     },
     {
       "id": "DEC006",
-      "question": "A Local product is a version of a logical product that can be sold. A product that is sold in a single size and format has no logical product above it. Should every sold product have a logical product above it, even where there is only one version, or may a sold product stand alone?",
+      "question": "A Local product is a variant of a logical product that can be sold. A product that is sold in a single size and format has no logical product above it. Should every sold product have a logical product above it, even where there is only one variant, or may a sold product stand alone?",
       "options": [
         "Every sold product has a logical product above it",
         "A sold product may stand alone, and is then Local without a logical product"
@@ -1843,7 +1864,7 @@
   ],
   "converged": false,
   "gate_decision": null,
-  "summary": "This design covers what a food or beverage product is, what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The formulation, meaning the list of what goes into a product and how much, is at its heart. The order ingredients are listed in, the allergens, the nutrition values and the claims on a pack all follow from the formulation, so a change to it shows which labels and claims it reaches. Where an ingredient is bought in already made, the design relies on what the supplier declares is inside it, and records who declared it and whether it was checked.\n\nProducts are held in two layers. Each size, pack and recipe is a product in its own right, with its own identifiers, formulation, allergens and label. A logical product above them groups the versions that belong together and is never made, bought or sold itself. It exists only where there are versions to group, and a product with no versions is simply a product. Product is used by every industry, so the facts only a consumer goods product has sit in its consumer goods definition, which says whether the product is a logical product or a local one, a version that can be sold. Whether a product is an ingredient is identified from the formulations it appears in. A product is listed in markets, each named by a country or by a wider region, and the items on its pack, the claims it makes and the sales channels it uses belong to that listing. A claim is a nutrition claim, a comparison, a health claim or a claim of lower disease risk, and holds the authorisation it relies on where one is needed. The design covers three markets, the United States, the European Union and the United Kingdom, which includes Northern Ireland, and no others. It holds a market as a value in its lists, so it extends to any other country or wider region without a change of structure, but none is included here by choice.\n\nThe design has these limits. It cannot say what is inside a bought-in ingredient beyond what the supplier declares. It finds every product that uses a recalled ingredient but not which batches. It does not work a product's shelf life out from the shelf lives of its ingredients, because the rule depends on processing, which the sources do not describe. It holds the authorisation a health claim relies on and does not check it against a register. It treats the European Union as one market and does not map its member countries, and it treats the United Kingdom as one market with no entry of its own for Northern Ireland (assumptions SCA012 and SCA014). Batches, factories and the places inside them down to the shop floor, supplier sites and supply chain detail belong to the proposed CPG Manufacturing and Supply Chain model.",
+  "summary": "This design covers what a food or beverage product is, what goes into it, where it is sold, what it must be, how long it lasts, who may supply its ingredients and what may be said about it on pack. The formulation, meaning the list of what goes into a product and how much, is at its heart. The order ingredients are listed in, the allergens, the nutrition values and the claims on a pack all follow from the formulation, so a change to it shows which labels and claims it reaches. Where an ingredient is bought in already made, the design relies on what the supplier declares is inside it, and records who declared it and whether it was checked.\n\nProducts are held in two layers. Each size, format and pack count is a product in its own right, with its own identifiers, formulation, allergens and label. A recipe change makes a different product only where it changes what the pack must declare and the business expects its customers to notice; any other recipe change is a new formulation version of the same product, and a change of net content, size, pack count or certification mark always makes a different product. A logical product above them groups the variants that belong together and is never made, bought or sold itself. It exists only where there are variants to group, and a product with no variants is simply a product. Product is used by every industry, so the facts only a consumer goods product has sit in its consumer goods definition, which says whether the product is a logical product or a local one, a variant that can be sold. Whether a product is an ingredient is identified from the formulations it appears in. A product is listed in markets, each named by a country or by a wider region, and the items on its pack, the claims it makes and the sales channels it uses belong to that listing. A claim is a nutrition claim, a comparison, a health claim or a claim of lower disease risk, and holds the authorisation it relies on where one is needed. The design covers three markets, the United States, the European Union and the United Kingdom, which includes Northern Ireland, and no others. It holds a market as a value in its lists, so it extends to any other country or wider region without a change of structure, but none is included here by choice.\n\nThe design has these limits. It cannot say what is inside a bought-in ingredient beyond what the supplier declares. It finds every product that uses a recalled ingredient but not which batches. It does not work a product's shelf life out from the shelf lives of its ingredients, because the rule depends on processing, which the sources do not describe. It holds the authorisation a health claim relies on and does not check it against a register. It treats the European Union as one market and does not map its member countries, and it treats the United Kingdom as one market with no entry of its own for Northern Ireland (assumptions SCA012 and SCA014). Batches, factories and the places inside them down to the shop floor, supplier sites and supply chain detail belong to the proposed CPG Manufacturing and Supply Chain model.",
   "editorial": {
     "document_sha256": "7e1636521c3810fb47a203966d00bbe57caf8ce912de15890e0c84892ac5f812",
     "reviewed_on": "2026-12-14",

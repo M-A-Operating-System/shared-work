@@ -126,14 +126,18 @@
       "REQ008",
       "REQ009",
       "REQ010",
-      "REQ035"
+      "REQ035",
+      "REQ052",
+      "REQ053"
     ],
     "must_record": [
-      "Each size and pack as its own product, linked to its family, with what makes it differ",
-      "Each change to a product, whether it made a different product or a new version, and why"
+      "Each size, format and pack count as its own product, linked to its family, with what makes it differ",
+      "Each change to a product, whether it made a different product or a new version of the same one",
+      "For each change, whether it altered what the pack must declare, whether customers were expected to notice, and the reason"
     ],
     "must_answer": [
-      "Which packs of this product exist, and did this change make a different product?"
+      "Which packs of this product exist, and did this change make a different product?",
+      "Why was this change treated as a different product, or as the same one?"
     ],
     "temporality": "as-at",
     "must_prevent": [],
@@ -456,7 +460,7 @@
       "Which products are only groupings, never made, bought or sold"
     ],
     "must_answer": [
-      "Which products are sold as versions of this logical product, and how does each differ?"
+      "Which products are sold as variants of this logical product, and how does each differ?"
     ],
     "temporality": "current",
     "must_prevent": [
@@ -812,10 +816,10 @@
       "REQ008"
     ],
     "must_record": [
-      "For each consumer goods product, whether it is a grouping of related sizes and packs or a version that can be sold"
+      "For each consumer goods product, whether it is a grouping of related sizes and packs or a variant that can be sold"
     ],
     "must_answer": [
-      "Which of our products are groupings, and which are versions that can be sold?"
+      "Which of our products are groupings, and which are variants that can be sold?"
     ],
     "temporality": "as-at",
     "must_prevent": [],

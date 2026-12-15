@@ -1001,17 +1001,17 @@
       "fields": {
         "lookup_type_code": "ProductCPGDefinitionCPGProductTypes",
         "lookup_type_name": "ProductCPGDefinitionCPGProductTypes",
-        "lookup_type_description": "The two kinds of consumer goods product that set a product apart by what it is: a grouping of related sizes and packs, and a version that can be sold. You can rely on it to say which of the two a product is. It is not whether the product is an ingredient, which is identified from the formulations it appears in, nor the link from a version to its grouping, which is kept separately between products.",
+        "lookup_type_description": "The two kinds of consumer goods product that set a product apart by what it is: a grouping of related sizes and packs, and a variant that can be sold. You can rely on it to say which of the two a product is. It is not whether the product is an ingredient, which is identified from the formulations it appears in, nor the link from a variant to its grouping, which is kept separately between products.",
         "lookups": [
           {
             "lookup_code": "LOGICAL",
             "lookup_name": "Logical",
-            "lookup_description": "A product that stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what the versions share and is never made, bought or sold."
+            "lookup_description": "A product that stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what its variants share and is never made, bought or sold."
           },
           {
             "lookup_code": "LOCAL",
             "lookup_name": "Local",
-            "lookup_description": "A version of a logical product that can be sold, such as one size, format or pack count of it. It is sold and counted on its own."
+            "lookup_description": "A variant of a logical product that can be sold, such as one size, format or pack count of it. It is sold and counted on its own."
           }
         ]
       },
@@ -1178,7 +1178,7 @@
       "fields": {
         "concept_code": "ProductIdentityChanges",
         "concept_name": "ProductIdentityChanges",
-        "concept_description": "There is one of these for each change made to a product that affects what it is. You can rely on it to say whether the change made a different product or only a new version of what goes in, and why. It is not the new version itself, which is a formulation version, and a different product is a product of its own.",
+        "concept_description": "There is one of these for each change made to a product that affects what it is. You can rely on it to say whether the change made a different product or only a new formulation version of the same one, which of the two tests for a recipe change it met, and why. It is not the new formulation version itself, which is kept with the formulation, and a different product is a product of its own.",
         "concept_parent": "SBJ001",
         "concept_parent_rel": "ONE_TO_MANY_OPTIONAL"
       },
@@ -1360,7 +1360,7 @@
       "fields": {
         "role_code": "CPGLogicalProduct",
         "role_name": "Logical Product",
-        "role_description": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what the versions share and is never itself made, bought or sold. It is not an Ingredient, which is defined by where a product goes and not by what it groups. A logical product with no sizes or packs left stops being a Logical Product, and its history remains on record.",
+        "role_description": "A product is a Logical Product while it stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what its variants share and is never itself made, bought or sold. It is not an Ingredient, which is defined by where a product goes and not by what it groups. A logical product with no sizes or packs left stops being a Logical Product, and its history remains on record.",
         "role_domains": [
           "DMD000000032"
         ]
@@ -1563,7 +1563,7 @@
       "fields": {
         "relationship_code": "ProductVariants",
         "relationship_name": "ProductVariants",
-        "relationship_description": "A product belongs to a logical product for as long as it is one of that definition's sizes, formats or pack counts. This is the grouping arrangement. While it holds, the product is sold and counted on its own, and what the versions share is held once on the definition. A definition groups many products and a product belongs to one definition at a time. The kind of difference, such as size, format or pack count, and its value belong to the arrangement and are kept here. It does not say what goes into a product, which is its formulation, and a logical product is never made, bought or sold. To tell it apart from other arrangements between two products, ask whether the one is only another size or pack of the same thing.",
+        "relationship_description": "A product belongs to a logical product for as long as it is one of that definition's sizes, formats or pack counts. This is the grouping arrangement. While it holds, the product is sold and counted on its own, and what the variants share is held once on the definition. A definition groups many products and a product belongs to one definition at a time. The kind of difference, such as size, format or pack count, and its value belong to the arrangement and are kept here. It does not say what goes into a product, which is its formulation, and a logical product is never made, bought or sold. To tell it apart from other arrangements between two products, ask whether the one is only another size or pack of the same thing.",
         "relationship_domain": "DMD000000032",
         "relationship_destination_domain": "DMD000000032",
         "relationship_forward_verb": "Belongs To",
@@ -2909,7 +2909,7 @@
         "attribute_code": "ProductIdentityChangesMadeNewProduct",
         "attribute_name": "ProductIdentityChangesMadeNewProduct",
         "attribute_fqn_name": "ProductIdentityChangesMadeNewProduct",
-        "attribute_description": "Whether the change made a different product, rather than a new version of what goes into the same one. This fact is kept in this one place for a change to a product.",
+        "attribute_description": "Whether the change made a different product, rather than a new version of what goes into the same one. A recipe change makes a different product only when it altered what the pack must declare and customers were expected to notice; a change of net content, size, pack count or certification mark always does. This fact is kept in this one place for a change to a product.",
         "attribute_type": "BOOLEAN",
         "attribute_concept": "SBJ012"
       },
@@ -3410,7 +3410,7 @@
         "attribute_code": "ProductCPGDefinitionCPGProductType",
         "attribute_name": "ProductCPGDefinitionCPGProductType",
         "attribute_fqn_name": "ProductCPGDefinitionCPGProductType",
-        "attribute_description": "Whether the product is a Logical product, a grouping of related sizes and packs that is never sold, or a Local product, a version of a logical product that can be sold, chosen from a list. A product with no variants is simply a product and has neither, and that a product is an ingredient is identified from the formulations it appears in. This fact is kept in this one place for a product.",
+        "attribute_description": "Whether the product is a Logical product, a grouping of related sizes and packs that is never sold, or a Local product, a variant of a logical product that can be sold, chosen from a list. A product with no variants is simply a product and has neither, and that a product is an ingredient is identified from the formulations it appears in. This fact is kept in this one place for a product.",
         "attribute_type": "LOOKUP",
         "attribute_lookup_type": "LKP019",
         "attribute_class": "PUBLIC",
@@ -3438,6 +3438,42 @@
       },
       "depends_on": [
         34
+      ]
+    },
+    {
+      "seq": 145,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR100",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductIdentityChangesChangedDeclaredInformation",
+        "attribute_name": "ProductIdentityChangesChangedDeclaredInformation",
+        "attribute_fqn_name": "ProductIdentityChangesChangedDeclaredInformation",
+        "attribute_description": "Whether the change altered what the law requires the pack to declare, such as the ingredients, the allergens or the nutrition. It is the first of the two tests for a recipe change and is not the decision itself, which is recorded separately. This fact is kept in this one place for a change to a product.",
+        "attribute_type": "BOOLEAN",
+        "attribute_concept": "SBJ012"
+      },
+      "depends_on": [
+        27
+      ]
+    },
+    {
+      "seq": 146,
+      "op": "create",
+      "entity": "attributes",
+      "local_id": "ATR101",
+      "dda_id": null,
+      "fields": {
+        "attribute_code": "ProductIdentityChangesCustomersExpectedToNotice",
+        "attribute_name": "ProductIdentityChangesCustomersExpectedToNotice",
+        "attribute_fqn_name": "ProductIdentityChangesCustomersExpectedToNotice",
+        "attribute_description": "Whether the business expected its customers or shoppers to tell the difference after the change. It is the second of the two tests for a recipe change, and the business decides it. This fact is kept in this one place for a change to a product.",
+        "attribute_type": "BOOLEAN",
+        "attribute_concept": "SBJ012"
+      },
+      "depends_on": [
+        27
       ]
     }
   ]

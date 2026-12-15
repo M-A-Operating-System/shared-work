@@ -1080,25 +1080,25 @@
   {
     "id": "LKP019",
     "code": "ProductCPGDefinitionCPGProductTypes",
-    "definition": "The two kinds of consumer goods product that set a product apart by what it is: a grouping of related sizes and packs, and a version that can be sold. You can rely on it to say which of the two a product is. It is not whether the product is an ingredient, which is identified from the formulations it appears in, nor the link from a version to its grouping, which is kept separately between products.",
+    "definition": "The two kinds of consumer goods product that set a product apart by what it is: a grouping of related sizes and packs, and a variant that can be sold. You can rely on it to say which of the two a product is. It is not whether the product is an ingredient, which is identified from the formulations it appears in, nor the link from a variant to its grouping, which is kept separately between products.",
     "scope": "concept",
     "values": [
       {
         "code": "LOGICAL",
         "name": "Logical",
-        "definition": "A product that stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what the versions share and is never made, bought or sold.",
+        "definition": "A product that stands for a group of related sizes, formats and pack counts, each of which is a product in its own right. It holds what its variants share and is never made, bought or sold.",
         "parent_code": null
       },
       {
         "code": "LOCAL",
         "name": "Local",
-        "definition": "A version of a logical product that can be sold, such as one size, format or pack count of it. It is sold and counted on its own.",
+        "definition": "A variant of a logical product that can be sold, such as one size, format or pack count of it. It is sold and counted on its own.",
         "parent_code": null
       }
     ],
     "dda_action": "create",
     "dda_id": null,
-    "reuse_search": "Read the 83 lookup types in DDA; none lists whether a product is a grouping or a version that can be sold, and no other list in this model does.",
+    "reuse_search": "Read the 83 lookup types in DDA; none lists whether a product is a grouping or a variant that can be sold, and no other list in this model does.",
     "used_here": null,
     "data_requirement_ids": [
       "DRQ032",
